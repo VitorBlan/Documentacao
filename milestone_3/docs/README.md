@@ -1,6 +1,6 @@
 # Bancada: índice da documentação do projeto
-s
-MMilestones 1, 2 e 3 · Fábrica de Software I · Engenharia de Software · IFRO, Campus Vilhena · 2026/2
+
+Milestones 1, 2 e 3 · Fábrica de Software I · Engenharia de Software · IFRO, Campus Vilhena · 2026/2
 
 Este é o ponto de entrada da documentação do projeto. Aqui ficam o contexto do projeto, a equipe, o cliente, os catálogos de identificadores e o mapa de todos os artefatos. O PM Canvas do Milestone 1 está em [01-visao/pm-canvas.md](01-visao/pm-canvas.md) e o banco do Milestone 2, em [06-banco-de-dados](06-banco-de-dados/README.md).
 
@@ -88,9 +88,9 @@ Status: "Concluído" indica documento já adaptado ao Bancada; "Em elaboração"
 | [08-qualidade/monitorias.md](08-qualidade/monitorias.md)                                     | Registro das monitorias                                                             | 3         | Pendente      |
 | [08-qualidade/retrospectiva-swebok.md](08-qualidade/retrospectiva-swebok.md)                 | Retrospectiva com base no SWEBOK                                                    | 3         | Pendente      |
 | [08-qualidade/retrospectiva-final.md](08-qualidade/retrospectiva-final.md)                   | Retrospectiva final do projeto                                                      | 3         | Pendente      |
-| [09-entregas/milestone-1.md](09-entregas/milestone-1.md)                                     | Entrega do Milestone 1                                                              | 1         | Pendente      |
-| [09-entregas/milestone-2.md](09-entregas/milestone-2.md)                                     | Entrega do Milestone 2                                                              | 2         | Pendente      |
-| [09-entregas/milestone-3.md](09-entregas/milestone-3.md)                                     | Entrega do Milestone 3                                                              | 3         | Pendente      |
+| [09-entregas/milestone-1.md](09-entregas/milestone-1.md)                                     | Entrega do Milestone 1                                                              | 1         | Concluído     |
+| [09-entregas/milestone-2.md](09-entregas/milestone-2.md)                                     | Entrega do Milestone 2                                                              | 2         | Concluído     |
+| [09-entregas/milestone-3.md](09-entregas/milestone-3.md)                                     | Entrega do Milestone 3                                                              | 3         | Concluído     |
 | [templates/](templates/)                                                                     | Modelos de caso de uso, história, requisito e ADR                                   | Apoio     | Pendente      |
 | [adr/README.md](adr/README.md)                                                               | Registros de decisões de arquitetura                                                | Apoio     | Pendente      |
 | [CHANGELOG.md](CHANGELOG.md)                                                                 | Histórico de mudanças da documentação                                               | Apoio     | Pendente      |
