@@ -1,133 +1,107 @@
 # Backlog priorizado
 
-Milestone 1 · Fábrica de Software I · Unidade de requisitos
+Milestone 1 (requisitos) · Unidade de requisitos da disciplina Engenharia de Software (Fábrica de Software I) · Bancada
 
-Backlog do produto Bancada, ordenado por prioridade MoSCoW e, dentro de cada classe, pela ordem do fluxo da oficina (balcão → orçamento → OS → box → histórico → estoque → relatório). Cada item aponta para as histórias (US), os casos de uso (UC) e os requisitos não funcionais (RNF) que afeta.
+Backlog do produto, ordenado por milestone e, dentro de cada milestone, por prioridade MoSCoW. Cada item aponta para a história (US), o caso de uso (UC) e os requisitos não funcionais (RNF) que afeta. O estado reflete a documentação e a modelagem na data deste documento, porque o Bancada ainda não tem código.
 
 ## Premissas
 
-- **Fonte.** Os itens vêm das issues do GitLab. As histórias e os casos de uso usam os mesmos IDs de [historias-de-usuario.md](historias-de-usuario.md) e [requisitos-funcionais.md](requisitos-funcionais.md).
-- **Prioridade.** MoSCoW convertido da label `prio::` da história de maior prioridade do item (P1 = Must, P2 = Should, P3 = Could).
-- **Estado.** Não há código da aplicação no repositório. O estado indica até onde o item foi especificado e modelado: requisito e histórias (Milestone 1), caso de uso e diagrama de sequência (Milestone 2), diagrama de atividades ou de estados (Milestone 3).
-- **Milestones.** Milestone 1 (15/09/2026): requisitos e protótipo. Milestone 2 (20/10/2026): casos de uso, sequência e banco. Milestone 3 (08/12/2026): atividades, estados e documentação final.
+- **Milestones.** M1 Base (acesso, clientes e veículos), M2 Núcleo da oficina (orçamento, OS, boxes e estoque) e M3 Histórico, relatórios e qualidade. É a ordem proposta de implementação. No GitLab, todos os requisitos e as histórias estão no Milestone 1, e os casos de uso no Milestone 2. O conteúdo de cada entrega deve ser confirmado com [milestone-1.md](../09-entregas/milestone-1.md) e as seguintes.
+- **Numeração.** Os RF seguem a tabela de mapeamento de [requisitos-funcionais.md](requisitos-funcionais.md) (53 RF), e os RNF, a de [requisitos-nao-funcionais.md](requisitos-nao-funcionais.md) (22 RNF). As histórias usam os números do GitLab; a lista completa está em [historias-de-usuario.md](historias-de-usuario.md).
+- **Estado.** "Especificado": requisito e história escritos. "Modelado": o caso de uso tem diagrama de sequência e de atividades ou de estados. "Pendente": falta especificação ou o banco não cobre a regra. Nenhum estado significa que o item foi implementado.
+- **MoSCoW.** Convertido da label `prio::` da história de maior prioridade do item (P1 = Must, P2 = Should, P3 = Could). Must: sem ele o produto não atende ao escopo. Should: importante, com alternativa temporária aceitável. Could: desejável se houver tempo. Won't: fora desta entrega. Os itens sem UC próprio ficam na seção própria até a equipe decidir.
 
 ## Rastreabilidade
 
-O diagrama liga cada RF às suas histórias e aos casos de uso. Os itens abaixo usam os mesmos IDs.
+O diagrama liga cada requisito do GitLab (RF-01 a RF-07) às histórias e aos casos de uso. Os itens abaixo usam os mesmos IDs.
 
 ![Rastreabilidade de requisitos: RF, US e UC](rastreabilidade-requisitos.svg)
 
-## Must
+## M1 Base: acesso, clientes e veículos
 
-| ID | Item | Histórias | UC | RNF | Estado |
-|---|---|---|---|---|---|
-| BL-01 | Autenticação da secretária | US-001 | (incluído em todos) | RNF-02 | Especificado; sem UC próprio |
-| BL-02 | Cadastro de cliente e de veículo | US-003, US-006 | UC-001, UC-004 | RNF-05 | Modelado (DS e DA) |
-| BL-03 | Montagem do orçamento | US-016 | UC-006 | RNF-05 | Em modelagem (DA-004 aberto) |
-| BL-04 | Decisão do cliente sobre o orçamento | US-017 | UC-009, UC-010 | RNF-02 | Em modelagem (DE-002 vazio) |
-| BL-05 | Criação e status da OS | US-008, US-027, US-028 | UC-013, UC-014 | RNF-02, RNF-05 | Em modelagem (DA-005 aberto) |
-| BL-06 | Designação de box e mecânico | #42 | Nenhum | RNF-05 | Especificado; sem UC |
-| BL-07 | Histórico do veículo por placa | US-029 | Nenhum | RNF-03 | Especificado; sem UC |
-| BL-08 | Cadastro, consulta, edição e exclusão de peças | US-019, US-020, US-021, US-022 | UC-017, UC-020, UC-021, UC-022 | RNF-05 | Especificado; UC sem diagramas |
-| BL-09 | Filtro de peças e alerta de estoque baixo | US-023, US-024 | UC-020 | RNF-03 | Especificado; UC sem diagramas |
-| BL-10 | Relatório da ordem de serviço | Nenhuma | UC-023 | RNF-03 | Especificado; sem história |
+| ID | Item | Histórias | UC | RNF | MoSCoW | Estado | Evidência |
+|---|---|---|---|---|---|---|---|
+| BL-001 | Login e acesso por perfil | US-001 | Autenticar-se | RNF-007, RNF-009 | Must | Especificado | RF-001 a RF-004; tela T-PUB-01; sem UC próprio |
+| BL-002 | Cadastro de cliente | US-003 | UC-001 | RNF-001 | Must | Modelado | DS-001, DA-001; telas T-SEC-03 a T-SEC-05 |
+| BL-003 | Atualização, lista, busca e perfil de clientes | US-004, US-010, US-005, US-013 | UC-002, UC-003, UC-011 | RNF-001, RNF-013 | Should | Modelado | DS-005, DS-009, DS-018; DA-002, DA-008, DA-015 |
+| BL-004 | Cadastro de veículo | US-006 | UC-004 | RNF-001 | Must | Modelado | DS-002, DA-003; telas T-SEC-12 e T-SEC-13 |
+| BL-005 | Atualização, lista e informações de veículos | US-007, US-011, US-014 | UC-005, UC-008, UC-012 | RNF-001 | Should | Modelado | DS-006, DS-014, DS-015; DA-006, DA-011, DA-012 |
 
-## Should
+## M2 Núcleo da oficina
 
-| ID | Item | Histórias | UC | RNF | Estado |
-|---|---|---|---|---|---|
-| BL-11 | Consulta e atualização de clientes e veículos | US-004, US-005, US-007, US-010, US-011, US-013, US-014 | UC-002, UC-003, UC-005, UC-008, UC-011, UC-012 | RNF-01, RNF-05 | Modelado (DS e DA) |
-| BL-12 | Retirada do veículo | US-002 | UC-013 | RNF-02 | Modelado (DS e DE) |
-| BL-13 | Consulta e atualização da OS | US-009, US-012, US-015 | Nenhum (DS com `UC-000`) | RNF-01 | Em modelagem (DS-020 aberto) |
-| BL-14 | Histórico e filtro de orçamentos | US-018, US-026 | UC-007 | RNF-02 | Em modelagem (DS-016 aberto) |
+| ID | Item | Histórias | UC | RNF | MoSCoW | Estado | Evidência |
+|---|---|---|---|---|---|---|---|
+| BL-006 | Montagem do orçamento | US-016 | UC-006 | RNF-001, RNF-002 | Must | Modelado | DS-003, DA-004; telas T-SEC-24 a T-SEC-30 |
+| BL-007 | Decisão do cliente sobre o orçamento | US-017 | UC-009, UC-010 | RNF-010 | Must | Modelado | DS-012, DS-013; DE-002, DE-003; tela T-SEC-31 |
+| BL-008 | Lista, filtro e histórico de orçamentos | US-018, US-026 | UC-007 | RNF-010, RNF-011 | Should | Modelado | DS-016, DA-013; telas T-SEC-35 a T-SEC-43 |
+| BL-009 | Criação da OS a partir do orçamento aprovado | US-008 | UC-014 | RNF-001 | Must | Modelado | DS-004, DA-005; gatilho `tg_os_bi_orcamento_aprovado` |
+| BL-010 | Designação de box e mecânico | #42 | UC-014 | RNF-001 | Must | Especificado | Telas T-SEC-53, T-SEC-56 e T-SEC-57; `uk_os_box_ativo`; sem diagrama |
+| BL-011 | Execução e conclusão da OS, com histórico | US-028, US-027 | UC-013, UC-014 | RNF-010 | Must | Modelado | DS-008, DE-001; telas T-SEC-46 a T-SEC-49 |
+| BL-012 | Lista, informações e correção da OS | US-012, US-015, US-009 | UC-014 | RNF-013 | Should | Modelado | DS-017, DS-020, DA-014 (diagramas com `UC-000` no GitLab) |
+| BL-013 | Cadastro, consulta, edição e exclusão de peças | US-019, US-020, US-021, US-022 | UC-017, UC-021, UC-022 | RNF-001, RNF-003 | Must | Especificado | Telas T-EST-04 a T-EST-10; UC sem diagramas |
+| BL-014 | Lista e filtro de peças e alerta de estoque baixo | US-023, US-024 | UC-020 | RNF-006 | Must | Especificado | Telas T-EST-01 a T-EST-03 e T-EST-11; UC sem diagramas |
+| BL-015 | Cadastro e consulta de distribuidoras | (sem história) | UC-015, UC-016, UC-018, UC-019 | RNF-001 | Must | Modelado em parte | DS-010, DS-011, DA-009, DA-010; telas T-EST-12 a T-EST-17; UC-018 e UC-019 sem diagramas |
 
-## Could
+## M3 Histórico, relatórios e qualidade
 
-| ID | Item | Histórias | UC | RNF | Estado |
-|---|---|---|---|---|---|
-| BL-15 | Orientação inicial na tela de histórico do veículo | US-030 | Nenhum | RNF-01 | Especificado; sem UC |
+| ID | Item | Histórias | UC | RNF | MoSCoW | Estado | Evidência |
+|---|---|---|---|---|---|---|---|
+| BL-016 | Histórico do veículo por placa | US-029 | UC-012 | RNF-005, RNF-006 | Must | Especificado | Telas T-SEC-18 a T-SEC-21; sem UC próprio |
+| BL-017 | Relatório da ordem de serviço | (sem história) | UC-023 | RNF-005 | Must | Especificado | Tela T-GER-01; UC sem diagramas |
+| BL-018 | Métricas do Kanban com dados do GitLab | (transversal) | (todos) | RNF-018 | Must | Pendente | [02-processo/metricas](../02-processo/metricas/README.md) com dados de exemplo |
+| BL-019 | Senha guardada como hash | US-001 | Autenticar-se | RNF-008 | Must | Pendente | `func_senha` sem verificação em `schema.sql` |
+| BL-020 | Retirada do veículo apenas por quem o entregou | US-002 | UC-013 | RNF-010 | Should | Pendente | Sem tabela ou coluna de entrada e retirada no banco |
+| BL-021 | Histórico de status não editável | US-018, US-027 | UC-007, UC-013 | RNF-011 | Should | Pendente | Sem restrição nas tabelas de histórico |
+| BL-022 | Cópia de segurança e prazo de guarda do histórico | (transversal) | (todos) | RNF-016, RNF-017 | Should | Pendente | Sem rotina de backup; pergunta 9 da RFP |
+| BL-023 | Teste de usabilidade com o protótipo | US-016, US-017 | UC-006, UC-009, UC-010 | RNF-012 | Should | Pendente | Sem teste com usuários registrado |
+| BL-024 | Orientação inicial na tela de histórico | US-030 | UC-012 | RNF-013 | Could | Especificado | Tela T-SEC-17 |
+| BL-025 | Inventário de dados pessoais (LGPD) | (transversal) | (todos) | RNF-020 | Could | Pendente | `pessoa` guarda CPF, data de nascimento e endereço |
 
-## Cobertura por artefato
+## Itens sem UC próprio: decisão de escopo pendente
 
-Situação de cada caso de uso no GitLab e no Figma em 15/11/2026. "Aberto" indica issue ainda não fechada; "vazio no Figma" indica issue fechada com quadro sem diagrama (ver [lacunas](../07-rastreabilidade/lacunas.md), L-05).
+Estes itens têm RF ou aparecem na ata da reunião com o cliente, mas não têm caso de uso próprio no catálogo (divergência 4 em [requisitos-funcionais.md](requisitos-funcionais.md#divergências)). Até a equipe decidir, ficam ligados ao UC mais próximo ou fora do backlog.
 
-| UC | Caso de uso | US (GitLab) | Sequência | Atividades ou estados |
-|---|---|---|---|---|
-| UC-001 | Cadastro de cliente | US-003 | DS-001 | DA-001 |
-| UC-002 | Atualizar informações do cliente | US-004 | DS-005 | DA-002 |
-| UC-003 | Visualizar lista de clientes cadastrados | US-010 | DS-009 | DA-008 |
-| UC-004 | Cadastro de um veículo | US-006 | DS-002 | DA-003 |
-| UC-005 | Atualizar informações do veículo | US-007 | DS-006 | DA-006 |
-| UC-006 | Cadastrar orçamento | US-016 | DS-003 | DA-004 (aberto) |
-| UC-007 | Visualizar lista de orçamentos feitos | US-000 | DS-016 (issue aberta) | DA-013 |
-| UC-008 | Visualizar lista de veículos cadastrados | US-011 | DS-014 | DA-011 |
-| UC-009 | Mudar o status do orçamento para recusado | US-028 | DS-013 | DE-003 |
-| UC-010 | Mudar o status do orçamento para aprovado | US-028 | DS-012 | DE-002 (vazio no Figma) |
-| UC-011 | Visualizar perfil do cliente | US-013 | DS-018 | DA-015 |
-| UC-012 | Visualizar informações do veículo | US-014 | DS-015 | DA-012 |
-| UC-013 | Mudar status de uma OS para concluída | US-002 | DS-008 | DE-001 |
-| UC-014 | Criar OS | US-028 | DS-004 | DA-005 (aberto) |
-| UC-015 | Cadastrar distribuidora | US-000 | DS-010 | DA-009 (vazio no Figma) |
-| UC-016 | Atualizar informações da distribuidora | US-000 | DS-011 | DA-010 |
-| UC-017 | Cadastrar peça | US-019 | Nenhum | Nenhum |
-| UC-018 | Visualizar lista de distribuidoras | US-000 | Nenhum | Nenhum |
-| UC-019 | Visualizar informações da distribuidora | US-000 | Nenhum | Nenhum |
-| UC-020 | Visualizar lista de peças | US-000 | Nenhum | Nenhum |
-| UC-021 | Visualizar informações da peça | US-020 | Nenhum | Nenhum |
-| UC-022 | Atualizar informações da peça | US-021 | Nenhum | Nenhum |
-| UC-023 | Visualizar lista de relatórios | US-000 | Nenhum | Nenhum |
+| Item | RF | Situação no código | Decisão necessária |
+|---|---|---|---|
+| Autenticação | RF-001 a RF-004 | Banco: `func_login`, `func_senha`, `uk_funcionario_login`; tela T-PUB-01. Nos diagramas, "Autenticar-se" só aparece como `<<include>>` | Criar UC próprio ou manter como inclusão |
+| Histórico do veículo por placa | RF-026 a RF-029 | Consulta sobre `ordem_servico`, `orcamento` e `veiculo`; telas T-SEC-17 a T-SEC-21 | Criar UC próprio ou manter sob UC-012 |
+| Agenda dos boxes | RF-032, RF-035 a RF-037 | Coluna gerada `os_box_ativo` e `uk_os_box_ativo`; telas T-SEC-53 a T-SEC-57 | Criar UC próprio ou manter sob UC-013 e UC-014 |
+| Retirada do veículo | RF-033 | Sem tabela ou coluna de entrada e retirada | Criar a estrutura no banco e o UC, ou tirar do escopo |
+| Pagamento, inclusive parcelado | Sem RF | Tabelas `pagamento` e `pagamento_parcelas`; ata de 26/08/2026 | Criar RF e UC ou tirar do escopo (pergunta 6 da RFP) |
+| Peças trazidas pelo cliente | Sem RF | Sem estrutura no banco; ata de 26/08/2026 | Criar regra na RF-02 (cobrança só da mão de obra) |
 
-Diagramas sem caso de uso no catálogo (marcados como `UC-000` no GitLab):
+## Definição de Pronto para entrar no backlog (Definition of Ready)
 
-| Diagrama | Assunto | Atividades |
-|---|---|---|
-| DS-007 | Atualizar informações do orçamento | DA-007 (aberto) |
-| DS-017 | Listar ordens de serviço cadastradas | DA-014 |
-| DS-019 | Visualizar as informações do orçamento | DA-016 |
-| DS-020 | Visualizar as informações da OS (aberto) | Nenhum |
+Um item só entra em milestone quando:
 
-Resumo: 16 dos 23 casos de uso têm diagrama de sequência. Os sete sem diagrama são os de estoque (UC-017, UC-020 a UC-022), de distribuidora (UC-018 e UC-019) e de relatório (UC-023).
-
-## Itens sem requisito: decisão de escopo pendente
-
-Estes itens aparecem na ata da reunião com o cliente ou no banco, mas não têm RF nem história. Até a equipe decidir, não entram no backlog.
-
-| Item | Onde aparece | Decisão necessária |
-|---|---|---|
-| Distribuidoras | UC-015, UC-016, UC-018, UC-019; tabelas `distribuidora` e `peca_distribuidora` | Criar histórias na RF-05 ou reduzir a "fornecedor" da peça (pergunta 7 da RFP) |
-| Pagamento, inclusive parcelado | Ata de 26/08; tabelas `pagamento` e `pagamento_parcelas` | Criar RF próprio ou tirar do escopo (pergunta 6 da RFP) |
-| Peças trazidas pelo cliente | Ata de 26/08 | Criar regra na RF-02 (cobrança só da mão de obra) |
-| Retirada apenas por quem entregou o veículo | Ata de 26/08 | Incluir na RF-01 e na US-002 |
-| Tabela de preços alterada só pela gerência e pelo financeiro | Ata de 26/08; perfis Almoxarifado e Gerente/Financeiro | Depende de haver outros perfis de login (pergunta 8 da RFP) |
-
-## Definição de Preparado (Definition of Ready)
-
-Uma história só entra em uma milestone quando:
-
-1. O título segue o padrão `US-0XX - RF-0Y - <nome>`, com número único.
-2. O texto tem o formato **Como** / **quero** / **para**, com ator do catálogo (ACT-01 a ACT-03).
-3. Os critérios de aceite usam a estrutura completa `Dado` / `Quando` / `Então` / `E`, com resultado observável.
-4. A issue tem as labels `prio::`, `size::` e `type::` e está ligada ao RF de origem.
-5. A regra foi conferida com o banco ([06-banco-de-dados](../06-banco-de-dados/README.md)); conflitos foram registrados em Divergências.
+1. Tem ator (ACT-01 a ACT-04), caso de uso (UC-001 a UC-023) e história com o título no padrão `US-0XX - RF-0Y - <nome>`, número único e critérios de aceite na estrutura completa `Dado` / `Quando` / `Então` / `E`.
+2. Cita os RF e RNF que afeta, com IDs existentes em [requisitos-funcionais.md](requisitos-funcionais.md) e [requisitos-nao-funcionais.md](requisitos-nao-funcionais.md).
+3. Tem regra de negócio conferida no banco ([06-banco-de-dados](../06-banco-de-dados/README.md)); conflitos foram registrados em Divergências.
+4. Lista as telas do protótipo e os modelos IFML afetados.
+5. Identifica mudança no `schema.sql`. Mudança que apaga dados exige confirmação explícita antes de entrar.
+6. Tem as labels `prio::`, `size::` e `type::` no GitLab e está ligado ao RF de origem.
 
 ## Definição de Pronto (Definition of Done)
 
-Um item de modelagem só é concluído quando:
+Um item só é concluído quando:
 
 1. O diagrama está no arquivo do Figma "Gestão de Oficina Mecânica", na página correspondente.
 2. A issue tem a seção "Diagrama" com o link para o quadro no Figma, e o título do quadro tem link de volta para a issue.
 3. O título da issue segue o padrão de rastreabilidade (`DS-0XX | UC-0YY - <nome>`, `DA-0XX | DS-0YY - <nome>`).
-4. A documentação desta pasta e a [matriz de rastreabilidade](../07-rastreabilidade/matriz.md) estão atualizadas.
-5. Outro integrante revisou o artefato antes do fechamento da issue.
+4. As telas do protótipo e os modelos IFML refletem a história e os RF do item.
+5. A regra foi conferida contra o `schema.sql`, e o README do banco registra o que o banco garante e o que fica com a aplicação.
+6. A documentação desta pasta e a [matriz de rastreabilidade](../07-rastreabilidade/matriz.md) estão atualizadas.
+7. A métrica dos RNF afetados foi verificada e registrada na tabela do requisito.
+8. Outro integrante revisou o artefato antes do fechamento da issue.
 
 ## Veja também
 
-- [Requisitos funcionais](requisitos-funcionais.md)
 - [Requisitos não funcionais](requisitos-nao-funcionais.md)
+- [Requisitos funcionais](requisitos-funcionais.md)
 - [Histórias de usuário](historias-de-usuario.md)
 - [Rastreabilidade de requisitos](rastreabilidade-requisitos.svg)
-- [Processo de desenvolvimento](../02-processo/README.md)
 - [Casos de uso](../05-modelagem/casos-de-uso/README.md)
 - [Milestone 1](../09-entregas/milestone-1.md)
+- [Milestone 2](../09-entregas/milestone-2.md)
 - [Milestone 3](../09-entregas/milestone-3.md)
 - [Template de história de usuário](../templates/historia-de-usuario.md)
