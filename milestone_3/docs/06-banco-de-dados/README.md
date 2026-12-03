@@ -2,12 +2,13 @@
 
 Contexto: Fábrica de Software I · projeto Bancada (Gestão de Oficina Mecânica) · modelagem relacional (SGBD MySQL 8, InnoDB).
 
-O banco é descrito em quatro artefatos. O script [schema.sql](schema.sql) é a fonte de verdade; os demais documentos o descrevem e foram conferidos contra ele e contra um banco MySQL 8.0.46 criado a partir dele (21 tabelas, 155 colunas, 27 chaves estrangeiras, 17 restrições `CHECK` e 5 gatilhos). O script está na versão ajustada, que acrescenta restrições de integridade ao DDL do Milestone 2 (ver [Ajustes sobre o DDL do Milestone 2](#ajustes-sobre-o-ddl-do-milestone-2)).
+O banco é descrito nos artefatos abaixo. O script [schema.sql](schema.sql) é a fonte de verdade; os demais documentos o descrevem e foram conferidos contra ele e contra um banco MySQL 8.0.46 criado a partir dele (21 tabelas, 155 colunas, 27 chaves estrangeiras, 17 restrições `CHECK` e 5 gatilhos). O script está na versão ajustada, que acrescenta restrições de integridade ao DDL do Milestone 2 (ver [Ajustes sobre o DDL do Milestone 2](#ajustes-sobre-o-ddl-do-milestone-2)).
 
 | Artefato | Conteúdo |
 |---|---|
 | [modelo-conceitual.svg](modelo-conceitual.svg) | Entidades do domínio e seus relacionamentos, sem tipos de coluna. |
-| [modelo-logico.svg](modelo-logico.svg) | Tabelas, chaves primárias, chaves estrangeiras e chaves únicas. |
+| [modelo-logico.svg](modelo-logico.svg) | Visão geral: as 21 tabelas, com chaves primárias, chaves estrangeiras e chaves únicas. |
+| [modelo-logico-pessoas-veiculos.svg](modelo-logico-pessoas-veiculos.svg), [modelo-logico-orcamento.svg](modelo-logico-orcamento.svg), [modelo-logico-ordem-servico.svg](modelo-logico-ordem-servico.svg) e [modelo-logico-estoque.svg](modelo-logico-estoque.svg) | Detalhe por área: todas as colunas, com tipo e nulidade, além de índices, restrições `CHECK`, gatilhos e cardinalidades. |
 | [dicionario-de-dados.md](dicionario-de-dados.md) | Todas as tabelas e colunas, com tipo, nulidade, default, chaves e origem no modelo de classes. |
 | [schema.sql](schema.sql) | Script de criação do banco na versão ajustada, com cabeçalho que registra as convenções de nome. |
 
@@ -68,6 +69,8 @@ Os literais de status são os do glossário. As transições entre eles, descrit
 ## Modelos (tabelas)
 
 Vinte e uma tabelas, agrupadas por área. A coluna "Classe" indica a classe de domínio correspondente.
+
+O detalhe de cada grupo está no modelo lógico da área: Pessoas e acesso e Veículos em [modelo-logico-pessoas-veiculos.svg](modelo-logico-pessoas-veiculos.svg); Orçamento em [modelo-logico-orcamento.svg](modelo-logico-orcamento.svg); Ordem de serviço e boxes e Pagamento em [modelo-logico-ordem-servico.svg](modelo-logico-ordem-servico.svg); Estoque em [modelo-logico-estoque.svg](modelo-logico-estoque.svg). Nesses diagramas, a chave estrangeira para uma tabela de outra área aparece só no texto da coluna, sem linha.
 
 | Grupo | Tabela | Classe | O que guarda |
 |---|---|---|---|

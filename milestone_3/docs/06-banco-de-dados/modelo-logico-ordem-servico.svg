@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2782 1214" width="2782" height="1214" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">Modelo lógico: ordem de serviço, boxes e pagamento</title>
+<desc id="d">Tabelas da ordem de serviço, dos boxes, das peças usadas, do histórico de status e do pagamento, com chaves, tipos, nulidade, índices e restrições.</desc>
+<rect x="0" y="0" width="2782" height="1214" fill="#ffffff"/>
+<text x="40" y="48" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2933">Modelo lógico: ordem de serviço, boxes e pagamento</text>
+<text x="40" y="74" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52606d">Tabelas da ordem de serviço, dos boxes, das peças usadas, do histórico de status e do pagamento, com chaves, tipos, nulidade, índices e restrições.</text>
+<line x1="874.6" y1="278.2" x2="704.6" y2="239.2" stroke="#3e4c59" stroke-width="1.3"/>
+<line x1="1945.9" y1="835.4" x2="1776.0" y2="843.2" stroke="#3e4c59" stroke-width="1.3"/>
+<line x1="1349.8" y1="718.0" x2="1318.1" y2="608.0" stroke="#3e4c59" stroke-width="1.3"/>
+<line x1="632.6" y1="718.0" x2="874.6" y2="578.8" stroke="#3e4c59" stroke-width="1.3"/>
+<line x1="1791.2" y1="284.1" x2="1621.2" y2="309.1" stroke="#3e4c59" stroke-width="1.3"/>
+<rect x="267.6" y="120.0" width="437.0" height="138.0" rx="6" fill="#f4f7fb" stroke="#4a6785" stroke-width="1.5"/>
+<path d="M267.6 126.0 a6 6 0 0 1 6 -6 h425.0 a6 6 0 0 1 6 6 v44 h-437.0 z" fill="#dde7f3"/>
+<text x="279.6" y="142.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933">box</text>
+<text x="279.6" y="159.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#52606d">classe Box</text>
+<text x="279.6" y="192.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">PK</text>
+<text x="311.6" y="192.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">box_id</text>
+<text x="468.7" y="192.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="618.0" y="192.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="279.6" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">UK</text>
+<text x="311.6" y="212.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">box_numero</text>
+<text x="468.7" y="212.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">tinyint unsigned</text>
+<text x="618.0" y="212.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="279.6" y="232.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="311.6" y="232.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">BOX_CRIADO_EM</text>
+<text x="468.7" y="232.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="618.0" y="232.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="279.6" y="252.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="311.6" y="252.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">BOX_ATUALIZADO_EM</text>
+<text x="468.7" y="252.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="618.0" y="252.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<rect x="874.6" y="120.0" width="746.6" height="488.0" rx="6" fill="#f4f7fb" stroke="#4a6785" stroke-width="1.5"/>
+<path d="M874.6 126.0 a6 6 0 0 1 6 -6 h734.6 a6 6 0 0 1 6 6 v44 h-746.6 z" fill="#dde7f3"/>
+<text x="886.6" y="142.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933">ordem_servico</text>
+<text x="886.6" y="159.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#52606d">classe OrdemServico</text>
+<text x="886.6" y="192.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">PK</text>
+<text x="918.6" y="192.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">os_id</text>
+<text x="1067.9" y="192.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="1185.9" y="192.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="886.6" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="918.6" y="212.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">os_detalhes</text>
+<text x="1067.9" y="212.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">varchar(500)</text>
+<text x="1185.9" y="212.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NULL</text>
+<text x="886.6" y="232.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="918.6" y="232.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">os_inicio</text>
+<text x="1067.9" y="232.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="1185.9" y="232.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NULL</text>
+<text x="886.6" y="252.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="918.6" y="252.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">os_fim</text>
+<text x="1067.9" y="252.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="1185.9" y="252.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NULL</text>
+<text x="886.6" y="272.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="918.6" y="272.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">os_status</text>
+<text x="1067.9" y="272.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">varchar(20)</text>
+<text x="1185.9" y="272.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="886.6" y="292.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">FK</text>
+<text x="918.6" y="292.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">orca_id</text>
+<text x="1067.9" y="292.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="1185.9" y="292.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1272.5" y="292.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">-&gt; orcamento.orca_id  ON DELETE NO ACTION</text>
+<text x="886.6" y="312.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">FK</text>
+<text x="918.6" y="312.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">box_id</text>
+<text x="1067.9" y="312.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="1185.9" y="312.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NULL</text>
+<text x="1272.5" y="312.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">-&gt; box.box_id  ON DELETE NO ACTION</text>
+<text x="886.6" y="332.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">FK</text>
+<text x="918.6" y="332.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">meca_id</text>
+<text x="1067.9" y="332.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="1185.9" y="332.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NULL</text>
+<text x="1272.5" y="332.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">-&gt; funcionario.pess_id  ON DELETE NO ACTION</text>
+<text x="886.6" y="352.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">FK</text>
+<text x="918.6" y="352.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">func_id</text>
+<text x="1067.9" y="352.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="1185.9" y="352.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1272.5" y="352.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">-&gt; funcionario.pess_id  ON DELETE NO ACTION</text>
+<text x="886.6" y="372.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">UK</text>
+<text x="918.6" y="372.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">os_box_ativo</text>
+<text x="1067.9" y="372.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int (gerada)</text>
+<text x="1185.9" y="372.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NULL</text>
+<text x="886.6" y="392.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="918.6" y="392.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">OS_CRIADO_EM</text>
+<text x="1067.9" y="392.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="1185.9" y="392.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="886.6" y="412.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="918.6" y="412.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">OS_ATUALIZADO_EM</text>
+<text x="1067.9" y="412.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="1185.9" y="412.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<line x1="886.6" y1="424.0" x2="1609.2" y2="424.0" stroke="#4a6785" stroke-opacity="0.45"/>
+<text x="886.6" y="440.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">IDX (box_id)</text>
+<text x="886.6" y="458.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">IDX (meca_id)</text>
+<text x="886.6" y="476.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">IDX (func_id)</text>
+<text x="886.6" y="494.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">CK ck_os_status</text>
+<text x="886.6" y="512.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">CK ck_os_execucao</text>
+<text x="886.6" y="530.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">CK ck_os_conclusao</text>
+<text x="886.6" y="548.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">CK ck_os_periodo</text>
+<text x="886.6" y="566.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">TG tg_os_bi_orcamento_aprovado (BEFORE INSERT)</text>
+<text x="886.6" y="584.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">TG tg_os_bi_status_inicial (BEFORE INSERT)</text>
+<text x="886.6" y="602.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">TG tg_os_bu_transicao (BEFORE UPDATE)</text>
+<rect x="1791.2" y="120.0" width="723.1" height="222.0" rx="6" fill="#f4f7fb" stroke="#4a6785" stroke-width="1.5"/>
+<path d="M1791.2 126.0 a6 6 0 0 1 6 -6 h711.1 a6 6 0 0 1 6 6 v44 h-723.1 z" fill="#dde7f3"/>
+<text x="1803.2" y="142.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933">ordem_servico_historico</text>
+<text x="1803.2" y="159.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#52606d">classe HistoricoStatusOS</text>
+<text x="1803.2" y="192.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">PK</text>
+<text x="1835.2" y="192.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">oshi_id</text>
+<text x="1968.8" y="192.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="2078.9" y="192.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1803.2" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="1835.2" y="212.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">oshi_status</text>
+<text x="1968.8" y="212.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">varchar(20)</text>
+<text x="2078.9" y="212.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1803.2" y="232.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">FK</text>
+<text x="1835.2" y="232.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">os_id</text>
+<text x="1968.8" y="232.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="2078.9" y="232.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="2165.6" y="232.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">-&gt; ordem_servico.os_id  ON DELETE NO ACTION</text>
+<text x="1803.2" y="252.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">FK</text>
+<text x="1835.2" y="252.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">func_id</text>
+<text x="1968.8" y="252.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="2078.9" y="252.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="2165.6" y="252.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">-&gt; funcionario.pess_id  ON DELETE NO ACTION</text>
+<text x="1803.2" y="272.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="1835.2" y="272.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">OSHI_CRIADO_EM</text>
+<text x="1968.8" y="272.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="2078.9" y="272.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<line x1="1803.2" y1="284.0" x2="2502.3" y2="284.0" stroke="#4a6785" stroke-opacity="0.45"/>
+<text x="1803.2" y="300.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">IDX (os_id, OSHI_CRIADO_EM)</text>
+<text x="1803.2" y="318.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">IDX (func_id)</text>
+<text x="1803.2" y="336.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">CK ck_oshi_status</text>
+<rect x="40.0" y="718.0" width="795.9" height="224.0" rx="6" fill="#f4f7fb" stroke="#4a6785" stroke-width="1.5"/>
+<path d="M40.0 724.0 a6 6 0 0 1 6 -6 h783.9 a6 6 0 0 1 6 6 v44 h-795.9 z" fill="#dde7f3"/>
+<text x="52.0" y="740.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933">ordem_servico_peca</text>
+<text x="52.0" y="757.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#52606d">sem classe correspondente</text>
+<text x="52.0" y="790.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">PK,FK</text>
+<text x="102.0" y="790.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">os_id</text>
+<text x="274.8" y="790.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="400.6" y="790.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="487.2" y="790.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">-&gt; ordem_servico.os_id  ON DELETE NO ACTION</text>
+<text x="52.0" y="810.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">PK,FK</text>
+<text x="102.0" y="810.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">peca_id</text>
+<text x="274.8" y="810.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="400.6" y="810.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="487.2" y="810.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">-&gt; peca.peca_id  ON DELETE NO ACTION</text>
+<text x="52.0" y="830.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="102.0" y="830.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">ospe_qt_peca</text>
+<text x="274.8" y="830.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="400.6" y="830.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="52.0" y="850.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="102.0" y="850.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">ospe_preco_unitario</text>
+<text x="274.8" y="850.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">decimal(10,2)</text>
+<text x="400.6" y="850.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="52.0" y="870.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="102.0" y="870.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">OSPE_CRIADO_EM</text>
+<text x="274.8" y="870.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="400.6" y="870.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="52.0" y="890.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="102.0" y="890.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">OSPE_ATUALIZADO_EM</text>
+<text x="274.8" y="890.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="400.6" y="890.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<line x1="52.0" y1="902.0" x2="823.9" y2="902.0" stroke="#4a6785" stroke-opacity="0.45"/>
+<text x="52.0" y="918.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">IDX (peca_id)</text>
+<text x="52.0" y="936.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">CK ck_ospe_valores</text>
+<rect x="1005.9" y="718.0" width="770.1" height="286.0" rx="6" fill="#f4f7fb" stroke="#4a6785" stroke-width="1.5"/>
+<path d="M1005.9 724.0 a6 6 0 0 1 6 -6 h758.1 a6 6 0 0 1 6 6 v44 h-770.1 z" fill="#dde7f3"/>
+<text x="1017.9" y="740.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933">pagamento</text>
+<text x="1017.9" y="757.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#52606d">sem classe correspondente</text>
+<text x="1017.9" y="790.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">PK</text>
+<text x="1049.9" y="790.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">paga_id</text>
+<text x="1214.8" y="790.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="1340.6" y="790.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1017.9" y="810.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="1049.9" y="810.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">paga_metodo</text>
+<text x="1214.8" y="810.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">varchar(45)</text>
+<text x="1340.6" y="810.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1017.9" y="830.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="1049.9" y="830.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">paga_valor</text>
+<text x="1214.8" y="830.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">decimal(10,2)</text>
+<text x="1340.6" y="830.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1017.9" y="850.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">UK</text>
+<text x="1049.9" y="850.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">paga_nota_fiscal</text>
+<text x="1214.8" y="850.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">varchar(44)</text>
+<text x="1340.6" y="850.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NULL</text>
+<text x="1017.9" y="870.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="1049.9" y="870.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">paga_status</text>
+<text x="1214.8" y="870.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">varchar(20)</text>
+<text x="1340.6" y="870.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1017.9" y="890.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="1049.9" y="890.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">paga_parcelado</text>
+<text x="1214.8" y="890.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">bool</text>
+<text x="1340.6" y="890.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1017.9" y="910.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="1049.9" y="910.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">paga_dt_pagamento</text>
+<text x="1214.8" y="910.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="1340.6" y="910.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NULL</text>
+<text x="1017.9" y="930.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">FK</text>
+<text x="1049.9" y="930.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">os_id</text>
+<text x="1214.8" y="930.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="1340.6" y="930.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1427.3" y="930.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">-&gt; ordem_servico.os_id  ON DELETE NO ACTION</text>
+<text x="1017.9" y="950.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="1049.9" y="950.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">PAGA_CRIADO_EM</text>
+<text x="1214.8" y="950.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="1340.6" y="950.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1017.9" y="970.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="1049.9" y="970.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">PAGA_ATUALIZADO_EM</text>
+<text x="1214.8" y="970.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="1340.6" y="970.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<line x1="1017.9" y1="982.0" x2="1763.9" y2="982.0" stroke="#4a6785" stroke-opacity="0.45"/>
+<text x="1017.9" y="998.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#52606d">IDX (os_id)</text>
+<rect x="1945.9" y="718.0" width="795.9" height="198.0" rx="6" fill="#f4f7fb" stroke="#4a6785" stroke-width="1.5"/>
+<path d="M1945.9 724.0 a6 6 0 0 1 6 -6 h783.9 a6 6 0 0 1 6 6 v44 h-795.9 z" fill="#dde7f3"/>
+<text x="1957.9" y="740.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933">pagamento_parcelas</text>
+<text x="1957.9" y="757.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#52606d">sem classe correspondente</text>
+<text x="1957.9" y="790.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">PK,FK</text>
+<text x="2007.9" y="790.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">paga_id</text>
+<text x="2172.9" y="790.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">int</text>
+<text x="2322.2" y="790.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="2408.8" y="790.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">-&gt; pagamento.paga_id  ON DELETE NO ACTION</text>
+<text x="1957.9" y="810.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">PK</text>
+<text x="2007.9" y="810.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">papa_numero</text>
+<text x="2172.9" y="810.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">tinyint unsigned</text>
+<text x="2322.2" y="810.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1957.9" y="830.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="2007.9" y="830.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">papa_valor</text>
+<text x="2172.9" y="830.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">decimal(10,2)</text>
+<text x="2322.2" y="830.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1957.9" y="850.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="2007.9" y="850.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">papa_vencimento</text>
+<text x="2172.9" y="850.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">date</text>
+<text x="2322.2" y="850.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1957.9" y="870.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="2007.9" y="870.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">papa_dt_pagamento</text>
+<text x="2172.9" y="870.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="2322.2" y="870.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NULL</text>
+<text x="1957.9" y="890.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="2007.9" y="890.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">PAPA_CRIADO_EM</text>
+<text x="2172.9" y="890.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="2322.2" y="890.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<text x="1957.9" y="910.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933"></text>
+<text x="2007.9" y="910.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">PAPA_ATUALIZADO_EM</text>
+<text x="2172.9" y="910.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1f2933">datetime</text>
+<text x="2322.2" y="910.0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#52606d">NOT NULL</text>
+<rect x="813.0" y="260.5" width="45.2" height="18.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="835.6" y="273.3" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">(0,1)</text>
+<rect x="721.0" y="239.4" width="45.2" height="18.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="743.6" y="252.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">(0,N)</text>
+<rect x="1883.4" y="828.4" width="45.2" height="18.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1906.0" y="841.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">(1,1)</text>
+<rect x="1793.3" y="832.6" width="45.2" height="18.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1815.9" y="845.4" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">(0,N)</text>
+<rect x="1316.6" y="672.5" width="45.2" height="18.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1339.2" y="685.3" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">(1,1)</text>
+<rect x="1306.1" y="635.9" width="45.2" height="18.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1328.7" y="648.7" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">(0,N)</text>
+<rect x="644.7" y="689.3" width="45.2" height="18.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="667.3" y="702.1" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">(1,1)</text>
+<rect x="817.3" y="589.9" width="45.2" height="18.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="839.9" y="602.7" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">(0,N)</text>
+<rect x="1729.0" y="281.2" width="45.2" height="18.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1751.6" y="294.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">(1,1)</text>
+<rect x="1638.2" y="294.5" width="45.2" height="18.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1660.8" y="307.3" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1f2933">(0,N)</text>
+<text x="40.0" y="1124.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#52606d">Notação: PK chave primária; FK chave estrangeira (-&gt; tabela.coluna e regra ON DELETE; NO ACTION, padrão do InnoDB, age como RESTRICT); UK restrição de unicidade; IDX índice; CK restrição CHECK; TG gatilho.</text>
+<text x="40.0" y="1144.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#52606d">NOT NULL: coluna obrigatória; NULL: aceita vazio. Tipos como declarados no schema.sql (MySQL 8, InnoDB). FK para tabela de outra área aparece só no texto, sem linha.</text>
+<text x="40.0" y="1164.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#52606d">(mín,máx) junto à tabela: quantas linhas dela se ligam a uma linha da outra. Ex.: (1,1) na filha = toda linha tem exatamente 1 pai; (0,N) no pai = pode ter 0 ou mais filhas; (0,1) = no máximo 1.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2MTAzYmJiOS0wZDgxLTQ5ZjQtOTcxNy0xYmIzZjg3NGQ4OTMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJo8ZnkJow1qXvwQdTp55uUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2ZjA4MjJhNi0yMGEwLTQ3MGYtOWI4Ni0zMTliMDMyMTU4ZmZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonb4J+kYJCc+Yet0r8JNLiAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggeEGgxSE5W1iexU93VQooQ+I4Oo4mMhullarKbtWsP62kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBx796EO3MnZlX3FPzIy0K4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEeMd1PATs94eqtCE1NxclTc4QotVp5uUyzw4qEbJcuUZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GYbJZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjYxMDNiYmI5LTBkODEtNDlmNC05NzE3LTFiYjNmODc0ZDg5My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjY4OWY1YTliLTkxNTctNDYzZS05NjM4LTllNzQ5ZGUxZGY2MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB4QaDFITlbWJ7FT3dVCihD4jg6jiYyG6WVqspu1aw/raJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggIrI2e8O3nODp1ctBXXIpHUCodnZBFX7PA7Z4yU5BPn6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg3KWxbzall7sPzJ4XkG9SSF4dmpWDbdJvsXQZmj9ghmx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQD4nFmu5z0LMvSYsun+swfzmxjoRtafpohnNhhTz61F3yVQkgZXQolCfFTBKkcQ8zCG7oYTvfkCAGvLBxQNIjPY=</c2pa:manifest></metadata></svg>
