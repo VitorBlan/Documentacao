@@ -49,11 +49,12 @@ As necessidades estão em linguagem de negócio. A coluna "Registrado como" indi
 
 | Perfil            | Quem é                                       | O que faz no sistema                                                              |
 | ----------------- | -------------------------------------------- | --------------------------------------------------------------------------------- |
-| Secretária        | Funcionária do balcão, com cadastro especial | Atende o cliente, cadastra clientes e veículos, registra orçamentos, OS e estoque |
+| Secretária        | Funcionária do balcão, com cadastro especial | Atende o cliente, cadastra clientes e veículos, registra orçamentos e OS e acompanha a agenda dos boxes |
+| Estoquista        | Funcionário responsável pelo estoque         | Cadastra e atualiza peças e distribuidoras e acompanha o aviso de estoque mínimo  |
+| Gerente           | Responsável pela oficina                     | Acompanha o status das OS e o uso dos boxes e consulta os relatórios              |
 | Mecânico          | Funcionário que executa o serviço            | Analisa o veículo e monta o orçamento; executa a OS no box designado              |
-| Gestor da oficina | Responsável pela oficina                     | Acompanha o status das OS e o uso dos boxes                                       |
 
-No Milestone 1, apenas a secretária tem login no sistema.
+Secretária, estoquista e gerente entram no sistema com login e senha próprios, e cada perfil acessa apenas as suas áreas. O mecânico não tem login: ele é designado à OS e aparece nos registros dela.
 
 ## 6. Restrições
 
@@ -120,7 +121,7 @@ Enquanto não houver resposta, a equipe registra a premissa adotada.
 5. Por quais meios o cliente responde ao orçamento, além de presencial, telefone e mensagem?
 6. O pagamento do serviço (inclusive parcelado) entra no sistema?
 7. O cadastro de distribuidoras é necessário, ou basta o nome do fornecedor na peça?
-8. Mecânico e gestor da oficina terão login em uma etapa futura?
+8. O mecânico terá login em uma etapa futura, por exemplo para registrar o andamento da OS?
 9. Por quanto tempo o histórico do veículo e das OS deve ser guardado?
 
 ## Veja também

@@ -17,7 +17,7 @@ Por que fazer:
 
 | Código | Objetivo                                                | Requisitos    | Casos de uso                            |
 | ------ | ------------------------------------------------------- | ------------- | --------------------------------------- |
-| OBJ-01 | Controlar o acesso da secretária                        | RF-01, RNF-02 | Sem UC no catálogo                      |
+| OBJ-01 | Controlar o acesso, com login e senha por funcionário   | RF-01, RNF-02 | Sem UC no catálogo                      |
 | OBJ-02 | Atender no balcão e cadastrar clientes e veículos       | RF-01         | UC-001 a UC-005, UC-008, UC-011, UC-012 |
 | OBJ-03 | Orçar antes do serviço e registrar a decisão do cliente | RF-02         | UC-006, UC-007, UC-009, UC-010          |
 | OBJ-04 | Acompanhar a OS e o histórico de status                 | RF-06         | UC-013, UC-014                          |
@@ -51,12 +51,12 @@ O detalhamento (histórias e critérios de aceite em Gherkin) está nas issues d
 
 | Requisito                                  | Conteúdo                                                                    | Histórias                     |
 | ------------------------------------------ | --------------------------------------------------------------------------- | ----------------------------- |
-| RF-01 Atendimento                          | Login da secretária, balcão, clientes, veículos e retirada                  | US-001 a US-015               |
-| RF-02 Orçamento e aprovação do serviço     | Montagem item a item, aprovação ou recusa, meio da resposta                 | US-016, US-017, US-018, US-26 |
-| RF-03 Distribuição entre boxes e mecânicos | Designação, um veículo por box, início e conclusão                          | US-20                         |
+| RF-01 Atendimento                          | Login dos funcionários, balcão, clientes, veículos e retirada               | US-001 a US-015               |
+| RF-02 Orçamento e aprovação do serviço     | Montagem item a item, aprovação ou recusa, meio da resposta                 | US-016, US-017, US-018, US-026 |
+| RF-03 Distribuição entre boxes e mecânicos | Designação, um veículo por box, início e conclusão                          | #42 (agenda de boxes; sugestão: US-025) |
 | RF-04 Histórico do veículo                 | Consulta das OS anteriores pela placa                                       | US-029, US-030                |
 | RF-05 Controle de estoque de peças         | Cadastro, consulta, edição, exclusão, filtro e aviso de mínimo              | US-019 a US-024               |
-| RF-06 Ordem de serviço                     | Ciclo de status e histórico de cada mudança                                 | US-27, US-28                  |
+| RF-06 Ordem de serviço                     | Ciclo de status e histórico de cada mudança                                 | US-027, US-028                |
 | RF-07 Relatório da OS                      | Cliente, funcionário, mecânico, valor total e datas                         | Sem história                  |
 | RNF-01 a RNF-05                            | Usabilidade, segurança, desempenho, disponibilidade e integridade dos dados | Sem história                  |
 
@@ -65,9 +65,10 @@ O detalhamento (histórias e critérios de aceite em Gherkin) está nas issues d
 | Quem                       | Papel no projeto                                                        |
 | -------------------------- | ----------------------------------------------------------------------- |
 | Antônio Júnior             | Cliente; define as regras de negócio e valida as entregas               |
-| Secretária (ACT-01)        | Único perfil com login no Milestone 1; atende no balcão e registra tudo |
-| Mecânico (ACT-02)          | Monta o orçamento e executa a OS no box designado                       |
-| Gestor da oficina (ACT-03) | Acompanha o status das OS e o uso dos boxes                             |
+| Secretária (ACT-01)        | Perfil com login; atende no balcão e registra orçamentos e OS           |
+| Mecânico (ACT-02)          | Sem login; monta o orçamento e executa a OS no box designado            |
+| Gerente (ACT-03)           | Perfil com login; acompanha as OS, o uso dos boxes e os relatórios      |
+| Estoquista (ACT-04)        | Perfil com login; cuida das peças, do estoque e das distribuidoras      |
 | Clientes da oficina        | Donos dos veículos; aprovam ou recusam o orçamento                      |
 | Equipe de desenvolvimento  | Hugo Brandão, Vitor Blan, Cauã Rodrigo e João Andrade                   |
 | Professor avaliador        | Valida os artefatos pelas milestones                                    |
@@ -90,7 +91,7 @@ O detalhamento (histórias e critérios de aceite em Gherkin) está nas issues d
 - O cliente pode pedir novas funcionalidades ao longo do projeto.
 - O cliente pode pedir mudanças em funcionalidades já prontas.
 - O orçamento vem antes da OS: a OS só nasce de um orçamento aprovado.
-- No Milestone 1, só a secretária tem login no sistema.
+- Cada funcionário que usa o sistema tem login e senha próprios. Os perfis são secretária, estoquista e gerente; o mecânico não tem login.
 - O cliente responde as perguntas da RFP até o início da modelagem.
 
 ## Restrições
@@ -128,4 +129,4 @@ O canvas do Milestone 1 planejava wireframes, protótipo e Site Map no Milestone
 - [Glossário](glossario.md)
 - [Processo](../02-processo/README.md)
 - [Requisitos funcionais](../03-requisitos/requisitos-funcionais.md)
-- [Casos de uso](../05-modelagem/casos-de-uso/casos-de-uso.svg)
+- [Casos de uso](../05-modelagem/casos-de-uso/README.md)
