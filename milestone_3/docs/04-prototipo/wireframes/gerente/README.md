@@ -12,7 +12,7 @@ Estes wireframes mostram a área de relatórios, que o site map atribui ao geren
 
 Os casos de uso reproduzem os vínculos registrados nas issues do GitLab, conforme o índice de [historias-de-usuario.md](../../../03-requisitos/historias-de-usuario.md#índice).
 
-A área de Relatórios reúne os relatórios disponíveis da oficina em cartões, com busca e filtros por frequência e data. Pelo site map, é a área do gerente. A área ainda não tem modelo IFML.
+A área de Relatórios reúne os relatórios disponíveis da oficina em cartões, com busca e filtros por frequência e data. Pelo site map, é a área do gerente. A navegação está modelada no [IFML-10](../../ifml/README.md#ifml-10-relatórios).
 
 ## Lista de relatórios
 
@@ -34,9 +34,9 @@ O RF-07 (relatório da ordem de serviço) e o UC-023 não têm história de usu�
 
 | ID | Divergência | Telas | Tratamento proposto |
 |---|---|---|---|
-| W-30 | A tela "Ver informações de um relatório" está no site map, mas não foi desenhada. | — | Desenhar a tela do relatório da OS (SM-01) |
+| W-30 | A tela "Ver informações de um relatório" está no site map, mas não foi desenhada. | — | Desenhar a tela do relatório da OS (PN-02) |
 | W-31 | A área de Relatórios não tem história de usuário. | T-GER-01 | Registrar a história a partir do RF-07 (PN-01) |
-| W-32 | A tela mostra o menu completo da secretária, embora o site map reserve a área ao gerente. | T-GER-01 | Desenhar o menu do gerente (SM-05) |
+| W-32 | A tela mostra o menu completo da secretária, embora o site map reserve a área ao gerente. | T-GER-01 | Desenhar o menu do gerente (PN-03) |
 | W-33 | A tela foi exportada a partir da seção "10 · Relatórios" do Figma, e não do quadro; por isso o arquivo inclui o rótulo "Tela principal" e tem 1680×1250. | T-GER-01 | Reexportar só o quadro da tela (PN-05; ver R-05 em [Rótulos](../rotulos/README.md)) |
 
 ## Veja também

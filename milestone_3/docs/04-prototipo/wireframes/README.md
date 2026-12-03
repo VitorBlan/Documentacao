@@ -29,8 +29,6 @@ Os READMEs das pastas conferem cada cenário Gherkin das histórias contra as te
 
 O cenário de conclusão da US-028 aparece duas vezes na secretária, porque as Ordens de serviço e a Agenda dos boxes o atendem. A maior parte dos cenários não desenhados são estados de erro (placa duplicada, código duplicado, campo obrigatório em branco). As duas divergências são a OS sem formulário próprio (US-008) e o CPF bloqueado na edição do cliente (US-004).
 
-O protótipo do modelo da disciplina (FilaCidadã), com as pastas por perfil deixadas pelo professor, está guardado em [conteudo antigo](<../conteudo antigo/README.md>).
-
 ## Veja também
 
 - [Índice do protótipo e revisão de usabilidade](../README.md)

@@ -2,7 +2,7 @@
 
 Fábrica de Software I · Protótipo do sistema · Milestones 2 e 3
 
-Este diretório reúne os sete modelos IFML (Interaction Flow Modeling Language) do Bancada, o sistema de gestão de oficina mecânica da RFP 2. Cada modelo cobre uma área do menu lateral e descreve como a secretária passa de uma página para outra, quais eventos disparam ações no sistema, quais parâmetros viajam entre os elementos e o que acontece quando uma ação falha.
+Este diretório reúne os dez modelos IFML (Interaction Flow Modeling Language) do Bancada, o sistema de gestão de oficina mecânica da RFP 2. Cada modelo cobre uma área do menu lateral e descreve como o usuário passa de uma página para outra, quais eventos disparam ações no sistema, quais parâmetros viajam entre os elementos e o que acontece quando uma ação falha.
 
 Os diagramas foram desenhados na página "02 · IFML" do arquivo do Figma "[Gestão de Oficina Mecânica](https://www.figma.com/design/EHj0Js5KtOJ88TRQd5fTJI/Gest%C3%A3o-de-Oficina-Mec%C3%A2nica?node-id=10164-723)" e exportados em SVG. As páginas modeladas correspondem às telas dos [wireframes](../wireframes/README.md), e cada componente indica a história de usuário do GitLab que o justifica.
 
@@ -17,8 +17,11 @@ Os diagramas foram desenhados na página "02 · IFML" do arquivo do Figma "[Gest
 | IFML-05 | [Orçamentos](#ifml-05-orçamentos)                     | Atendimento › Orçamento          | US-016, US-017, US-018, US-026                 | [secretaria](../wireframes/secretaria/README.md) (T-SEC-22 a T-SEC-43)                                                      |
 | IFML-06 | [Histórico do veículo](#ifml-06-histórico-do-veículo) | Cadastros › Veículos › Histórico | US-029, US-030                                 | [secretaria](../wireframes/secretaria/README.md) (T-SEC-17 a T-SEC-21)                                          |
 | IFML-07 | [Peças e estoque](#ifml-07-peças-e-estoque)           | Cadastros › Peças e estoque      | US-019 a US-024                                | [estoquista](../wireframes/estoquista/README.md) (T-EST-01 a T-EST-11)                              |
+| IFML-08 | [Agenda dos boxes](#ifml-08-agenda-dos-boxes)         | Atendimento › Agenda dos boxes   | #42, US-028                                    | [secretaria](../wireframes/secretaria/README.md) (T-SEC-53 a T-SEC-57)                              |
+| IFML-09 | [Distribuidoras](#ifml-09-distribuidoras)             | Cadastros › Distribuidoras       | sem US (UC-015, UC-016, UC-018, UC-019)        | [estoquista](../wireframes/estoquista/README.md) (T-EST-12 a T-EST-17)                              |
+| IFML-10 | [Relatórios](#ifml-10-relatórios)                     | Gestão › Relatórios              | sem US (RF-07, UC-023)                         | [gerente](../wireframes/gerente/README.md) (T-GER-01)                                               |
 
-O [site map](../site-map.md) distribui as áreas entre três perfis: secretária, estoquista e gerente. Os modelos concentram-se na secretária, que é quem mais usa o sistema, e a divisão segue as áreas do menu lateral (Atendimento, Cadastros e Gestão), não os perfis. O IFML-07 descreve as telas de peças, que no site map pertencem ao estoquista.
+O [site map](../site-map.md) distribui as áreas entre três perfis: secretária, estoquista e gerente. Os modelos concentram-se na secretária, que é quem mais usa o sistema, e a divisão segue as áreas do menu lateral (Atendimento, Cadastros e Gestão), não os perfis. O IFML-07 e o IFML-09 descrevem as telas de peças e de distribuidoras, que no site map pertencem ao estoquista, e o IFML-10 descreve os relatórios do gerente.
 
 ## Notação usada
 
@@ -27,7 +30,7 @@ A notação segue a especificação OMG IFML 1.0 (§7.4, Tabelas 7.1 e 7.2) e o 
 | Elemento IFML                                     | Representação no SVG                                                   | Uso neste protótipo                                                                                  |
 | ------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | ViewContainer «Page»                              | Retângulo grande com borda escura e rótulo «Page»                      | Página da aplicação, correspondente a uma tela ou a um grupo de estados de tela                      |
-| ViewContainer «Modal»                             | Retângulo com rótulo «Modal»                                           | Janela sobreposta à página (usada em Peças e estoque)                                                |
+| ViewContainer «Modal»                             | Retângulo com rótulo «Modal»                                           | Janela sobreposta à página (usada em Peças e estoque e na Agenda dos boxes)                                                |
 | Landmark `[L]`                                    | Marcação laranja ao lado do nome da página                             | Página alcançável de qualquer ponto pelo menu lateral; por isso não se desenham fluxos até ela       |
 | Default `[D]`                                     | Marcação laranja em uma página ou subcontêiner                         | Página ou estado exibido primeiro (Login como estado inicial, aba ou modo padrão)                    |
 | XOR `[XOR]`                                       | Marcação laranja em uma página com subcontêineres                      | Apenas um subcontêiner fica visível por vez (Leitura × Edição, abas de status, estados do resultado) |
@@ -236,22 +239,92 @@ Fluxos:
 
 Pendência: as US-019 a US-024 não têm critérios em Gherkin no GitLab. Os ramos `ko` marcados "(a confirmar)" dependem desses critérios.
 
+## IFML-08: Agenda dos boxes
+
+![IFML-08: Agenda dos boxes](ifml-08-agenda-boxes.svg)
+
+Arquivo: [ifml-08-agenda-boxes.svg](ifml-08-agenda-boxes.svg). Página: Agenda dos boxes `[L]`. Janelas modais: Designar box e mecânico e Concluir serviço.
+
+| Elemento                                                                                   | Tipo IFML | Contêiner                     | História    |
+| ------------------------------------------------------------------------------------------ | --------- | ----------------------------- | ----------- |
+| Boxes (número, situação livre ou em execução; OS, placa, mecânico e início do serviço)     | List      | Agenda dos boxes              | #42         |
+| OS aguardando designação (número da OS, placa, cliente; status aberta e sem box)           | List      | Agenda dos boxes              | #42         |
+| Designação (OS, box livre e mecânico responsável, todos obrigatórios)                      | Form      | Modal Designar box e mecânico | #42         |
+| Designar box e mecânico                                                                    | Action    | n/a                           | #42         |
+| Serviço em execução (box, placa, mecânico responsável, início; pergunta de confirmação)    | Details   | Modal Concluir serviço        | US-028, #42 |
+| Concluir serviço (registra o fim do serviço e libera o box)                                | Action    | n/a                           | US-028      |
+
+Fluxos:
+
+1. A página mostra todos os boxes com a situação calculada a partir da OS em execução, e a lista das OS abertas que ainda não têm box.
+2. Em "designar", abre-se o modal de designação com o `OID OS`. Os boxes em execução aparecem desabilitados na seleção.
+3. Em "confirmar", `Designar box e mecânico` coloca a OS em execução no box escolhido e devolve a agenda atualizada com `ok` (`OID box`). Com `ko` (box ocupado por outra OS), o modal permanece aberto com a mensagem.
+4. Em "concluir serviço", abre-se o modal de conclusão com o `OID box`. Em "confirmar", `Concluir serviço` registra o fim do serviço e devolve a agenda com o box livre (`ok`). Com `ko` (horário de fim anterior ao de início), o modal permanece aberto.
+
+Pendência: a Agenda dos boxes não tem caso de uso próprio no catálogo; os requisitos RF-030, RF-035 e RF-036 estão ligados ao UC-013 e ao UC-014. O mecânico é escolhido pela secretária porque não tem login.
+
+## IFML-09: Distribuidoras
+
+![IFML-09: Distribuidoras](ifml-09-distribuidoras.svg)
+
+Arquivo: [ifml-09-distribuidoras.svg](ifml-09-distribuidoras.svg). Páginas: Lista de distribuidoras `[L]`, Distribuidora `[XOR]` (Leitura `[D]` e Edição) e Nova distribuidora.
+
+| Elemento                                                                                        | Tipo IFML | Contêiner                | História |
+| ----------------------------------------------------------------------------------------------- | --------- | ------------------------ | -------- |
+| Distribuidoras (nome, CNPJ, telefone, e-mail)                                                   | List      | Lista de distribuidoras  | sem US   |
+| Distribuidora (nome, CNPJ, telefone, e-mail, endereço)                                          | Details   | Distribuidora › Leitura  | sem US   |
+| Peças fornecidas (peça, quantidade, custo unitário)                                             | List      | Distribuidora › Leitura  | sem US   |
+| Editar distribuidora                                                                            | Form      | Distribuidora › Edição   | sem US   |
+| Atualizar distribuidora                                                                         | Action    | n/a                      | sem US   |
+| Nova distribuidora (nome, CNPJ, telefone, e-mail, logradouro, número e bairro obrigatórios)     | Form      | Nova distribuidora       | sem US   |
+| Cadastrar distribuidora                                                                         | Action    | n/a                      | sem US   |
+
+Fluxos:
+
+1. Selecionar uma distribuidora abre a página Distribuidora no modo Leitura, com o `OID distribuidora`, mostrando os dados e as peças que ela fornece.
+2. Em "editar", a página passa ao modo Edição, com os campos preenchidos. Em "salvar", `Atualizar distribuidora` volta à Leitura com `ok`, ou mantém a Edição com `ko` (CNPJ, telefone ou e-mail já cadastrado em outra distribuidora).
+3. Em "nova", abre-se a página Nova distribuidora. `Cadastrar distribuidora` leva à Leitura da distribuidora criada com `ok` (`OID distribuidora`), ou mantém o formulário com `ko` (CNPJ, telefone ou e-mail já cadastrado).
+
+Pendência: a área não tem história no GitLab (PN-01). O modelo se apoia nos casos de uso UC-015, UC-016, UC-018 e UC-019 e nos requisitos RF-040 a RF-042, RF-045 e RF-046.
+
+## IFML-10: Relatórios
+
+![IFML-10: Relatórios](ifml-10-relatorios.svg)
+
+Arquivo: [ifml-10-relatorios.svg](ifml-10-relatorios.svg). Páginas: Relatórios `[L]` e Relatório de ordens de serviço.
+
+| Elemento                                                                                           | Tipo IFML | Contêiner                       | História |
+| -------------------------------------------------------------------------------------------------- | --------- | ------------------------------- | -------- |
+| Relatórios disponíveis (no protótipo, apenas "Relatório de Ordens de Serviço")                     | List      | Relatórios                      | sem US   |
+| Período (data inicial, data final)                                                                 | Form      | Relatório de ordens de serviço  | sem US   |
+| Ordens de serviço (cliente, funcionário, mecânico, valor total, data de abertura e de fechamento)  | List      | Relatório de ordens de serviço  | sem US   |
+
+Fluxos:
+
+1. Em "abrir", o relatório escolhido abre a página correspondente, com o parâmetro `relatório`.
+2. Em "filtrar", o período atualiza a lista de ordens de serviço na mesma página.
+
+Pendência: o relatório não tem história no GitLab; o modelo segue o RF-07 (#43), o UC-023 e o RF-053. A página Relatório de ordens de serviço corresponde ao nó "Ver informações de um relatório" do site map, que ainda não tem wireframe (PN-02).
+
 ## Parâmetros
 
 | Parâmetro        | Origem                                                             | Destino                                     | Modelos    |
 | ---------------- | ------------------------------------------------------------------ | ------------------------------------------- | ---------- |
 | sessão           | Autenticar (`ok`)                                                  | Painel                                      | 01         |
 | termo            | Formulário de busca                                                | Lista da mesma página                       | 02, 03     |
-| filtros          | Formulário de filtro                                               | Lista da mesma página                       | 04, 07     |
+| filtros          | Formulário de filtro                                               | Lista da mesma página                       | 04, 07, 10 |
 | OID cliente      | Linha da lista de clientes ou Atualizar cliente (`ok`)             | Página Cliente                              | 02         |
 | OID cliente novo | Cadastrar cliente (`ok`)                                           | Página Cliente                              | 02         |
 | OID veículo      | Lista de veículos, veículos do cliente ou Localizar veículo (`ok`) | Página Veículo ou resultado do histórico    | 02, 03, 06 |
 | OID veículo novo | Cadastrar veículo (`ok`)                                           | Página Veículo                              | 03         |
 | placa            | "ver histórico" ou "cadastrar veículo"                             | Histórico do veículo ou Novo veículo        | 03, 06     |
-| OID OS           | Lista do Painel, lista de OS ou ações da OS (`ok`)                 | Página Ordem de serviço ou página Orçamento | 01, 04, 05 |
+| OID OS           | Lista do Painel, lista de OS, OS aguardando designação ou ações da OS (`ok`) | Página Ordem de serviço, página Orçamento ou modal de designação | 01, 04, 05, 08 |
 | OID OS nova      | Abrir OS (`ok`)                                                    | Página Ordem de serviço                     | 04         |
 | OID orçamento    | Linha de uma aba do histórico ou Adicionar item (`ok`)             | Página Orçamento                            | 05         |
 | OID peça         | Linha das listas de peças ou Atualizar peça (`ok`)                 | Detalhe da peça                             | 07         |
+| OID box          | Linha da lista de boxes ou Designar box e mecânico (`ok`)          | Modal Concluir serviço ou agenda            | 08         |
+| OID distribuidora | Linha da lista de distribuidoras ou Cadastrar distribuidora (`ok`) | Página Distribuidora                       | 09         |
+| relatório        | Linha da lista de relatórios                                       | Página do relatório                         | 10         |
 
 ## Correções de rastreabilidade
 
@@ -264,7 +337,7 @@ Os rodapés do IFML-04 e do IFML-05 foram desenhados antes da revisão das hist�
 
 ## Limites do modelo
 
-- As áreas Balcão, Agenda dos boxes e Relatórios ainda não têm modelo IFML. As telas da Agenda dos boxes (T-SEC-53 a T-SEC-57) e de Relatórios (T-GER-01) estão nos wireframes.
+- A área Balcão e o Painel do estoquista ainda não têm modelo IFML. A página Relatório de ordens de serviço (IFML-10) foi modelada a partir dos requisitos, porque ainda não tem wireframe.
 - Os modelos não desenham fluxos até as páginas `[L]`, porque o menu lateral as alcança de qualquer ponto. Pela mesma razão, o breadcrumb não aparece nos diagramas.
 - Assume-se sessão válida em todos os modelos, exceto no IFML-01. O comportamento de sessão expirada não está modelado.
 - Os nomes das ações (`Autenticar`, `Abrir OS`, `Registrar decisão`) descrevem operações do sistema. Eles não correspondem a classes do domínio nem a endpoints, porque a API ainda não foi implementada.

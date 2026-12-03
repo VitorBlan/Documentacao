@@ -29,7 +29,7 @@ Marcação: `[x]` indica que a verificação foi atendida pelo conteúdo atual d
 | PM Canvas | A tabela de requisitos cita `US-20` na RF-03 (a história da RF-03 é a #42; a US-020 é de peças, na RF-05) e escreve `US-26`, `US-27` e `US-28` fora do padrão `US-NNN` | Corrigir [pm-canvas.md](../01-visao/pm-canvas.md) e conferir o SVG |
 | RFP e glossário | A conferência dos termos contra os requisitos não foi feita nesta revisão | Ler os requisitos com o glossário aberto |
 | Histórias e backlog | Há casos de uso sem história no catálogo, entre eles os de distribuidoras (UC-015, UC-016, UC-018 e UC-019) e o de relatórios (UC-023) | Lacunas L-02 e L-17 de [lacunas.md](../07-rastreabilidade/lacunas.md) |
-| Site map | A tela de designação de box e a de alertas de estoque não têm nó no mapa | SM-02 e SM-03 do [site map](../04-prototipo/site-map.md#divergências-entre-o-site-map-e-os-wireframes) |
+| Site map | Os nós de designação de box e de alertas de estoque entraram no mapa em 02/12/2026, mas o `site-map.svg` ainda não foi exportado de novo | PN-08 do [README do protótipo](../04-prototipo/README.md#pendências) |
 | Métricas | Os documentos e os CSV da pasta ainda são os dados de exemplo, fictícios, do modelo da disciplina | Exportar as issues do GitLab do grupo e recalcular |
 
 ## Critério de conclusão

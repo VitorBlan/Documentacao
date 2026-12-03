@@ -346,7 +346,7 @@ Cada status tem a lista e o menu de filtro aberto.
 
 ## Agenda dos boxes
 
-Estes wireframes mostram a distribuição do trabalho entre os boxes e os mecânicos: a agenda com os boxes em execução, a designação de box e mecânico para uma OS aberta e a conclusão do serviço, que libera o box. A área ainda não tem modelo IFML.
+Estes wireframes mostram a distribuição do trabalho entre os boxes e os mecânicos: a agenda com os boxes em execução, a designação de box e mecânico para uma OS aberta e a conclusão do serviço, que libera o box. A navegação está modelada no [IFML-08](../../ifml/README.md#ifml-08-agenda-dos-boxes).
 
 ### Agenda dos boxes
 
@@ -483,10 +483,10 @@ A US-028 pertence ao RF-06, mas o cenário de conclusão também é atendido por
 | W-10 | Os status não seguem o ciclo do IFML-04 (aberta → em execução → concluída): as telas usam "aprovado", "em execução", "concluído" no filtro e "finalizado" na etiqueta. A tela T-SEC-51 mostra OS finalizadas com o título "Ordens de serviço em execução". | T-SEC-44 a T-SEC-51 | Padronizar os nomes e corrigir o título de T-SEC-51 (UX-03) |
 | W-11 | A lista T-SEC-45 mostra números de orçamento (ORC-…) no lugar de números de OS. | T-SEC-45 | Trocar pelos números de OS |
 | W-12 | Finalizar a OS (T-SEC-48) e concluir o serviço do box (T-SEC-54) são duas ações para o mesmo evento. | T-SEC-48, T-SEC-54 | Decidir se as duas telas executam a mesma ação e registrar isso no IFML |
-| W-26 | A tela de designação (T-SEC-56, T-SEC-57) não aparece no site map, que só tem "Lista de box" e "Finalizar serviço do box". | T-SEC-56, T-SEC-57 | Incluir o nó no site map (SM-02) |
+| W-26 | A tela de designação (T-SEC-56, T-SEC-57) não aparece no site map, que só tem "Lista de box" e "Finalizar serviço do box". | T-SEC-56, T-SEC-57 | Resolvida em 02/12/2026: o nó "Designar box e mecânico" foi incluído no site map |
 | W-27 | A agenda mostra um único box em execução (T-SEC-53), enquanto a designação mostra quatro (T-SEC-56); depois da conclusão, a agenda fica vazia sem mensagem (T-SEC-55). | T-SEC-53, T-SEC-55, T-SEC-56 | Usar os mesmos dados nas telas e desenhar o estado vazio (UX-08) |
 | W-28 | O par "Atendimento em curso" e "Cancelar" aparece no cabeçalho da agenda. | T-SEC-53 a T-SEC-56 | Ver UX-06 |
-| W-29 | A área não tem modelo IFML. | T-SEC-53 a T-SEC-57 | Modelar a Agenda dos boxes (PN-04) |
+| W-29 | A área não tinha modelo IFML. | T-SEC-53 a T-SEC-57 | Resolvida em 02/12/2026: a Agenda dos boxes foi modelada no IFML-08 (PN-04) |
 
 ## Veja também
 

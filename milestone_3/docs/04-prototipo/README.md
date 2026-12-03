@@ -8,14 +8,13 @@ Este diretório reúne o protótipo de interface do Bancada, o sistema de gestã
 
 | Artefato | Conteúdo |
 |---|---|
-| [site-map.md](site-map.md) | Níveis, perfis de acesso, hierarquia e tabela tela → história → wireframe → IFML |
+| [site-map.md](site-map.md) | Níveis, hierarquia, perfil de acesso por área e tabela tela para US |
 | [site-map.svg](site-map.svg) | Diagrama do site map (página "01 · Site Map" do Figma) |
-| [ifml/README.md](ifml/README.md) | Notação IFML e descrição dos sete modelos (IFML-01 a IFML-07) |
+| [ifml/README.md](ifml/README.md) | Notação IFML e descrição dos dez modelos (IFML-01 a IFML-10) |
 | [ifml/](ifml/) | Diagramas IFML em SVG (página "02 · IFML" do Figma) |
 | [wireframes/README.md](wireframes/README.md) | Índice dos wireframes por perfil e cobertura dos cenários de aceite |
 | `wireframes/<perfil>/README.md` | Telas de cada perfil (pub, secretaria, estoquista e gerente), regras de comportamento e divergências (W-01 a W-33) |
 | [wireframes/indice-das-telas.md](wireframes/indice-das-telas.md) | Lista das 89 telas, com o nome do quadro original no Figma |
-| [conteudo antigo/](<conteudo antigo/README.md>) | Protótipo do modelo da disciplina (FilaCidadã), guardado como referência; não faz parte do Bancada |
 
 ## Protótipo navegável
 
@@ -29,7 +28,7 @@ As demais páginas do mesmo arquivo guardam os artefatos de modelagem: "01 · Si
 |---|---|---|
 | 0.1 | Milestone 1 (15/09/2026) | Site map inicial com perfil único (secretária) e primeiros wireframes das áreas de atendimento e de cadastros |
 | 0.2 | Milestone 2 | Modelos IFML-01 a IFML-07, ligados aos wireframes e às histórias do GitLab |
-| 0.3 | Milestone 3 (20/11/2026) | Site map com três perfis (secretária, estoquista e gerente); telas de peças redesenhadas, com a versão anterior preservada; telas de distribuidoras, Agenda dos boxes e Relatórios; correção dos rodapés do IFML-04 e do IFML-05 (17/11/2026); reorganização dos wireframes por perfil, no padrão do modelo da disciplina, e esta documentação |
+| 0.3 | Milestone 3 (20/11/2026) | Site map com três perfis (secretária, estoquista e gerente); telas de peças redesenhadas, com a versão anterior preservada; telas de distribuidoras, Agenda dos boxes e Relatórios; correção dos rodapés do IFML-04 e do IFML-05 (17/11/2026); modelos IFML-08 a IFML-10 e nós "Designar box e mecânico" e "Ver alertas de estoque" no site map (02/12/2026); reorganização dos wireframes por perfil, no padrão do modelo da disciplina, e esta documentação |
 
 ## Perfis e convenção de telas
 
@@ -58,7 +57,7 @@ Dentro da pasta da secretária, as telas seguem a ordem das áreas do site map: 
 | GER · Gerente | 1 | [`wireframes/gerente/`](wireframes/gerente/README.md) | Sem história (RF-07) |
 | **Total** | **89** | | |
 
-A ligação de cada tela com o nó do site map e com o modelo IFML está na seção [Tela, história e wireframe](site-map.md#tela-história-e-wireframe) do site map.
+A ligação de cada tela com o caso de uso, a história e o perfil de acesso está na seção [Tabela tela para US](site-map.md#tabela-tela-para-us) do site map. A ligação com os modelos IFML está na tabela de [modelos](ifml/README.md#modelos).
 
 ## Revisão de usabilidade (heurísticas de Nielsen)
 
@@ -100,13 +99,14 @@ Prioridade: UX-01, UX-02 e UX-05 devem ser corrigidos antes da apresentação do
 
 | ID | Pendência | Referência |
 |---|---|---|
-| PN-01 | Registrar no GitLab as histórias das telas sem US: distribuidoras, Painel do estoquista e Relatórios. Depois, trocar "US-xxx" nos nomes dos quadros do Figma. | [SM-04](site-map.md#divergências-entre-o-site-map-e-os-wireframes) |
-| PN-02 | Desenhar o Painel do estoquista e a tela "Ver informações de um relatório", e incluir no site map os nós "Designar box e mecânico" e "Ver alertas de estoque". | SM-01, SM-02, SM-03 |
-| PN-03 | Desenhar o menu lateral de cada perfil com as áreas que o site map lhe atribui. | SM-05 |
-| PN-04 | Modelar em IFML a Agenda dos boxes, as Distribuidoras e os Relatórios. | [Limites do modelo](ifml/README.md#limites-do-modelo) |
+| PN-01 | Registrar no GitLab as histórias das telas sem US: distribuidoras, Painel do estoquista e Relatórios. Depois, trocar "US-xxx" nos nomes dos quadros do Figma. | [Tabela tela para US](site-map.md#tabela-tela-para-us) |
+| PN-02 | Desenhar o Painel do estoquista e a tela "Ver informações de um relatório". Os nós "Designar box e mecânico" e "Ver alertas de estoque" foram incluídos no site map em 02/12/2026. | [Hierarquia](site-map.md#hierarquia) |
+| PN-03 | Desenhar o menu lateral de cada perfil com as áreas que o site map lhe atribui. | [Perfil de acesso por área](site-map.md#perfil-de-acesso-por-área) |
+| PN-04 | Concluída em 02/12/2026: a Agenda dos boxes, as Distribuidoras e os Relatórios foram modelados no IFML-08, no IFML-09 e no IFML-10. | [IFML](ifml/README.md#modelos) |
 | PN-05 | Reexportar a T-GER-01 só com o quadro da tela (ela foi exportada a partir da seção do Figma e incluiu o rótulo "Tela principal") | [Índice das telas](wireframes/indice-das-telas.md) |
 | PN-06 | Corrigir os achados UX-01 a UX-08 no Figma e repetir a revisão heurística. | [Achados abertos](#achados-abertos) |
 | PN-07 | Organizar a página do Figma: criar a seção de Clientes, renomear a seção do histórico do veículo, rotular a seção de peças de novo visual e reunir as telas de versão anterior em uma seção própria; redesenhar o cadastro de peça (T-EST-04) no novo visual. | [rotulos](wireframes/rotulos/README.md#divergências) (R-01 a R-04) e W-20 |
+| PN-08 | Exportar de novo o `site-map.svg` a partir do Figma, para mostrar os nós "Designar box e mecânico" e "Ver alertas de estoque", e decidir se as seções "Agenda dos Box" e "Distribuidora" passam ao plural no diagrama, no menu e nos requisitos. | [Diagrama do mapa do site](site-map.svg) |
 
 ## Veja também
 

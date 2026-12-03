@@ -29,8 +29,8 @@ Marcação: `[x]` indica que a verificação foi atendida pelo conteúdo atual d
 
 | Entrega | Motivo | O que fazer |
 |---|---|---|
-| Protótipo: navegação | Faltam nós no site map; a navegação no Figma não foi conferida nesta revisão | SM-01 a SM-03; percorrer o protótipo no modo de apresentação |
-| IFML | Agenda dos boxes, distribuidoras e relatórios não foram modelados | PN-04 do [README do protótipo](../04-prototipo/README.md#pendências) |
+| Protótipo: navegação | O Painel do estoquista e a tela do relatório não têm wireframe; a navegação no Figma não foi conferida nesta revisão | PN-02 do [README do protótipo](../04-prototipo/README.md#pendências); percorrer o protótipo no modo de apresentação |
+| IFML | A Agenda dos boxes, as Distribuidoras e os Relatórios foram modelados em 02/12/2026 (IFML-08 a IFML-10); falta o Painel do estoquista, que não tem wireframe | PN-02 do [README do protótipo](../04-prototipo/README.md#pendências) |
 | Sequência | O DS-004 não desenha o cadastro da OS nem a guarda de orçamento aprovado | Lacuna L-18 de [lacunas.md](../07-rastreabilidade/lacunas.md) |
 | Atividades | DA-013 a DA-016 têm fluxos trocados | Lacuna L-18 de [lacunas.md](../07-rastreabilidade/lacunas.md) |
 | Estados | DE-002 e DE-003 se contradizem; o box não tem máquina de estados | Lacunas L-05 e L-13 de [lacunas.md](../07-rastreabilidade/lacunas.md) |

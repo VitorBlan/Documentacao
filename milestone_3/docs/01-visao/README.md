@@ -16,16 +16,16 @@ O Bancada é um sistema web de gestão de oficina mecânica de carros. Cada func
 
 Os objetivos são qualitativos. As metas numéricas (tempo de resposta, volume de atendimentos, horário de disponibilidade) ainda estão na lista de perguntas da [RFP](rfp.md), seção 12.
 
-| Código | Objetivo | Casos de uso |
-|---|---|---|
+| Código | Objetivo                                                                                        | Casos de uso                                                                                 |
+| ------ | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | OBJ-01 | Controlar o acesso ao sistema, com login e senha próprios para cada funcionário (RF-01, RNF-02) | Sem UC no catálogo; "Autenticar-se" é incluído por todos (ver [Divergências](#divergências)) |
-| OBJ-02 | Atender no balcão e manter o cadastro de clientes e veículos (RF-01) | UC-001 a UC-005, UC-008, UC-011, UC-012 |
-| OBJ-03 | Orçar o serviço e registrar a decisão do cliente antes da execução (RF-02) | UC-006, UC-007, UC-009, UC-010 |
-| OBJ-04 | Acompanhar a OS e o histórico de status (RF-06) | UC-013, UC-014 |
-| OBJ-05 | Distribuir o trabalho entre boxes e mecânicos (RF-03) | Sem UC no catálogo |
-| OBJ-06 | Controlar o estoque de peças e seus fornecedores (RF-05) | UC-015 a UC-022 |
-| OBJ-07 | Manter o histórico do veículo, consultado pela placa (RF-04) | Sem UC no catálogo |
-| OBJ-08 | Emitir o relatório da ordem de serviço (RF-07) | UC-023 |
+| OBJ-02 | Atender no balcão e manter o cadastro de clientes e veículos (RF-01)                            | UC-001 a UC-005, UC-008, UC-011, UC-012                                                      |
+| OBJ-03 | Orçar o serviço e registrar a decisão do cliente antes da execução (RF-02)                      | UC-006, UC-007, UC-009, UC-010                                                               |
+| OBJ-04 | Acompanhar a OS e o histórico de status (RF-06)                                                 | UC-013, UC-014                                                                               |
+| OBJ-05 | Distribuir o trabalho entre boxes e mecânicos (RF-03)                                           | Sem UC no catálogo                                                                           |
+| OBJ-06 | Controlar o estoque de peças e seus fornecedores (RF-05)                                        | UC-015 a UC-022                                                                              |
+| OBJ-07 | Manter o histórico do veículo, consultado pela placa (RF-04)                                    | Sem UC no catálogo                                                                           |
+| OBJ-08 | Emitir o relatório da ordem de serviço (RF-07)                                                  | UC-023                                                                                       |
 
 ## Escopo
 
@@ -35,44 +35,44 @@ Os objetivos são qualitativos. As metas numéricas (tempo de resposta, volume d
 
 ## Partes interessadas
 
-| Quem                      | Código | Papel no sistema                                                                 | Interesse principal                                                          |
-| ------------------------- | ------ | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Secretária                | ACT-01 | Perfil com login e senha próprios; áreas Painel, Clientes, Carros, Orçamentos, OS e Agenda dos Box | Atender no balcão e registrar orçamentos e OS sem papel                       |
-| Mecânico                  | ACT-02 | Sem login; é designado à OS (`ordem_servico.meca_id`). Aparece nas histórias US-016 e #42 | Saber qual OS e qual box estão designados a ele                              |
-| Gerente                   | ACT-03 | Perfil com login e senha próprios; área Relatórios (UC-023). Nas histórias, aparece como gestor da oficina (US-018 e US-027) | Acompanhar o status das OS, o uso dos boxes e os relatórios                  |
+| Quem                      | Código | Papel no sistema                                                                                                                                       | Interesse principal                                                          |
+| ------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| Secretária                | ACT-01 | Perfil com login e senha próprios; áreas Painel, Clientes, Carros, Orçamentos, OS e Agenda dos Box                                                     | Atender no balcão e registrar orçamentos e OS sem papel                      |
+| Mecânico                  | ACT-02 | Sem login; é designado à OS (`ordem_servico.meca_id`). Aparece nas histórias US-016 e #42                                                              | Saber qual OS e qual box estão designados a ele                              |
+| Gerente                   | ACT-03 | Perfil com login e senha próprios; área Relatórios (UC-023). Nas histórias, aparece como gestor da oficina (US-018 e US-027)                           | Acompanhar o status das OS, o uso dos boxes e os relatórios                  |
 | Estoquista                | ACT-04 | Perfil com login e senha próprios; áreas Painel, Peças e Estoque e Distribuidora (UC-015 a UC-022). Nas histórias, aparece como funcionário de estoque | Manter o estoque de peças e o cadastro das distribuidoras                    |
-| Antônio Júnior            |        |                                                                                  | Cliente do projeto; define as regras de negócio e valida as entregas         |
-| Clientes da oficina       |        |                                                                                  | Donos dos veículos; aprovam ou recusam o orçamento                           |
-| Equipe de desenvolvimento |        |                                                                                  | Hugo Brandão, Vitor Blan, Cauã Rodrigo e João Andrade; produzem os artefatos |
-| Professor avaliador       |        |                                                                                  | Valida os artefatos a cada milestone                                         |
+| Antônio Júnior            |        |                                                                                                                                                        | Cliente do projeto; define as regras de negócio e valida as entregas         |
+| Clientes da oficina       |        |                                                                                                                                                        | Donos dos veículos; aprovam ou recusam o orçamento                           |
+| Equipe de desenvolvimento |        |                                                                                                                                                        | Hugo Brandão, Vitor Blan, Cauã Rodrigo e João Andrade; produzem os artefatos |
+| Professor avaliador       |        |                                                                                                                                                        | Valida os artefatos a cada milestone                                         |
 
 ## Casos de uso do catálogo
 
-| Código | Caso de uso | Ator principal |
-|---|---|---|
-| UC-001 | Cadastro de cliente | ACT-01 |
-| UC-002 | Atualizar informações do cliente | ACT-01 |
-| UC-003 | Visualizar lista de clientes cadastrados | ACT-01 |
-| UC-004 | Cadastro de um veículo | ACT-01 |
-| UC-005 | Atualizar informações do veículo | ACT-01 |
-| UC-006 | Cadastrar orçamento | ACT-01 |
-| UC-007 | Visualizar lista de orçamentos feitos | ACT-01 |
-| UC-008 | Visualizar lista de veículos cadastrados | ACT-01 |
-| UC-009 | Mudar o status do orçamento para recusado | ACT-01 |
-| UC-010 | Mudar o status do orçamento para aprovado | ACT-01 |
-| UC-011 | Visualizar perfil do cliente | ACT-01 |
-| UC-012 | Visualizar informações do veículo | ACT-01 |
-| UC-013 | Mudar status de uma OS para concluída | ACT-01 |
-| UC-014 | Criar OS | ACT-01 |
-| UC-015 | Cadastrar distribuidora | ACT-04 |
-| UC-016 | Atualizar informações da distribuidora | ACT-04 |
-| UC-017 | Cadastrar peça | ACT-04 |
-| UC-018 | Visualizar lista de distribuidoras | ACT-04 |
-| UC-019 | Visualizar informações da distribuidora | ACT-04 |
-| UC-020 | Visualizar lista de peças | ACT-04 |
-| UC-021 | Visualizar informações da peça | ACT-04 |
-| UC-022 | Atualizar informações da peça | ACT-04 |
-| UC-023 | Visualizar lista de relatórios | ACT-03 |
+| Código | Caso de uso                               | Ator principal |
+| ------ | ----------------------------------------- | -------------- |
+| UC-001 | Cadastro de cliente                       | ACT-01         |
+| UC-002 | Atualizar informações do cliente          | ACT-01         |
+| UC-003 | Visualizar lista de clientes cadastrados  | ACT-01         |
+| UC-004 | Cadastro de um veículo                    | ACT-01         |
+| UC-005 | Atualizar informações do veículo          | ACT-01         |
+| UC-006 | Cadastrar orçamento                       | ACT-01         |
+| UC-007 | Visualizar lista de orçamentos feitos     | ACT-01         |
+| UC-008 | Visualizar lista de veículos cadastrados  | ACT-01         |
+| UC-009 | Mudar o status do orçamento para recusado | ACT-01         |
+| UC-010 | Mudar o status do orçamento para aprovado | ACT-01         |
+| UC-011 | Visualizar perfil do cliente              | ACT-01         |
+| UC-012 | Visualizar informações do veículo         | ACT-01         |
+| UC-013 | Mudar status de uma OS para concluída     | ACT-01         |
+| UC-014 | Criar OS                                  | ACT-01         |
+| UC-015 | Cadastrar distribuidora                   | ACT-04         |
+| UC-016 | Atualizar informações da distribuidora    | ACT-04         |
+| UC-017 | Cadastrar peça                            | ACT-04         |
+| UC-018 | Visualizar lista de distribuidoras        | ACT-04         |
+| UC-019 | Visualizar informações da distribuidora   | ACT-04         |
+| UC-020 | Visualizar lista de peças                 | ACT-04         |
+| UC-021 | Visualizar informações da peça            | ACT-04         |
+| UC-022 | Atualizar informações da peça             | ACT-04         |
+| UC-023 | Visualizar lista de relatórios            | ACT-03         |
 
 Os atores de cada caso de uso seguem o [diagrama de casos de uso](../05-modelagem/casos-de-uso/README.md), onde também está a história de origem de cada um. Quando o catálogo e os demais documentos divergem, a seção [Divergências](#divergências) registra.
 

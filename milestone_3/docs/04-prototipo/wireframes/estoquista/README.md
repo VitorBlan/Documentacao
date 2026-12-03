@@ -45,7 +45,7 @@ Esta pasta reúne as telas do estoque. As telas vigentes são as de peças (T-ES
 
 ## Peças: lista, cadastro, detalhe, edição, exclusão e alertas
 
-Telas vigentes. A lista mostra a situação de cada peça em relação ao estoque mínimo. O cadastro T-EST-04 ainda está no modelo anterior e precisa ser redesenhado (W-20).
+Telas vigentes. A lista mostra a situação de cada peça em relação ao estoque mínimo. A navegação está modelada no [IFML-07](../../ifml/README.md#ifml-07-peças-e-estoque). O cadastro T-EST-04 ainda está no modelo anterior e precisa ser redesenhado (W-20).
 
 **T-EST-01 · Peças e estoque · Listagem**
 
@@ -93,7 +93,7 @@ Telas vigentes. A lista mostra a situação de cada peça em relação ao estoqu
 
 ## Distribuidoras
 
-Telas vigentes, ainda sem história registrada. A distribuidora é o fornecedor da peça.
+Telas vigentes, ainda sem história registrada. A distribuidora é o fornecedor da peça. A navegação está modelada no [IFML-09](../../ifml/README.md#ifml-09-distribuidoras).
 
 **T-EST-12 · Distribuidoras · Listagem**
 
@@ -204,11 +204,11 @@ As telas de versão anterior não entram nesta conferência.
 | ID | Divergência | Telas | Tratamento proposto |
 |---|---|---|---|
 | W-20 | O cadastro de peça vigente (T-EST-04) foi desenhado no modelo anterior, de marca e modelo com distribuidora, enquanto as demais telas vigentes usam código, categoria, fornecedor e estoque mínimo. | T-EST-04, T-EST-05 | Redesenhar o cadastro no novo visual, com código, categoria, fornecedor (escolhido entre as distribuidoras cadastradas), quantidade, estoque mínimo e valor unitário; a compra com a distribuidora pode ser registrada como em `peca_distribuidora` (quantidade e custo unitário) |
-| W-21 | As telas de distribuidoras não têm história de usuário. | T-EST-12 a T-EST-17 | Registrar a história no GitLab e substituir "US-xxx" nos quadros do Figma (SM-04) |
+| W-21 | As telas de distribuidoras não têm história de usuário. | T-EST-12 a T-EST-17 | Registrar a história no GitLab e substituir "US-xxx" nos quadros do Figma (PN-01) |
 | W-22 | A área Distribuidoras não aparece no menu lateral; nas suas telas, o item ativo do menu é "Ordem de serviço" ou "Clientes". | T-EST-12 a T-EST-17 | Incluir "Distribuidoras" no menu do estoquista e corrigir o item ativo (UX-01, UX-05) |
 | W-23 | O detalhe da distribuidora usa os rótulos "Nome completo" e "CPF", copiados do cliente, para a razão social e o CNPJ; o telefone está como "(00) 00000-0000". | T-EST-16 | Trocar por "Razão social" e "CNPJ" e usar um telefone plausível |
 | W-24 | A versão anterior tinha uma cópia da tela filtrada para Onix. | — | Cópia removida na reorganização da pasta |
-| W-25 | O cadastro T-EST-04 mostra o usuário do almoxarifado com o menu completo da secretária. | T-EST-04 | Desenhar o menu do estoquista ao redesenhar o cadastro (SM-05) |
+| W-25 | O cadastro T-EST-04 mostra o usuário do almoxarifado com o menu completo da secretária. | T-EST-04 | Desenhar o menu do estoquista ao redesenhar o cadastro (PN-03) |
 
 ## Veja também
 
