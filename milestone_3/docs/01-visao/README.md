@@ -16,16 +16,16 @@ O Bancada é um sistema web de gestão de oficina mecânica de carros. Cada func
 
 Os objetivos são qualitativos. As metas numéricas (tempo de resposta, volume de atendimentos, horário de disponibilidade) ainda estão na lista de perguntas da [RFP](rfp.md), seção 12.
 
-| Código | Objetivo                                                                | Requisitos    | Casos de uso                                                      |
-| ------ | ----------------------------------------------------------------------- | ------------- | ----------------------------------------------------------------- |
-| OBJ-01 | Controlar o acesso ao sistema, com login e senha próprios para cada funcionário | RF-01, RNF-02 | Sem UC no catálogo; "Autenticar-se" é incluído por todos os casos de uso (ver [Divergências](#divergências)) |
-| OBJ-02 | Atender no balcão e manter o cadastro de clientes e veículos            | RF-01         | UC-001 a UC-005, UC-008, UC-011, UC-012                           |
-| OBJ-03 | Orçar o serviço e registrar a decisão do cliente antes da execução      | RF-02         | UC-006, UC-007, UC-009, UC-010                                    |
-| OBJ-04 | Acompanhar a OS e o histórico de status                                 | RF-06         | UC-013, UC-014                                                    |
-| OBJ-05 | Distribuir o trabalho entre boxes e mecânicos                           | RF-03         | Sem UC no catálogo                                                |
-| OBJ-06 | Controlar o estoque de peças e seus fornecedores                        | RF-05         | UC-015 a UC-022                                                   |
-| OBJ-07 | Manter o histórico do veículo, consultado pela placa                    | RF-04         | Sem UC no catálogo                                                |
-| OBJ-08 | Emitir o relatório da ordem de serviço                                  | RF-07         | UC-023                                                            |
+| Código | Objetivo | Casos de uso |
+|---|---|---|
+| OBJ-01 | Controlar o acesso ao sistema, com login e senha próprios para cada funcionário (RF-01, RNF-02) | Sem UC no catálogo; "Autenticar-se" é incluído por todos (ver [Divergências](#divergências)) |
+| OBJ-02 | Atender no balcão e manter o cadastro de clientes e veículos (RF-01) | UC-001 a UC-005, UC-008, UC-011, UC-012 |
+| OBJ-03 | Orçar o serviço e registrar a decisão do cliente antes da execução (RF-02) | UC-006, UC-007, UC-009, UC-010 |
+| OBJ-04 | Acompanhar a OS e o histórico de status (RF-06) | UC-013, UC-014 |
+| OBJ-05 | Distribuir o trabalho entre boxes e mecânicos (RF-03) | Sem UC no catálogo |
+| OBJ-06 | Controlar o estoque de peças e seus fornecedores (RF-05) | UC-015 a UC-022 |
+| OBJ-07 | Manter o histórico do veículo, consultado pela placa (RF-04) | Sem UC no catálogo |
+| OBJ-08 | Emitir o relatório da ordem de serviço (RF-07) | UC-023 |
 
 ## Escopo
 
@@ -48,35 +48,33 @@ Os objetivos são qualitativos. As metas numéricas (tempo de resposta, volume d
 
 ## Casos de uso do catálogo
 
-Os casos de uso seguem as issues do GitLab, que são a referência de rastreabilidade do grupo (padrão `UC-0YY - US-0XX - <nome>`). O ator principal de cada caso de uso é o do [diagrama de casos de uso](../05-modelagem/casos-de-uso/README.md).
+| Código | Caso de uso | Ator principal |
+|---|---|---|
+| UC-001 | Cadastro de cliente | ACT-01 |
+| UC-002 | Atualizar informações do cliente | ACT-01 |
+| UC-003 | Visualizar lista de clientes cadastrados | ACT-01 |
+| UC-004 | Cadastro de um veículo | ACT-01 |
+| UC-005 | Atualizar informações do veículo | ACT-01 |
+| UC-006 | Cadastrar orçamento | ACT-01 |
+| UC-007 | Visualizar lista de orçamentos feitos | ACT-01 |
+| UC-008 | Visualizar lista de veículos cadastrados | ACT-01 |
+| UC-009 | Mudar o status do orçamento para recusado | ACT-01 |
+| UC-010 | Mudar o status do orçamento para aprovado | ACT-01 |
+| UC-011 | Visualizar perfil do cliente | ACT-01 |
+| UC-012 | Visualizar informações do veículo | ACT-01 |
+| UC-013 | Mudar status de uma OS para concluída | ACT-01 |
+| UC-014 | Criar OS | ACT-01 |
+| UC-015 | Cadastrar distribuidora | ACT-04 |
+| UC-016 | Atualizar informações da distribuidora | ACT-04 |
+| UC-017 | Cadastrar peça | ACT-04 |
+| UC-018 | Visualizar lista de distribuidoras | ACT-04 |
+| UC-019 | Visualizar informações da distribuidora | ACT-04 |
+| UC-020 | Visualizar lista de peças | ACT-04 |
+| UC-021 | Visualizar informações da peça | ACT-04 |
+| UC-022 | Atualizar informações da peça | ACT-04 |
+| UC-023 | Visualizar lista de relatórios | ACT-03 |
 
-| Código | Caso de uso                               | História de origem | Ator principal |
-| ------ | ----------------------------------------- | ------------------ | -------------- |
-| UC-001 | Cadastro de cliente                       | US-003             | ACT-01         |
-| UC-002 | Atualizar informações do cliente          | US-004             | ACT-01         |
-| UC-003 | Visualizar lista de clientes cadastrados  | US-010             | ACT-01         |
-| UC-004 | Cadastro de um veículo                    | US-006             | ACT-01         |
-| UC-005 | Atualizar informações do veículo          | US-007             | ACT-01         |
-| UC-006 | Cadastrar orçamento                       | US-016             | ACT-01         |
-| UC-007 | Visualizar lista de orçamentos feitos     | US-000             | ACT-01         |
-| UC-008 | Visualizar lista de veículos cadastrados  | US-011             | ACT-01         |
-| UC-009 | Mudar o status do orçamento para recusado | US-028             | ACT-01         |
-| UC-010 | Mudar o status do orçamento para aprovado | US-028             | ACT-01         |
-| UC-011 | Visualizar perfil do cliente              | US-013             | ACT-01         |
-| UC-012 | Visualizar informações do veículo         | US-014             | ACT-01         |
-| UC-013 | Mudar status de uma OS para concluída     | US-002             | ACT-01         |
-| UC-014 | Criar OS                                  | US-028             | ACT-01         |
-| UC-015 | Cadastrar distribuidora                   | US-000             | ACT-04         |
-| UC-016 | Atualizar informações da distribuidora    | US-000             | ACT-04         |
-| UC-017 | Cadastrar peça                            | US-019             | ACT-04         |
-| UC-018 | Visualizar lista de distribuidoras        | US-000             | ACT-04         |
-| UC-019 | Visualizar informações da distribuidora   | US-000             | ACT-04         |
-| UC-020 | Visualizar lista de peças                 | US-000             | ACT-04         |
-| UC-021 | Visualizar informações da peça            | US-020             | ACT-04         |
-| UC-022 | Atualizar informações da peça             | US-021             | ACT-04         |
-| UC-023 | Visualizar lista de relatórios            | US-000             | ACT-03         |
-
-`US-000` indica caso de uso ainda sem história vinculada. A coluna "História de origem" repete o título da issue no GitLab; a correspondência revisada entre histórias e casos de uso (por exemplo, US-017 para UC-009 e UC-010) está nos [casos de uso](../05-modelagem/casos-de-uso/README.md).
+Os atores de cada caso de uso seguem o [diagrama de casos de uso](../05-modelagem/casos-de-uso/README.md), onde também está a história de origem de cada um. Quando o catálogo e os demais documentos divergem, a seção [Divergências](#divergências) registra.
 
 ## Documentos desta pasta
 

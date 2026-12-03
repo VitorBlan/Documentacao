@@ -2,9 +2,9 @@
 
 Fábrica de Software I · Milestone 1 · termos do domínio e do projeto, em ordem alfabética
 
-Os termos seguem o domínio do Bancada. A coluna "No banco" aponta para a tabela, a coluna ou a restrição do script do banco ([schema.sql](../06-banco-de-dados/schema.sql)). Valores de status aparecem como estão gravados no banco.
+Os termos seguem o domínio do Bancada. A coluna "No código" aponta para a tabela, a coluna ou a restrição do script do banco ([schema.sql](../06-banco-de-dados/schema.sql)), porque o Bancada ainda não tem código de aplicação. Valores de status aparecem como estão gravados no banco.
 
-| Termo | Significado | No banco |
+| Termo | Significado | No código |
 |---|---|---|
 | Bancada | Nome do sistema de gestão da oficina mecânica | Banco `oficina_carro` |
 | Box | Espaço da oficina onde um veículo é atendido. Recebe um veículo por vez | Tabela `box` |

@@ -4,7 +4,7 @@ Fábrica de Software I · Milestone 1 · documento de partida
 
 > **Documento de partida da disciplina.** A RFP 2 foi apresentada pelo professor, com o cliente Antônio Júnior. Este texto consolida o contexto e as necessidades como o grupo as registrou no PM Canvas do Milestone 1 e nas issues do GitLab. Ele traz necessidades, não requisitos prontos: cada necessidade é transformada em requisitos, casos de uso e histórias de usuário no GitLab.
 
-## 1. Solicitante
+## 1. Órgão solicitante
 
 Antônio Júnior, cliente do projeto, em nome de uma oficina mecânica de carros. A oficina atende clientes no balcão, distribui o trabalho entre boxes e mecânicos e mantém um estoque de peças.
 
@@ -28,22 +28,22 @@ Um sistema web para:
 
 ## 4. Necessidades do cliente
 
-As necessidades estão em linguagem de negócio. A coluna "Registrado como" indica o requisito que o grupo abriu no GitLab para cada uma.
+As necessidades estão em linguagem de negócio. Cada uma vira um ou mais requisitos; o requisito que o grupo abriu no GitLab aparece entre parênteses.
 
-| Código | Necessidade                                                                                                      | Registrado como                |
-| ------ | ---------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| N01    | Só pessoas autorizadas operam o sistema, e cada registro identifica quem o fez.                                  | RF-01, RNF-02                  |
-| N02    | A secretária recebe o cliente, verifica se ele veio trazer ou buscar um veículo e registra a retirada.           | RF-01                          |
-| N03    | Os dados de clientes e veículos ficam cadastrados e podem ser atualizados.                                       | RF-01                          |
-| N04    | O orçamento separa peças e mão de obra, e o serviço só começa depois que o dono do veículo aprova.               | RF-02                          |
-| N05    | A oficina consegue comprovar quando e por qual meio o cliente aprovou ou recusou o orçamento.                    | RF-02                          |
-| N06    | Cada OS aprovada vai para um box e um mecânico, e um box atende um veículo por vez.                              | RF-03                          |
-| N07    | A oficina sabe quanto tempo cada veículo ficou parado.                                                           | RF-03                          |
-| N08    | Qualquer funcionário autorizado consulta o que já foi feito em um veículo, pela placa.                           | RF-04                          |
-| N09    | A oficina sabe o que tem em estoque e é avisada quando uma peça atinge o mínimo.                                 | RF-05                          |
-| N10    | A OS percorre um ciclo de status claro, com histórico de cada mudança.                                           | RF-06                          |
-| N11    | A oficina consulta um relatório das ordens de serviço, com cliente, funcionário, mecânico, valor e datas.        | RF-07                          |
-| N12    | O sistema é simples para a secretária, responde rápido, fica disponível no horário da oficina e não perde dados. | RNF-01, RNF-03, RNF-04, RNF-05 |
+| Código | Necessidade |
+|---|---|
+| N01 | Só pessoas autorizadas operam o sistema, e cada registro identifica quem o fez. (RF-01, RNF-02) |
+| N02 | A secretária recebe o cliente, verifica se ele veio trazer ou buscar um veículo e registra a retirada. (RF-01) |
+| N03 | Os dados de clientes e veículos ficam cadastrados e podem ser atualizados. (RF-01) |
+| N04 | O orçamento separa peças e mão de obra, e o serviço só começa depois que o dono do veículo aprova. (RF-02) |
+| N05 | A oficina consegue comprovar quando e por qual meio o cliente aprovou ou recusou o orçamento. (RF-02) |
+| N06 | Cada OS aprovada vai para um box e um mecânico, e um box atende um veículo por vez. (RF-03) |
+| N07 | A oficina sabe quanto tempo cada veículo ficou parado. (RF-03) |
+| N08 | Qualquer funcionário autorizado consulta o que já foi feito em um veículo, pela placa. (RF-04) |
+| N09 | A oficina sabe o que tem em estoque e é avisada quando uma peça atinge o mínimo. (RF-05) |
+| N10 | A OS percorre um ciclo de status claro, com histórico de cada mudança. (RF-06) |
+| N11 | A oficina consulta um relatório das ordens de serviço, com cliente, funcionário, mecânico, valor e datas. (RF-07) |
+| N12 | O sistema é simples para a secretária, responde rápido, fica disponível no horário da oficina e não perde dados. (RNF-01, RNF-03, RNF-04, RNF-05) |
 
 ## 5. Usuários
 
@@ -64,7 +64,11 @@ Secretária, estoquista e gerente entram no sistema com login e senha próprios,
 
 ## 7. Fora do escopo
 
-Nenhuma exclusão foi formalizada com o cliente até esta versão. Os itens com decisão pendente estão na seção 12.
+Nenhuma exclusão foi formalizada com o cliente até esta versão. Ficam fora do escopo atual, ou com decisão pendente:
+
+- Login do mecânico: ele é designado à OS, mas não acessa o sistema (pergunta 8 da seção 12).
+- Pagamento do serviço, inclusive parcelado: o banco tem as tabelas `pagamento` e `pagamento_parcelas`, sem requisito correspondente (pergunta 6).
+- Cadastro completo de distribuidoras, além do fornecedor da peça: depende da resposta do cliente (pergunta 7).
 
 ## 8. Critérios de aceitação gerais
 
@@ -85,30 +89,19 @@ Nenhuma exclusão foi formalizada com o cliente até esta versão. Os itens com 
 
 ## 10. Calendário
 
-| Data       | Evento                          |
-| ---------- | ------------------------------- |
-| 08/09/2026 | Milestone 1, monitoria          |
-| 15/09/2026 | Milestone 1, apresentação       |
-| 13/10/2026 | Milestone 2, monitoria          |
-| 20/10/2026 | Milestone 2, apresentação       |
-| 01/12/2026 | Milestone 3, monitoria          |
-| 08/12/2026 | Milestone 3, apresentação final |
-
-Fonte: PM Canvas do Milestone 1 ([pm-canvas.md](pm-canvas.md)) e milestones do grupo no GitLab.
+Datas definidas pelo professor da disciplina, por milestone: Milestone 1, com monitoria em 08/09/2026 e apresentação em 15/09/2026; Milestone 2, com monitoria em 13/10/2026 e apresentação em 20/10/2026; e Milestone 3, com monitoria em 01/12/2026 e apresentação final em 08/12/2026. Fonte: PM Canvas do Milestone 1 ([pm-canvas.md](pm-canvas.md)) e milestones do grupo no GitLab.
 
 ## 11. Como o grupo será avaliado
 
-Checklist de entrega do Milestone 3, conforme o modelo de issue do GitLab:
+Checklist de entrega do Milestone 3, conforme o modelo de issue do GitLab (100 pontos):
 
-| Item                        | Pontos |
-| --------------------------- | ------ |
-| Modelagem do banco de dados | 10     |
-| Diagramas UML               | 20     |
-| Processos                   | 5      |
-| Documentação do projeto     | 40     |
-| Apresentação                | 15     |
-| Autoavaliação               | 5      |
-| Nota do cliente             | 5      |
+- Modelagem do banco de dados: 10 pontos.
+- Diagramas UML: 20 pontos.
+- Processos: 5 pontos.
+- Documentação do projeto: 40 pontos.
+- Apresentação: 15 pontos.
+- Autoavaliação: 5 pontos.
+- Nota do cliente: 5 pontos.
 
 ## 12. Perguntas em aberto ao cliente
 

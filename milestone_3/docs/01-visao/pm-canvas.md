@@ -15,18 +15,18 @@ Por que fazer:
 
 ## Objetivos
 
-| Código | Objetivo                                                | Requisitos    | Casos de uso                            |
-| ------ | ------------------------------------------------------- | ------------- | --------------------------------------- |
-| OBJ-01 | Controlar o acesso, com login e senha por funcionário   | RF-01, RNF-02 | Sem UC no catálogo                      |
-| OBJ-02 | Atender no balcão e cadastrar clientes e veículos       | RF-01         | UC-001 a UC-005, UC-008, UC-011, UC-012 |
-| OBJ-03 | Orçar antes do serviço e registrar a decisão do cliente | RF-02         | UC-006, UC-007, UC-009, UC-010          |
-| OBJ-04 | Acompanhar a OS e o histórico de status                 | RF-06         | UC-013, UC-014                          |
-| OBJ-05 | Distribuir o trabalho entre boxes e mecânicos           | RF-03         | Sem UC no catálogo                      |
-| OBJ-06 | Controlar o estoque de peças                            | RF-05         | UC-015 a UC-022                         |
-| OBJ-07 | Manter o histórico do veículo pela placa                | RF-04         | Sem UC no catálogo                      |
-| OBJ-08 | Emitir o relatório da OS                                | RF-07         | UC-023                                  |
+| Código | Objetivo | Casos de uso |
+|---|---|---|
+| OBJ-01 | Controlar o acesso, com login e senha por funcionário (RF-01, RNF-02) | Sem UC no catálogo |
+| OBJ-02 | Atender no balcão e cadastrar clientes e veículos (RF-01) | UC-001 a UC-005, UC-008, UC-011, UC-012 |
+| OBJ-03 | Orçar antes do serviço e registrar a decisão do cliente (RF-02) | UC-006, UC-007, UC-009, UC-010 |
+| OBJ-04 | Acompanhar a OS e o histórico de status (RF-06) | UC-013, UC-014 |
+| OBJ-05 | Distribuir o trabalho entre boxes e mecânicos (RF-03) | Sem UC no catálogo |
+| OBJ-06 | Controlar o estoque de peças (RF-05) | UC-015 a UC-022 |
+| OBJ-07 | Manter o histórico do veículo pela placa (RF-04) | Sem UC no catálogo |
+| OBJ-08 | Emitir o relatório da OS (RF-07) | UC-023 |
 
-Metas de prazo: Milestone 1 em 15/09/2026, Milestone 2 em 20/10/2026 e Milestone 3 em 08/12/2026. As metas numéricas do produto (tempo de resposta, disponibilidade) ainda não foram definidas e estão na lista de perguntas da [RFP](rfp.md).
+As metas numéricas do produto (tempo de resposta, disponibilidade) ainda não foram definidas. Estão na lista de perguntas da [RFP](rfp.md). As metas de prazo são as milestones: 15/09/2026, 20/10/2026 e 08/12/2026.
 
 ## Benefícios
 
@@ -47,18 +47,16 @@ Metas de prazo: Milestone 1 em 15/09/2026, Milestone 2 em 20/10/2026 e Milestone
 
 ## Requisitos (macro)
 
-O detalhamento (histórias e critérios de aceite em Gherkin) está nas issues do GitLab e em [03-requisitos](../03-requisitos/README.md). Aqui, a cobertura por requisito:
+O detalhamento (RF e RNF, histórias e critérios em Gherkin) fica em [03-requisitos](../03-requisitos/README.md). Aqui, a cobertura por caso de uso:
 
-| Requisito                                  | Conteúdo                                                                    | Histórias                     |
-| ------------------------------------------ | --------------------------------------------------------------------------- | ----------------------------- |
-| RF-01 Atendimento                          | Login dos funcionários, balcão, clientes, veículos e retirada               | US-001 a US-015               |
-| RF-02 Orçamento e aprovação do serviço     | Montagem item a item, aprovação ou recusa, meio da resposta                 | US-016, US-017, US-018, US-026 |
-| RF-03 Distribuição entre boxes e mecânicos | Designação, um veículo por box, início e conclusão                          | #42 (agenda de boxes; sugestão: US-025) |
-| RF-04 Histórico do veículo                 | Consulta das OS anteriores pela placa                                       | US-029, US-030                |
-| RF-05 Controle de estoque de peças         | Cadastro, consulta, edição, exclusão, filtro e aviso de mínimo              | US-019 a US-024               |
-| RF-06 Ordem de serviço                     | Ciclo de status e histórico de cada mudança                                 | US-027, US-028                |
-| RF-07 Relatório da OS                      | Cliente, funcionário, mecânico, valor total e datas                         | Sem história                  |
-| RNF-01 a RNF-05                            | Usabilidade, segurança, desempenho, disponibilidade e integridade dos dados | Sem história                  |
+- Clientes: UC-001 a UC-003, UC-011 (RF-01).
+- Veículos: UC-004, UC-005, UC-008, UC-012 (RF-01).
+- Orçamentos e OS: UC-006, UC-007, UC-009, UC-010, UC-013, UC-014 (RF-02 e RF-06).
+- Distribuidoras: UC-015, UC-016, UC-018, UC-019 (RF-05).
+- Peças: UC-017, UC-020 a UC-022 (RF-05).
+- Relatórios: UC-023 (RF-07).
+
+Sem caso de uso no catálogo fixo: autenticação (só aparece como `<<include>>`), distribuição entre boxes e mecânicos (RF-03, história #42), histórico do veículo pela placa (RF-04, US-029 e US-030), alerta de estoque baixo (US-024) e os requisitos não funcionais RNF-01 a RNF-05. Ver [Divergências](README.md#divergências).
 
 ## Stakeholders
 
