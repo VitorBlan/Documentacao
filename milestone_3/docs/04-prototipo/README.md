@@ -99,7 +99,7 @@ Prioridade: UX-01, UX-02 e UX-05 devem ser corrigidos antes da apresentação do
 
 | ID | Pendência | Referência |
 |---|---|---|
-| PN-01 | Registrar no GitLab as histórias das telas sem US: distribuidoras, Painel do estoquista e Relatórios. Depois, trocar "US-xxx" nos nomes dos quadros do Figma. | [Tabela tela para US](site-map.md#tabela-tela-para-us) |
+| PN-01 | Registrar no GitLab as histórias das telas sem US: distribuidoras (hoje com US-000), Painel do estoquista e Relatórios. Depois, trocar "US-000" e "US-xxx" nos nomes dos quadros do Figma. | [Tabela tela para US](site-map.md#tabela-tela-para-us) |
 | PN-02 | Desenhar o Painel do estoquista e a tela "Ver informações de um relatório". Os nós "Designar box e mecânico" e "Ver alertas de estoque" foram incluídos no site map em 02/12/2026. | [Hierarquia](site-map.md#hierarquia) |
 | PN-03 | Desenhar o menu lateral de cada perfil com as áreas que o site map lhe atribui. | [Perfil de acesso por área](site-map.md#perfil-de-acesso-por-área) |
 | PN-04 | Concluída em 02/12/2026: a Agenda dos boxes, as Distribuidoras e os Relatórios foram modelados no IFML-08, no IFML-09 e no IFML-10. | [IFML](ifml/README.md#modelos) |
@@ -107,6 +107,14 @@ Prioridade: UX-01, UX-02 e UX-05 devem ser corrigidos antes da apresentação do
 | PN-06 | Corrigir os achados UX-01 a UX-08 no Figma e repetir a revisão heurística. | [Achados abertos](#achados-abertos) |
 | PN-07 | Organizar a página do Figma: criar a seção de Clientes, renomear a seção do histórico do veículo, rotular a seção de peças de novo visual e reunir as telas de versão anterior em uma seção própria; redesenhar o cadastro de peça (T-EST-04) no novo visual. | [rotulos](wireframes/rotulos/README.md#divergências) (R-01 a R-04) e W-20 |
 | PN-08 | Exportar de novo o `site-map.svg` a partir do Figma, para mostrar os nós "Designar box e mecânico" e "Ver alertas de estoque", e decidir se as seções "Agenda dos Box" e "Distribuidora" passam ao plural no diagrama, no menu e nos requisitos. | [Diagrama do mapa do site](site-map.svg) |
+| PN-09 | Renomear no Figma os quadros com nome de trabalho ou com erro. Os 14 quadros "US-xxx - RF-xx" das seções 08 · Peças e estoque e 09 · Distribuidoras foram renomeados em 04/12/2026. Faltam "filtrar 3" e "filtrar 4" (05 · Orçamentos) e "finalizado calos eduardo" (T-SEC-52), no padrão "T-<PERFIL>-NN · Tela". | [Índice das telas](wireframes/indice-das-telas.md) |
+| PN-10 | Separar, no Figma e no site map, as ações "Criar OS" (UC-014, RF-034) e "Iniciar execução" (RF-037, que exige box e mecânico). Hoje o botão "Iniciar Execução" de T-SEC-33 faz as duas coisas, e falta a tela da passagem para "em execução". Desenhar também a edição da descrição da OS (RF-039), que não tem tela. | [Ordens de serviço](wireframes/secretaria/README.md#ordens-de-serviço) |
+| PN-11 | Inconsistência: o nome do status da OS muda entre telas. O quadro de listagem se chama "concluída", mas as etiquetas e os filtros dizem "Finalizada" e "Status: em Finalizado". O RF-030 e o banco usam "concluída". Padronizar depois da decisão do grupo sobre o termo. Relacionado a UX-03. | [Achados abertos](#achados-abertos) |
+| PN-12 | Inconsistência: a listagem de peças tem filtros de marca e de modelo (quadros 1195:5524, 1186:4446, 1186:4801 e 9798:4146, em 08 · Peças e estoque), mas o RF-048 filtra só por nome, código ou categoria. Decidir se o requisito passa a incluir marca e modelo ou se essas telas saem do protótipo. | [Requisitos funcionais](../03-requisitos/requisitos-funcionais.md) (RF-048) |
+| PN-13 | Inconsistência: dois quadros do Figma têm o mesmo nome, "US-023 - RF-048 - Listagem de peças (filtrado para o Modelo de Onix)" (1186:4801 e 9798:4146). Diferenciá-los pela tela ou pelo fluxo. | [Índice das telas](wireframes/indice-das-telas.md) |
+| PN-14 | Inconsistência: a seção "Recursos soltos (revisar)" continua no Figma, com o quadro "icones-padrão" e um item de navegação "Balcão" que não está no site map. Revisar ou remover. | [Rótulos](wireframes/rotulos/README.md) |
+| PN-15 | Inconsistência: os nomes de quadro usam dois padrões de RF. O quadro "US-023 - RF-05 - Peças e estoque (listagem)" usa o módulo, e os quadros renomeados em 04/12/2026 usam o RF específico. Escolher um padrão e aplicá-lo a todos. | [Índice das telas](wireframes/indice-das-telas.md) |
+| PN-16 | Inconsistência: o diálogo de exclusão de peça diz "Esta ação não pode ser desfeita", mas o RF-052 só desativa a peça (`peca_ativo = FALSE`). Ver T-EST-09. | [Requisitos funcionais](../03-requisitos/requisitos-funcionais.md) (RF-052) |
 
 ## Veja também
 

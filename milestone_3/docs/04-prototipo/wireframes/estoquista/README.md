@@ -8,36 +8,36 @@ Estes wireframes mostram as telas do estoquista: peças e estoque, distribuidora
 
 | Tela | Arquivo | Caso de uso | US | Área |
 |---|---|---|---|---|
-| T-EST-01 Peças e estoque: listagem | [01-pecas-e-estoque-listagem.svg](01-pecas-e-estoque-listagem.svg) | Nenhum | US-023, US-024 | Peças e estoque e distribuidoras |
-| T-EST-02 Peças e estoque: filtro aplicado | [02-pecas-e-estoque-filtro-aplicado.svg](02-pecas-e-estoque-filtro-aplicado.svg) | Nenhum | US-023 | Peças e estoque e distribuidoras |
-| T-EST-03 Peças e estoque: sem resultados | [03-pecas-e-estoque-sem-resultados.svg](03-pecas-e-estoque-sem-resultados.svg) | Nenhum | US-023 | Peças e estoque e distribuidoras |
-| T-EST-04 Cadastrar peça: a redesenhar | [04-cadastrar-peca.svg](04-cadastrar-peca.svg) | UC-017 | US-019 | Peças e estoque e distribuidoras |
-| T-EST-05 Peça cadastrada com sucesso | [05-peca-cadastrada-com-sucesso.svg](05-peca-cadastrada-com-sucesso.svg) | UC-017 | US-019 | Peças e estoque e distribuidoras |
-| T-EST-06 Detalhes da peça | [06-detalhes-da-peca.svg](06-detalhes-da-peca.svg) | UC-021 | US-020, US-024 | Peças e estoque e distribuidoras |
-| T-EST-07 Editar peça | [07-editar-peca.svg](07-editar-peca.svg) | UC-022 | US-021 | Peças e estoque e distribuidoras |
-| T-EST-08 Peça atualizada com sucesso | [08-peca-atualizada-com-sucesso.svg](08-peca-atualizada-com-sucesso.svg) | UC-022 | US-021 | Peças e estoque e distribuidoras |
-| T-EST-09 Excluir peça: confirmação | [09-excluir-peca-confirmacao.svg](09-excluir-peca-confirmacao.svg) | Nenhum | US-022 | Peças e estoque e distribuidoras |
-| T-EST-10 Peça excluída com sucesso | [10-peca-excluida-com-sucesso.svg](10-peca-excluida-com-sucesso.svg) | Nenhum | US-022 | Peças e estoque e distribuidoras |
-| T-EST-11 Alertas de estoque | [11-alerta-de-estoque-baixo.svg](11-alerta-de-estoque-baixo.svg) | Nenhum | US-024 | Peças e estoque e distribuidoras |
-| T-EST-12 Distribuidoras: listagem | [12-distribuidoras-listagem.svg](12-distribuidoras-listagem.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-13 Distribuidoras: cadastro | [13-distribuidoras-cadastro.svg](13-distribuidoras-cadastro.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-14 Distribuidoras: informações conflitantes | [14-distribuidoras-cadastro-com-informacoes-conflitantes.svg](14-distribuidoras-cadastro-com-informacoes-conflitantes.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-15 Distribuidoras: cadastrada com sucesso | [15-distribuidoras-cadastrada-com-sucesso.svg](15-distribuidoras-cadastrada-com-sucesso.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-16 Distribuidoras: ver informações | [16-distribuidoras-ver-informacoes.svg](16-distribuidoras-ver-informacoes.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-17 Distribuidoras: atualização cadastral | [17-distribuidoras-atualizacao-cadastral.svg](17-distribuidoras-atualizacao-cadastral.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-18 Versão anterior: peças por marca e modelo: tela principal | [18-versao-anterior-pecas-por-marca-e-modelo.svg](18-versao-anterior-pecas-por-marca-e-modelo.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-19 Versão anterior: filtro por marca: menu aberto | [19-versao-anterior-filtro-por-marca-menu-aberto.svg](19-versao-anterior-filtro-por-marca-menu-aberto.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-20 Versão anterior: filtrado para Chevrolet: resultado | [20-versao-anterior-filtrado-para-chevrolet.svg](20-versao-anterior-filtrado-para-chevrolet.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-21 Versão anterior: filtro por modelo: menu aberto | [21-versao-anterior-filtro-por-modelo-menu-aberto.svg](21-versao-anterior-filtro-por-modelo-menu-aberto.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-22 Versão anterior: filtrado para Onix: resultado | [22-versao-anterior-filtrado-para-onix.svg](22-versao-anterior-filtrado-para-onix.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-23 Versão anterior: cadastro de peça com distribuidora | [23-versao-anterior-cadastro-de-peca-com-distribuidora.svg](23-versao-anterior-cadastro-de-peca-com-distribuidora.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-24 Versão anterior: informações da peça com distribuidoras | [24-versao-anterior-informacoes-da-peca-com-distribuidoras.svg](24-versao-anterior-informacoes-da-peca-com-distribuidoras.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-25 Versão anterior: atualização cadastral da peça | [25-versao-anterior-atualizacao-cadastral-da-peca.svg](25-versao-anterior-atualizacao-cadastral-da-peca.svg) | — | Sem US | Peças e estoque e distribuidoras |
-| T-EST-26 Versão anterior: peças e estoque: listagem | [26-versao-anterior-pecas-e-estoque-listagem.svg](26-versao-anterior-pecas-e-estoque-listagem.svg) | Nenhum | US-023 | Peças e estoque e distribuidoras |
-| T-EST-27 Versão anterior: cadastrar peça | [27-versao-anterior-cadastrar-peca.svg](27-versao-anterior-cadastrar-peca.svg) | UC-017 | US-019 | Peças e estoque e distribuidoras |
-| T-EST-28 Versão anterior: detalhes da peça | [28-versao-anterior-detalhes-da-peca.svg](28-versao-anterior-detalhes-da-peca.svg) | UC-021 | US-020 | Peças e estoque e distribuidoras |
-| T-EST-29 Versão anterior: editar peça | [29-versao-anterior-editar-peca.svg](29-versao-anterior-editar-peca.svg) | UC-022 | US-021 | Peças e estoque e distribuidoras |
-| T-EST-30 Versão anterior: excluir peça: confirmação | [30-versao-anterior-excluir-peca.svg](30-versao-anterior-excluir-peca.svg) | Nenhum | US-022 | Peças e estoque e distribuidoras |
+| T-EST-01 Peças e estoque: listagem | [01-pecas-e-estoque-listagem.svg](01-pecas-e-estoque-listagem.svg) | UC-020 | US-023, US-024 | Peças e Estoque |
+| T-EST-02 Peças e estoque: filtro aplicado | [02-pecas-e-estoque-filtro-aplicado.svg](02-pecas-e-estoque-filtro-aplicado.svg) | UC-020 | US-023 | Peças e Estoque |
+| T-EST-03 Peças e estoque: sem resultados | [03-pecas-e-estoque-sem-resultados.svg](03-pecas-e-estoque-sem-resultados.svg) | UC-020 | US-023 | Peças e Estoque |
+| T-EST-04 Cadastrar peça: a redesenhar | [04-cadastrar-peca.svg](04-cadastrar-peca.svg) | UC-017 | US-019 | Peças e Estoque |
+| T-EST-05 Peça cadastrada com sucesso | [05-peca-cadastrada-com-sucesso.svg](05-peca-cadastrada-com-sucesso.svg) | UC-017 | US-019 | Peças e Estoque |
+| T-EST-06 Detalhes da peça | [06-detalhes-da-peca.svg](06-detalhes-da-peca.svg) | UC-021 | US-020, US-024 | Peças e Estoque |
+| T-EST-07 Editar peça | [07-editar-peca.svg](07-editar-peca.svg) | UC-022 | US-021 | Peças e Estoque |
+| T-EST-08 Peça atualizada com sucesso | [08-peca-atualizada-com-sucesso.svg](08-peca-atualizada-com-sucesso.svg) | UC-022 | US-021 | Peças e Estoque |
+| T-EST-09 Excluir peça: confirmação | [09-excluir-peca-confirmacao.svg](09-excluir-peca-confirmacao.svg) | Nenhum | US-022 | Peças e Estoque |
+| T-EST-10 Peça excluída com sucesso | [10-peca-excluida-com-sucesso.svg](10-peca-excluida-com-sucesso.svg) | Nenhum | US-022 | Peças e Estoque |
+| T-EST-11 Alertas de estoque | [11-alerta-de-estoque-baixo.svg](11-alerta-de-estoque-baixo.svg) | UC-020 | US-024 | Peças e Estoque |
+| T-EST-12 Distribuidoras: listagem | [12-distribuidoras-listagem.svg](12-distribuidoras-listagem.svg) | UC-018 | Sem US | Distribuidora |
+| T-EST-13 Distribuidoras: cadastro | [13-distribuidoras-cadastro.svg](13-distribuidoras-cadastro.svg) | UC-015 | Sem US | Distribuidora |
+| T-EST-14 Distribuidoras: informações conflitantes | [14-distribuidoras-cadastro-com-informacoes-conflitantes.svg](14-distribuidoras-cadastro-com-informacoes-conflitantes.svg) | UC-015 | Sem US | Distribuidora |
+| T-EST-15 Distribuidoras: cadastrada com sucesso | [15-distribuidoras-cadastrada-com-sucesso.svg](15-distribuidoras-cadastrada-com-sucesso.svg) | UC-015 | Sem US | Distribuidora |
+| T-EST-16 Distribuidoras: ver informações | [16-distribuidoras-ver-informacoes.svg](16-distribuidoras-ver-informacoes.svg) | UC-019 | Sem US | Distribuidora |
+| T-EST-17 Distribuidoras: atualização cadastral | [17-distribuidoras-atualizacao-cadastral.svg](17-distribuidoras-atualizacao-cadastral.svg) | UC-016 | Sem US | Distribuidora |
+| T-EST-18 Versão anterior: peças por marca e modelo: tela principal | [18-versao-anterior-pecas-por-marca-e-modelo.svg](18-versao-anterior-pecas-por-marca-e-modelo.svg) | — | Sem US | Versão anterior |
+| T-EST-19 Versão anterior: filtro por marca: menu aberto | [19-versao-anterior-filtro-por-marca-menu-aberto.svg](19-versao-anterior-filtro-por-marca-menu-aberto.svg) | — | Sem US | Versão anterior |
+| T-EST-20 Versão anterior: filtrado para Chevrolet: resultado | [20-versao-anterior-filtrado-para-chevrolet.svg](20-versao-anterior-filtrado-para-chevrolet.svg) | — | Sem US | Versão anterior |
+| T-EST-21 Versão anterior: filtro por modelo: menu aberto | [21-versao-anterior-filtro-por-modelo-menu-aberto.svg](21-versao-anterior-filtro-por-modelo-menu-aberto.svg) | — | Sem US | Versão anterior |
+| T-EST-22 Versão anterior: filtrado para Onix: resultado | [22-versao-anterior-filtrado-para-onix.svg](22-versao-anterior-filtrado-para-onix.svg) | — | Sem US | Versão anterior |
+| T-EST-23 Versão anterior: cadastro de peça com distribuidora | [23-versao-anterior-cadastro-de-peca-com-distribuidora.svg](23-versao-anterior-cadastro-de-peca-com-distribuidora.svg) | — | Sem US | Versão anterior |
+| T-EST-24 Versão anterior: informações da peça com distribuidoras | [24-versao-anterior-informacoes-da-peca-com-distribuidoras.svg](24-versao-anterior-informacoes-da-peca-com-distribuidoras.svg) | — | Sem US | Versão anterior |
+| T-EST-25 Versão anterior: atualização cadastral da peça | [25-versao-anterior-atualizacao-cadastral-da-peca.svg](25-versao-anterior-atualizacao-cadastral-da-peca.svg) | — | Sem US | Versão anterior |
+| T-EST-26 Versão anterior: peças e estoque: listagem | [26-versao-anterior-pecas-e-estoque-listagem.svg](26-versao-anterior-pecas-e-estoque-listagem.svg) | Nenhum | US-023 | Versão anterior |
+| T-EST-27 Versão anterior: cadastrar peça | [27-versao-anterior-cadastrar-peca.svg](27-versao-anterior-cadastrar-peca.svg) | UC-017 | US-019 | Versão anterior |
+| T-EST-28 Versão anterior: detalhes da peça | [28-versao-anterior-detalhes-da-peca.svg](28-versao-anterior-detalhes-da-peca.svg) | UC-021 | US-020 | Versão anterior |
+| T-EST-29 Versão anterior: editar peça | [29-versao-anterior-editar-peca.svg](29-versao-anterior-editar-peca.svg) | UC-022 | US-021 | Versão anterior |
+| T-EST-30 Versão anterior: excluir peça: confirmação | [30-versao-anterior-excluir-peca.svg](30-versao-anterior-excluir-peca.svg) | Nenhum | US-022 | Versão anterior |
 
 Os casos de uso reproduzem os vínculos registrados nas issues do GitLab, conforme o índice de [historias-de-usuario.md](../../../03-requisitos/historias-de-usuario.md#índice).
 

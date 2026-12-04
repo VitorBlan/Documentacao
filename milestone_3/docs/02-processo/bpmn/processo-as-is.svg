@@ -1,186 +1,192 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" width="1600" height="720" font-family="sans-serif" font-size="12" fill="#222">
-  <title>Processo AS-IS do atendimento presencial</title>
-  <desc>Diagrama BPMN 2.0 com duas pools, Cidadão e Órgão público. A pool do órgão tem as raias Recepção e Atendente. Mostra a emissão de senha em papel, a espera, a chamada em voz alta, o atendimento no guichê, os desvios por ausência e por encaminhamento, e as mensagens trocadas entre as pools.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1160" width="1640" height="1160" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
   <defs>
-    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fff" stroke="#555" stroke-width="1"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1600" height="720" fill="#fff"/>
-  <text x="40" y="26" font-size="16" font-weight="bold">Processo AS-IS: atendimento presencial (sem sistema)</text>
+
+  <rect x="0" y="0" width="1640" height="1160" fill="#fff"/>
 
   <!-- Pools -->
-  <rect x="40" y="40" width="1520" height="180" fill="#fff" stroke="#333" stroke-width="1.5"/>
-  <rect x="40" y="40" width="40" height="180" fill="#e6e6e6" stroke="#333" stroke-width="1.5"/>
-  <text transform="translate(60,130) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold">Cidadão</text>
+  <rect x="40" y="30" width="1560" height="270" fill="none" stroke="#333" stroke-width="1.5"/>
+  <rect x="40" y="30" width="40" height="270" fill="#e8eef7" stroke="#333" stroke-width="1.5"/>
+  <text x="60" y="165" font-size="14" font-weight="bold" text-anchor="middle" transform="rotate(-90 60 165)">Cliente</text>
 
-  <rect x="40" y="240" width="1520" height="440" fill="#fff" stroke="#333" stroke-width="1.5"/>
-  <rect x="40" y="240" width="40" height="440" fill="#e6e6e6" stroke="#333" stroke-width="1.5"/>
-  <text transform="translate(60,460) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold">Órgão público</text>
+  <rect x="40" y="340" width="1560" height="740" fill="none" stroke="#333" stroke-width="1.5"/>
+  <rect x="40" y="340" width="40" height="740" fill="#e8eef7" stroke="#333" stroke-width="1.5"/>
+  <text x="60" y="710" font-size="14" font-weight="bold" text-anchor="middle" transform="rotate(-90 60 710)">Oficina</text>
 
-  <!-- Raias do órgão -->
-  <rect x="80" y="240" width="70" height="190" fill="#f0f0f0" stroke="#333" stroke-width="1"/>
-  <rect x="150" y="240" width="1410" height="190" fill="#fbfbfb" stroke="#333" stroke-width="1"/>
-  <text x="115" y="335" text-anchor="middle" font-size="12" font-weight="bold">Recepção</text>
-  <rect x="80" y="430" width="70" height="250" fill="#f0f0f0" stroke="#333" stroke-width="1"/>
-  <rect x="150" y="430" width="1410" height="250" fill="#fff" stroke="#333" stroke-width="1"/>
-  <text x="115" y="555" text-anchor="middle" font-size="12" font-weight="bold">Atendente</text>
+  <!-- Lanes -->
+  <line x1="80" y1="600" x2="1600" y2="600" stroke="#333" stroke-width="1"/>
+  <line x1="80" y1="830" x2="1600" y2="830" stroke="#333" stroke-width="1"/>
+  <rect x="80" y="340" width="40" height="260" fill="#f5f7fa" stroke="#333" stroke-width="1"/>
+  <rect x="80" y="600" width="40" height="230" fill="#f5f7fa" stroke="#333" stroke-width="1"/>
+  <rect x="80" y="830" width="40" height="250" fill="#f5f7fa" stroke="#333" stroke-width="1"/>
+  <text x="100" y="470" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(-90 100 470)">Secretária</text>
+  <text x="100" y="715" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(-90 100 715)">Mecânico</text>
+  <text x="100" y="955" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(-90 100 955)">Estoquista</text>
 
-  <!-- Fluxos de sequencia (dentro das pools) -->
-  <g fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#seta)">
-    <path d="M218,130 L260,130"/>
-    <path d="M390,130 L430,130"/>
-    <path d="M560,130 L600,130"/>
-    <path d="M730,130 L772,130"/>
-    <path d="M808,130 L840,130"/>
-    <path d="M970,130 L1012,130"/>
-    <path d="M343,330 L395,330"/>
-    <path d="M420,305 L420,290 L475,290"/>
-    <path d="M420,355 L420,370 L475,370"/>
-    <path d="M615,290 L630,290 L630,330 L650,330"/>
-    <path d="M615,370 L630,370 L630,330 L650,330"/>
-    <path d="M780,330 L822,330"/>
-    <path d="M718,520 L835,520"/>
-    <path d="M965,520 L985,520"/>
-    <path d="M1035,520 L1075,520"/>
-    <path d="M1010,545 L1010,602"/>
-    <path d="M1205,520 L1245,520"/>
-    <path d="M1295,520 L1335,520"/>
-    <path d="M1270,545 L1270,602"/>
-    <path d="M1335,630 L1400,630 L1400,548"/>
-    <path d="M1465,520 L1502,520"/>
-    <path d="M1075,630 L1152,630"/>
-  </g>
-
-  <!-- Fluxos de mensagem (entre pools) -->
-  <g fill="none" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#seta)">
-    <path d="M325,162 L325,312"/>
-    <path d="M715,302 L715,200 L495,200 L495,162"/>
-    <path d="M900,492 L900,200 L790,200 L790,148"/>
-    <path d="M940,162 L940,212 L1140,212 L1140,492"/>
-  </g>
-  <g fill="#fff" stroke="#333" stroke-width="1.2">
-    <circle cx="325" cy="162" r="4"/>
-    <circle cx="715" cy="302" r="4"/>
-    <circle cx="900" cy="492" r="4"/>
-    <circle cx="940" cy="162" r="4"/>
+  <!-- Sequence flows (solid) -->
+  <g fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)">
+    <path d="M148 160 H170"/>
+    <path d="M320 160 H362"/>
+    <path d="M398 160 H446"/>
+    <path d="M470 136 V90 H540"/>
+    <path d="M470 184 V220 H660"/>
+    <path d="M860 220 H884"/>
+    <path d="M740 90 H1342"/>
+    <path d="M1018 220 H1076"/>
+    <path d="M1124 220 H1184"/>
+    <path d="M598 470 H616"/>
+    <path d="M664 470 H720"/>
+    <path d="M640 494 V550 H660"/>
+    <path d="M820 550 H836"/>
+    <path d="M880 470 H906"/>
+    <path d="M954 470 H1000"/>
+    <path d="M930 494 V520"/>
+    <path d="M912 543 H885 V470 H906"/>
+    <path d="M1040 500 V850"/>
+    <path d="M1120 875 H1156"/>
+    <path d="M1204 875 H1240"/>
+    <path d="M1320 850 V745"/>
+    <path d="M1180 899 V955 H1120"/>
+    <path d="M1320 930 V900"/>
   </g>
 
-  <!-- Eventos -->
-  <g fill="#fff" stroke="#333" stroke-width="1.5">
-    <circle cx="200" cy="130" r="18"/>
-    <circle cx="325" cy="330" r="18"/>
-    <circle cx="840" cy="330" r="18" stroke-width="4"/>
-    <circle cx="700" cy="520" r="18"/>
-    <circle cx="1520" cy="520" r="18" stroke-width="4"/>
-    <circle cx="1170" cy="630" r="18" stroke-width="4"/>
-    <circle cx="1030" cy="130" r="18" stroke-width="4"/>
-    <circle cx="790" cy="130" r="18"/>
-    <circle cx="790" cy="130" r="14"/>
-  </g>
-  <!-- Envelopes (eventos de mensagem) -->
-  <g fill="none" stroke="#333" stroke-width="1">
-    <rect x="318" y="325" width="14" height="10"/>
-    <path d="M318,325 L325,331 L332,325"/>
-    <rect x="783" y="125" width="14" height="10"/>
-    <path d="M783,125 L790,131 L797,125"/>
-  </g>
-  <!-- Marcador de ponto de inicio sem mensagem: nenhum -->
-
-  <!-- Gateways exclusivos -->
-  <g fill="#fff" stroke="#333" stroke-width="1.5">
-    <polygon points="420,305 445,330 420,355 395,330"/>
-    <polygon points="1010,495 1035,520 1010,545 985,520"/>
-    <polygon points="1270,495 1295,520 1270,545 1245,520"/>
-  </g>
-  <g fill="none" stroke="#333" stroke-width="1.5">
-    <path d="M412,322 L428,338 M428,322 L412,338"/>
-    <path d="M1002,512 L1018,528 M1018,512 L1002,528"/>
-    <path d="M1262,512 L1278,528 M1278,512 L1262,528"/>
+  <!-- Message flows (dashed) -->
+  <g fill="none" stroke="#555" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#m)">
+    <path d="M245 190 V697"/>
+    <path d="M580 120 V452"/>
+    <path d="M760 250 V400 H580"/>
+    <path d="M520 685 V320 H380 V178"/>
+    <path d="M1100 244 V320 H1480 V955 H1400"/>
+    <path d="M960 955 H900 V320 H1000 V238"/>
+    <path d="M1360 685 V108"/>
   </g>
 
-  <!-- Atividades manuais -->
-  <g fill="#f4f4f4" stroke="#555" stroke-width="1.2">
-    <rect x="260" y="98" width="130" height="64" rx="6"/>
-    <rect x="430" y="98" width="130" height="64" rx="6"/>
-    <rect x="600" y="98" width="130" height="64" rx="6"/>
-    <rect x="840" y="98" width="130" height="64" rx="6"/>
-    <rect x="475" y="264" width="140" height="52" rx="6"/>
-    <rect x="475" y="344" width="140" height="52" rx="6"/>
-    <rect x="650" y="302" width="130" height="56" rx="6"/>
-    <rect x="835" y="492" width="130" height="56" rx="6"/>
-    <rect x="1075" y="492" width="130" height="56" rx="6"/>
-    <rect x="1335" y="492" width="130" height="56" rx="6"/>
-    <rect x="1205" y="602" width="130" height="56" rx="6"/>
-    <rect x="945" y="602" width="130" height="56" rx="6"/>
-  </g>
-  <g text-anchor="middle">
-    <text x="325" y="119">Informar nome</text>
-    <text x="325" y="134">e motivo do</text>
-    <text x="325" y="149">atendimento</text>
-    <text x="495" y="127">Receber senha</text>
-    <text x="495" y="142">em papel</text>
-    <text x="665" y="127">Aguardar chamada</text>
-    <text x="665" y="142">na sala de espera</text>
-    <text x="905" y="127">Dirigir-se</text>
-    <text x="905" y="142">ao guichê</text>
-    <text x="545" y="287">Emitir senha</text>
-    <text x="545" y="302">prioritária em papel</text>
-    <text x="545" y="367">Emitir senha</text>
-    <text x="545" y="382">normal em papel</text>
-    <text x="715" y="327">Entregar senha</text>
-    <text x="715" y="342">ao cidadão</text>
-    <text x="900" y="517">Chamar senha</text>
-    <text x="900" y="532">em voz alta</text>
-    <text x="1140" y="517">Conferir documentos</text>
-    <text x="1140" y="532">e atender demanda</text>
-    <text x="1400" y="509">Registrar</text>
-    <text x="1400" y="524">atendimento</text>
-    <text x="1400" y="539">no livro</text>
-    <text x="1270" y="627">Encaminhar cidadão</text>
-    <text x="1270" y="642">a outro setor</text>
-    <text x="1010" y="627">Registrar ausência</text>
-    <text x="1010" y="642">no livro</text>
-  </g>
+  <!-- Cliente: events -->
+  <circle cx="130" cy="160" r="18" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <circle cx="380" cy="160" r="18" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <circle cx="380" cy="160" r="14" fill="none" stroke="#222" stroke-width="1"/>
+  <path d="M372 154 h16 v12 h-16 z M372 154 l8 7 l8 -7" fill="none" stroke="#222" stroke-width="1"/>
+  <circle cx="1000" cy="220" r="18" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <circle cx="1000" cy="220" r="14" fill="none" stroke="#222" stroke-width="1"/>
+  <path d="M992 214 h16 v12 h-16 z M992 214 l8 7 l8 -7" fill="none" stroke="#222" stroke-width="1"/>
+  <circle cx="1360" cy="90" r="18" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <circle cx="1360" cy="90" r="14" fill="none" stroke="#222" stroke-width="1"/>
+  <path d="M1352 84 h16 v12 h-16 z M1352 84 l8 7 l8 -7" fill="none" stroke="#222" stroke-width="1"/>
+  <circle cx="900" cy="220" r="16" fill="#fff" stroke="#222" stroke-width="4"/>
+  <circle cx="1200" cy="220" r="16" fill="#fff" stroke="#222" stroke-width="4"/>
+  <circle cx="1440" cy="90" r="16" fill="#fff" stroke="#222" stroke-width="4"/>
 
-  <!-- Textos de eventos e fluxos -->
-  <g>
-    <text x="200" y="168" text-anchor="middle">Chegar ao</text>
-    <text x="200" y="181" text-anchor="middle">órgão</text>
-    <text x="790" y="104" text-anchor="middle">Chamada</text>
-    <text x="1030" y="168" text-anchor="middle">Sair do órgão</text>
-    <text x="298" y="326" text-anchor="end">Pedido de</text>
-    <text x="298" y="340" text-anchor="end">atendimento</text>
-    <text x="840" y="370" text-anchor="middle">Senha entregue</text>
-    <text x="700" y="566" text-anchor="middle">Guichê livre</text>
-    <text x="1520" y="566" text-anchor="middle">Atendimento</text>
-    <text x="1520" y="580" text-anchor="middle">registrado</text>
-    <text x="1170" y="672" text-anchor="middle">Senha encerrada</text>
-    <text x="420" y="392" text-anchor="middle">Prioritário?</text>
-    <text x="1010" y="482" text-anchor="middle">Cidadão compareceu?</text>
-    <text x="1270" y="482" text-anchor="middle">Demanda resolvida?</text>
-    <text x="428" y="284">Sim</text>
-    <text x="428" y="364">Não</text>
-    <text x="1040" y="512">Sim</text>
-    <text x="1018" y="578">Não</text>
-    <text x="1302" y="512">Sim</text>
-    <text x="1278" y="578">Não</text>
-  </g>
+  <!-- Cliente: tasks -->
+  <rect x="170" y="130" width="150" height="60" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="245" y="157" font-size="12" text-anchor="middle">Entregar o veículo</text>
+  <text x="245" y="173" font-size="12" text-anchor="middle">na oficina</text>
+  <rect x="540" y="60" width="200" height="60" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="640" y="85" font-size="12" text-anchor="middle">Aprovar por telefone,</text>
+  <text x="640" y="101" font-size="12" text-anchor="middle">mensagem ou pessoalmente</text>
+  <rect x="660" y="190" width="200" height="60" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="760" y="215" font-size="12" text-anchor="middle">Pagar taxa de R$ 100,00</text>
+  <text x="760" y="231" font-size="12" text-anchor="middle">e retirar o veículo (a confirmar)</text>
 
-  <!-- Rotulos das mensagens -->
-  <g font-style="italic" fill="#333">
-    <text x="334" y="190">Nome e motivo</text>
-    <text x="560" y="190" text-anchor="middle">Senha em papel</text>
-    <text x="845" y="190" text-anchor="middle">Chamada em voz alta</text>
-    <text x="1150" y="300">Comparecimento no guichê</text>
-  </g>
+  <!-- Cliente: gateways -->
+  <polygon points="470,136 494,160 470,184 446,160" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <path d="M463 153 L477 167 M477 153 L463 167" stroke="#222" stroke-width="1.5"/>
+  <polygon points="1100,196 1124,220 1100,244 1076,220" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <path d="M1093 213 L1107 227 M1107 213 L1093 227" stroke="#222" stroke-width="1.5"/>
 
-  <!-- Requisitos de processo verificaveis (ver README) -->
-  <g fill="#1f5fa8" font-weight="bold">
-    <text x="475" y="256">RP-01</text>
-    <text x="835" y="484">RP-02</text>
-    <text x="1335" y="484">RP-03</text>
-  </g>
+  <!-- Cliente: labels -->
+  <text x="150" y="206" font-size="11" text-anchor="middle">Chegar com o veículo</text>
+  <text x="385" y="128" font-size="11" text-anchor="middle">Receber orçamento</text>
+  <text x="494" y="126" font-size="11">Aprova?</text>
+  <text x="476" y="112" font-size="10">[sim]</text>
+  <text x="476" y="212" font-size="10">[não]</text>
+  <text x="900" y="196" font-size="11" text-anchor="middle">Sem serviço</text>
+  <text x="1000" y="262" font-size="11" text-anchor="middle">Consulta sobre a peça</text>
+  <text x="1100" y="190" font-size="11" text-anchor="middle">Aceita esperar?</text>
+  <text x="1140" y="212" font-size="10">[não]</text>
+  <text x="1200" y="262" font-size="11" text-anchor="middle">Serviço cancelado</text>
+  <text x="1360" y="58" font-size="11" text-anchor="middle">Receber veículo e chave</text>
+  <text x="1440" y="124" font-size="11" text-anchor="middle">Veículo entregue</text>
 
-  <text x="40" y="706" fill="#444">Seta cheia: fluxo de sequência. Seta tracejada: fluxo de mensagem entre pools. Retângulo: atividade manual. Círculo grosso: fim. RP-nn: requisito de processo (ver README).</text>
-</svg>
+  <!-- Oficina: Secretária -->
+  <circle cx="580" cy="470" r="18" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <path d="M572 464 h16 v12 h-16 z M572 464 l8 7 l8 -7" fill="none" stroke="#222" stroke-width="1"/>
+  <polygon points="640,446 664,470 640,494 616,470" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <path d="M633 463 L647 477 M647 463 L633 477" stroke="#222" stroke-width="1.5"/>
+  <rect x="720" y="440" width="160" height="60" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="800" y="465" font-size="12" text-anchor="middle">Converter o orçamento</text>
+  <text x="800" y="481" font-size="12" text-anchor="middle">em OS (a confirmar)</text>
+  <rect x="660" y="520" width="160" height="60" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="740" y="540" font-size="11" text-anchor="middle">Receber a taxa e</text>
+  <text x="740" y="556" font-size="11" text-anchor="middle">devolver o veículo</text>
+  <text x="740" y="572" font-size="10" text-anchor="middle">(a confirmar)</text>
+  <circle cx="850" cy="550" r="14" fill="#fff" stroke="#222" stroke-width="4"/>
+  <polygon points="930,446 954,470 930,494 906,470" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <path d="M923 463 L937 477 M937 463 L923 477" stroke="#222" stroke-width="1.5"/>
+  <rect x="1000" y="440" width="80" height="60" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="1040" y="458" font-size="10" text-anchor="middle">Encaminhar o</text>
+  <text x="1040" y="472" font-size="10" text-anchor="middle">veículo ao box</text>
+  <text x="1040" y="486" font-size="10" text-anchor="middle">com mecânico</text>
+  <rect x="912" y="520" width="88" height="46" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="956" y="540" font-size="10" text-anchor="middle">Aguardar box</text>
+  <text x="956" y="555" font-size="10" text-anchor="middle">livre na oficina</text>
+  <text x="590" y="508" font-size="10">Resposta do cliente</text>
+  <text x="646" y="436" font-size="10" text-anchor="middle">Aprovado?</text>
+  <text x="664" y="462" font-size="10">[sim]</text>
+  <text x="646" y="540" font-size="10">[não]</text>
+  <text x="930" y="438" font-size="10" text-anchor="middle">Box livre?</text>
+  <text x="958" y="462" font-size="10">[sim]</text>
+  <text x="936" y="512" font-size="10">[não]</text>
+  <text x="842" y="584" font-size="10" text-anchor="end">Veículo devolvido</text>
+
+  <!-- Oficina: Mecânico -->
+  <circle cx="245" cy="715" r="18" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <path d="M237 709 h16 v12 h-16 z M237 709 l8 7 l8 -7" fill="none" stroke="#222" stroke-width="1"/>
+  <text x="245" y="752" font-size="10" text-anchor="middle">Veículo recebido</text>
+  <rect x="280" y="685" width="140" height="60" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="350" y="710" font-size="11" text-anchor="middle">Revisar o veículo</text>
+  <text x="350" y="726" font-size="11" text-anchor="middle">e identificar o problema</text>
+  <rect x="460" y="685" width="120" height="60" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="520" y="716" font-size="11" text-anchor="middle">Gerar o orçamento</text>
+  <rect x="1240" y="685" width="160" height="60" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="1320" y="710" font-size="11" text-anchor="middle">Executar o conserto</text>
+  <text x="1320" y="726" font-size="11" text-anchor="middle">e entregar a chave</text>
+  <path d="M263 715 H280 M420 715 H460" stroke="#222" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="514" y="420" font-size="10" text-anchor="end">Orçamento</text>
+  <text x="1368" y="400" font-size="10">Veículo e chave</text>
+
+  <!-- Oficina: Estoquista -->
+  <rect x="960" y="850" width="160" height="50" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="1040" y="871" font-size="11" text-anchor="middle">Verificar fisicamente</text>
+  <text x="1040" y="887" font-size="11" text-anchor="middle">as peças</text>
+  <polygon points="1180,851 1204,875 1180,899 1156,875" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <path d="M1173 868 L1187 882 M1187 868 L1173 882" stroke="#222" stroke-width="1.5"/>
+  <text x="1180" y="842" font-size="10" text-anchor="middle">Peças disponíveis?</text>
+  <text x="1210" y="866" font-size="10">[sim]</text>
+  <text x="1186" y="928" font-size="10">[não]</text>
+  <rect x="1240" y="850" width="160" height="50" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="1320" y="871" font-size="11" text-anchor="middle">Separar as peças e</text>
+  <text x="1320" y="887" font-size="11" text-anchor="middle">entregá-las ao mecânico</text>
+  <rect x="960" y="930" width="160" height="50" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="1040" y="951" font-size="11" text-anchor="middle">Consultar o cliente</text>
+  <text x="1040" y="967" font-size="11" text-anchor="middle">sobre a espera</text>
+  <rect x="1240" y="930" width="160" height="50" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="1320" y="951" font-size="11" text-anchor="middle">Aguardar a chegada</text>
+  <text x="1320" y="967" font-size="11" text-anchor="middle">da peça</text>
+  <text x="906" y="650" font-size="10">Consulta sobre a peça</text>
+  <text x="1490" y="620" font-size="10">Aceite ou recusa</text>
+
+  <!-- Message labels -->
+  <text x="255" y="272" font-size="10" font-style="italic">Entrega do veículo</text>
+  <text x="588" y="300" font-size="10" font-style="italic">Aprovação</text>
+  <text x="768" y="300" font-size="10" font-style="italic">Taxa</text>
+
+  <!-- Legenda e título -->
+  <text x="40" y="1120" font-size="16" font-weight="bold">Processo AS-IS: atendimento presencial na oficina</text>
+  <text x="40" y="1140" font-size="11">Linha sólida: fluxo de sequência. Tracejada: fluxo de mensagem. Itens marcados "(a confirmar)" dependem de validação do grupo.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmYjNiOTFlYy02MDYxLTRhZmEtYWRkOC1iMGY1YzMyM2Y3MWQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaD+ls/cAAJSagQ+1OnucLToAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxZjg3N2VjZS04NTdiLTQ4N2YtYjEwYy0yYjAxNjIxNDI3ZWNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoLmTxOHfQykrNekef04fsLgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggCMDc7/lpP6k9UIb33P7lm1Hzbg9wOiyg/u4r9joXrKSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaO68PT9M+SmydPgJVj4Rgp0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFgUKrazLLAFST+8pTQEak41T3kl7S/GlesSmamwObUYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTGiZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmZiM2I5MWVjLTYwNjEtNGFmYS1hZGQ4LWIwZjVjMzIzZjcxZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJiNGU4YjlkLTI5YmItNDQxZC1iOTc4LTgyMGJkZWE0YzhkM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAIwNzv+Wk/qT1Qhvfc/uWbUfNuD3A6LKD+7iv2OhespKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggzwYSAl3TTohTjJ7WMSW+MIN4J0u2JokZbwTew4o+USmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggMwKzqEYrCDMaN2HnguZVhjD4Uu5ZLFPr6gXv6QEffUd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOiuF4Yar65BcEFT9MuLV7khMRgB8tlveuy4ZhT1KPsEKGBMZrxwfA6M++MJbwcWQr6ND95RgTSGxbS6CnHXmCs=</c2pa:manifest></metadata></svg>

@@ -4,7 +4,7 @@ Contexto: Fábrica de Software I · projeto Bancada (Gestão de Oficina Mecânic
 
 Fonte: [schema.sql](schema.sql), na versão ajustada do DDL do Milestone 2, que acrescenta restrições `CHECK`, a coluna `orca_meio_resposta` e gatilhos de status. Foi conferido coluna a coluna com o banco `oficina_carro` criado a partir dele em um MySQL 8.0.46. Para as decisões de modelagem e a lista dos ajustes, veja o [README](README.md).
 
-O banco tem 21 tabelas, 155 colunas, 27 chaves estrangeiras, 17 restrições `CHECK`, 16 chaves únicas além das primárias, 24 índices comuns, 1 coluna gerada e 5 gatilhos.
+O banco tem 21 tabelas, 155 colunas, 27 chaves estrangeiras, 17 restrições `CHECK`, 16 chaves únicas além das primárias, 23 índices comuns no DDL, mais 1 criado automaticamente pelo MySQL (`fk_veic_pessoa`), 1 coluna gerada e 5 gatilhos.
 
 **Legenda**
 

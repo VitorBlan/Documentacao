@@ -2,7 +2,7 @@
 
 Milestone 2 · Unidade: Engenharia de Software (Fábrica de Software I) · Modelagem do domínio
 
-Esta tabela compara os nomes usados nas [restrições OCL](README.md) com os nomes do glossário e dos requisitos, que citam as tabelas e colunas do banco do Milestone 2, e com o catálogo de classes definido em [classes/README.md](../classes/README.md): classes em português, no singular. Esta tabela não foi conferida com o script do banco; por isso os nomes de coluna vêm só do [glossário](../../01-visao/glossario.md) e de [requisitos-funcionais.md](../../03-requisitos/requisitos-funcionais.md), e os que não aparecem nesses documentos não foram conferidos.
+Esta tabela compara os nomes usados nas [restrições OCL](README.md) com os nomes do glossário e dos requisitos, que citam as tabelas e colunas do banco do Milestone 2, e com o catálogo de classes definido em [classes/README.md](../classes/README.md): classes em português, no singular. Os nomes de tabela e de coluna da terceira coluna foram conferidos com o script do banco ([schema.sql](../../06-banco-de-dados/schema.sql)). Os nomes do glossário e de [requisitos-funcionais.md](../../03-requisitos/requisitos-funcionais.md) ficam como referência do sentido de cada termo.
 
 | # | Nome no OCL e nas classes | Nome no glossário e no banco | Razão |
 |---|---|---|---|
@@ -10,9 +10,9 @@ Esta tabela compara os nomes usados nas [restrições OCL](README.md) com os nom
 | N-02 | `Funcionario.matricula` e `senha` | `funcionario.func_login` e `func_senha` | A classe e a tela usam "Matrícula", e o banco usa "login". Lacuna L-15: escolher um termo e corrigir classe, tela ou banco |
 | N-03 | `Peca.tipo` | `peca_categoria`, e "Categoria" nas telas | Lacuna L-15. A OCL usa o nome da classe; o filtro de peças da US-023 fala em categoria |
 | N-04 | `Peca.codigo`, `nome`, `estoque`, `estoqueMinimo`, `preco` | `peca_codigo`, `peca_nome`, `peca_estoque`, `peca_estoque_minimo`, `peca_preco` | Mesmo sentido; a história chama o preço de "valor unitário" |
-| N-05 | `Orcamento.valorTotal`, `quilometragem`, `status` | `orca_valor`, `orca_quilometragem`, `orca_status` | Mesmo sentido. A coluna `orca_formato` (meio da resposta do cliente) não tem atributo na classe (lacuna L-07) |
+| N-05 | `Orcamento.valorTotal`, `quilometragem`, `status` | `orca_valor`, `orca_quilometragem`, `orca_status` | Mesmo sentido. A coluna `orca_meio_resposta` (meio da resposta do cliente) não tem atributo na classe (lacuna L-07). `orca_formato` é outra coluna, citada em RF-015 como "formato", sem definição confirmada |
 | N-06 | `ItemOrcamentoPeca` com `quantidade` e `valorUnitario` | Tabela `orcamento_peca`, colunas `orpe_quantidade` e `orpe_preco_unitario` | Mesmo sentido |
-| N-07 | `ItemOrcamentoServico` com `quantidade` e `valorUnitario` | Tabela `orcamento_servico`, coluna `orse_valor`; a RF-02 não cita quantidade | A classe tem quantidade e valor unitário, e o requisito cita só o valor. Confirmar com o banco; `INV-06` usa a quantidade da classe |
+| N-07 | `ItemOrcamentoServico` com `quantidade` e `valorUnitario` | Tabela `orcamento_servico`, coluna `orse_valor`; a RF-02 não cita quantidade | A classe tem quantidade e valor unitário, e o requisito cita só o valor. O banco não tem quantidade em `orcamento_servico`, só `orse_valor`; `INV-06` usa a quantidade da classe, que o banco não tem |
 | N-08 | `OrdemServico.dataAbertura`, `dataConclusao`, `mecanico`, `box` | `OS_CRIADO_EM`, `os_fim`, `meca_id`, `box_id`; `os_inicio` sem atributo | O início da execução não tem atributo na classe (lacuna L-07). "Mecânico" é o `Funcionario` designado, e não uma classe |
 | N-09 | Literais sem acento: `orcado`, `emExecucao`, `concluida` | Valores com acento: `orçado`, `em execução`, `concluída` | Identificador OCL não leva acento nem espaço. Os valores gravados são os do glossário. `StatusBox` (`livre` e `ocupado`) ainda precisa de confirmação |
 | N-10 | `Compatibilidade` e `PecaDistribuidora` | `peca_modelo` e `peca_distribuidora` | Nomes de classe em português, com o termo do negócio; o banco usa o par de tabelas ligadas |

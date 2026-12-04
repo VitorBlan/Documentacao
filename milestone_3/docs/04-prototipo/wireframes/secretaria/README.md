@@ -8,7 +8,7 @@ Estes wireframes mostram as telas da secretária, o perfil que mais usa o sistem
 
 | Tela | Arquivo | Caso de uso | US | Área |
 |---|---|---|---|---|
-| T-SEC-01 Painel: visão geral do atendimento | [01-painel-visao-geral-do-atendimento.svg](01-painel-visao-geral-do-atendimento.svg) | UC-013 | US-002 (parcial) | Painel |
+| T-SEC-01 Painel: visão geral do atendimento | [01-painel-visao-geral-do-atendimento.svg](01-painel-visao-geral-do-atendimento.svg) | Autenticar-se | US-002 (parcial) | Painel |
 | T-SEC-02 Lista de clientes | [02-lista-de-clientes.svg](02-lista-de-clientes.svg) | UC-003 | US-010, US-005 | Clientes |
 | T-SEC-03 Cadastro de cliente | [03-cadastro-de-cliente.svg](03-cadastro-de-cliente.svg) | UC-001 | US-003 | Clientes |
 | T-SEC-04 Cadastro de cliente: informações conflitantes | [04-cadastro-de-cliente-informacoes-conflitantes.svg](04-cadastro-de-cliente-informacoes-conflitantes.svg) | UC-001 | US-003 | Clientes |
@@ -29,40 +29,40 @@ Estes wireframes mostram as telas da secretária, o perfil que mais usa o sistem
 | T-SEC-19 Histórico do veículo: sem histórico | [19-historico-do-veiculo-sem-historico.svg](19-historico-do-veiculo-sem-historico.svg) | Nenhum | US-029 | Veículos e histórico do veículo |
 | T-SEC-20 Histórico do veículo: veículo encontrado | [20-historico-do-veiculo-veiculo-encontrado.svg](20-historico-do-veiculo-veiculo-encontrado.svg) | Nenhum | US-029 | Veículos e histórico do veículo |
 | T-SEC-21 Histórico do veículo: detalhe da os | [21-historico-do-veiculo-detalhe-da-os.svg](21-historico-do-veiculo-detalhe-da-os.svg) | Nenhum | US-029 | Veículos e histórico do veículo |
-| T-SEC-22 Histórico de orçamentos: vazio | [22-historico-de-orcamentos-vazio.svg](22-historico-de-orcamentos-vazio.svg) | Nenhum | US-018 | Orçamentos |
-| T-SEC-23 Histórico de orçamentos: listagem | [23-historico-de-orcamentos-listagem.svg](23-historico-de-orcamentos-listagem.svg) | Nenhum | US-018 | Orçamentos |
+| T-SEC-22 Histórico de orçamentos: vazio | [22-historico-de-orcamentos-vazio.svg](22-historico-de-orcamentos-vazio.svg) | UC-007 | US-018 | Orçamentos |
+| T-SEC-23 Histórico de orçamentos: listagem | [23-historico-de-orcamentos-listagem.svg](23-historico-de-orcamentos-listagem.svg) | UC-007 | US-018 | Orçamentos |
 | T-SEC-24 Novo orçamento: formulário vazio | [24-novo-orcamento-formulario-vazio.svg](24-novo-orcamento-formulario-vazio.svg) | UC-006 | US-016 | Orçamentos |
 | T-SEC-25 Novo orçamento: formulário preenchido | [25-novo-orcamento-formulario-preenchido.svg](25-novo-orcamento-formulario-preenchido.svg) | UC-006 | US-016 | Orçamentos |
 | T-SEC-26 Orçamento criado com sucesso | [26-orcamento-criado-com-sucesso.svg](26-orcamento-criado-com-sucesso.svg) | UC-006 | US-016 | Orçamentos |
-| T-SEC-27 Histórico de orçamentos: com o novo orçamento | [27-historico-de-orcamentos-com-novo-orcamento.svg](27-historico-de-orcamentos-com-novo-orcamento.svg) | Nenhum | US-018 | Orçamentos |
+| T-SEC-27 Histórico de orçamentos: com o novo orçamento | [27-historico-de-orcamentos-com-novo-orcamento.svg](27-historico-de-orcamentos-com-novo-orcamento.svg) | UC-007 | US-018 | Orçamentos |
 | T-SEC-28 Orçamento ORC-1043: em aberto | [28-orcamento-orc-1043-em-aberto.svg](28-orcamento-orc-1043-em-aberto.svg) | UC-006 | US-016 | Orçamentos |
 | T-SEC-29 Orçamento ORC-1043: adicionar serviços e mecânico | [29-orcamento-orc-1043-adicionar-servicos-e-mecanico.svg](29-orcamento-orc-1043-adicionar-servicos-e-mecanico.svg) | UC-006 | US-016 | Orçamentos |
 | T-SEC-30 Confirmação: orçada criada | [30-confirmacao-orcada-criada.svg](30-confirmacao-orcada-criada.svg) | UC-006 | US-016 | Orçamentos |
-| T-SEC-31 Orçamento ORC-1043: orçado: aprovar ou recusar | [31-orcamento-orc-1043-orcada-aprovar-ou-recusar.svg](31-orcamento-orc-1043-orcada-aprovar-ou-recusar.svg) | Nenhum | US-017 | Orçamentos |
-| T-SEC-32 Confirmação: orçamento aprovado | [32-confirmacao-orcamento-aprovado.svg](32-confirmacao-orcamento-aprovado.svg) | Nenhum | US-017 | Orçamentos |
-| T-SEC-33 Orçamento ORC-1043: aprovado: iniciar execução | [33-orcamento-orc-1043-aprovado-iniciar-execucao.svg](33-orcamento-orc-1043-aprovado-iniciar-execucao.svg) | UC-009, UC-010, UC-014 | US-017, US-028 | Orçamentos |
-| T-SEC-34 Histórico de orçamentos: após a aprovação | [34-historico-de-orcamentos-apos-aprovacao.svg](34-historico-de-orcamentos-apos-aprovacao.svg) | Nenhum | US-018 | Orçamentos |
-| T-SEC-35 Filtro por status: menu aberto | [35-filtro-por-status-menu-aberto.svg](35-filtro-por-status-menu-aberto.svg) | Nenhum | US-026 | Orçamentos |
-| T-SEC-36 Filtro em aberto: menu aberto | [36-filtro-em-aberto-menu-aberto.svg](36-filtro-em-aberto-menu-aberto.svg) | Nenhum | US-026 | Orçamentos |
-| T-SEC-37 Filtro em aberto: resultado | [37-filtro-em-aberto-resultado.svg](37-filtro-em-aberto-resultado.svg) | Nenhum | US-026 | Orçamentos |
-| T-SEC-38 Filtro orçados: menu aberto | [38-filtro-orcados-menu-aberto.svg](38-filtro-orcados-menu-aberto.svg) | Nenhum | US-026 | Orçamentos |
-| T-SEC-39 Filtro orçados: resultado | [39-filtro-orcados-resultado.svg](39-filtro-orcados-resultado.svg) | Nenhum | US-026 | Orçamentos |
-| T-SEC-40 Filtro aprovados: menu aberto | [40-filtro-aprovados-menu-aberto.svg](40-filtro-aprovados-menu-aberto.svg) | Nenhum | US-026 | Orçamentos |
-| T-SEC-41 Filtro aprovados: resultado | [41-filtro-aprovados-resultado.svg](41-filtro-aprovados-resultado.svg) | Nenhum | US-026 | Orçamentos |
-| T-SEC-42 Filtro recusados: menu aberto | [42-filtro-recusados-menu-aberto.svg](42-filtro-recusados-menu-aberto.svg) | Nenhum | US-026 | Orçamentos |
-| T-SEC-43 Filtro recusados: resultado | [43-filtro-recusados-resultado.svg](43-filtro-recusados-resultado.svg) | Nenhum | US-026 | Orçamentos |
+| T-SEC-31 Orçamento ORC-1043: orçado: aprovar ou recusar | [31-orcamento-orc-1043-orcada-aprovar-ou-recusar.svg](31-orcamento-orc-1043-orcada-aprovar-ou-recusar.svg) | UC-009, UC-010 | US-017 | Orçamentos |
+| T-SEC-32 Confirmação: orçamento aprovado | [32-confirmacao-orcamento-aprovado.svg](32-confirmacao-orcamento-aprovado.svg) | UC-010 | US-017 | Orçamentos |
+| T-SEC-33 Orçamento ORC-1043: aprovado: iniciar execução | [33-orcamento-orc-1043-aprovado-iniciar-execucao.svg](33-orcamento-orc-1043-aprovado-iniciar-execucao.svg) | UC-010, UC-014 | US-017, US-028 | Orçamentos |
+| T-SEC-34 Histórico de orçamentos: após a aprovação | [34-historico-de-orcamentos-apos-aprovacao.svg](34-historico-de-orcamentos-apos-aprovacao.svg) | UC-007 | US-018 | Orçamentos |
+| T-SEC-35 Filtro por status: menu aberto | [35-filtro-por-status-menu-aberto.svg](35-filtro-por-status-menu-aberto.svg) | UC-007 | US-026 | Orçamentos |
+| T-SEC-36 Filtro em aberto: menu aberto | [36-filtro-em-aberto-menu-aberto.svg](36-filtro-em-aberto-menu-aberto.svg) | UC-007 | US-026 | Orçamentos |
+| T-SEC-37 Filtro em aberto: resultado | [37-filtro-em-aberto-resultado.svg](37-filtro-em-aberto-resultado.svg) | UC-007 | US-026 | Orçamentos |
+| T-SEC-38 Filtro orçados: menu aberto | [38-filtro-orcados-menu-aberto.svg](38-filtro-orcados-menu-aberto.svg) | UC-007 | US-026 | Orçamentos |
+| T-SEC-39 Filtro orçados: resultado | [39-filtro-orcados-resultado.svg](39-filtro-orcados-resultado.svg) | UC-007 | US-026 | Orçamentos |
+| T-SEC-40 Filtro aprovados: menu aberto | [40-filtro-aprovados-menu-aberto.svg](40-filtro-aprovados-menu-aberto.svg) | UC-007 | US-026 | Orçamentos |
+| T-SEC-41 Filtro aprovados: resultado | [41-filtro-aprovados-resultado.svg](41-filtro-aprovados-resultado.svg) | UC-007 | US-026 | Orçamentos |
+| T-SEC-42 Filtro recusados: menu aberto | [42-filtro-recusados-menu-aberto.svg](42-filtro-recusados-menu-aberto.svg) | UC-007 | US-026 | Orçamentos |
+| T-SEC-43 Filtro recusados: resultado | [43-filtro-recusados-resultado.svg](43-filtro-recusados-resultado.svg) | UC-007 | US-026 | Orçamentos |
 | T-SEC-44 Ordens de serviço aprovadas: tela inicial | [44-os-aprovadas-tela-inicial.svg](44-os-aprovadas-tela-inicial.svg) | Nenhum | US-012 | Ordens de serviço |
 | T-SEC-45 Filtro por status: aprovadas: menu aberto | [45-filtro-por-status-aprovadas-menu-aberto.svg](45-filtro-por-status-aprovadas-menu-aberto.svg) | Nenhum | US-012 | Ordens de serviço |
 | T-SEC-46 OS em execução: listagem | [46-os-em-execucao-listagem.svg](46-os-em-execucao-listagem.svg) | Nenhum | US-012 | Ordens de serviço |
 | T-SEC-47 Filtro por status: em execução: menu aberto | [47-filtro-por-status-em-execucao-menu-aberto.svg](47-filtro-por-status-em-execucao-menu-aberto.svg) | Nenhum | US-012 | Ordens de serviço |
-| T-SEC-48 OS em execução: detalhe: finalizar | [48-os-em-execucao-detalhe-finalizar.svg](48-os-em-execucao-detalhe-finalizar.svg) | UC-009, UC-010, UC-014 | US-015, US-028 | Ordens de serviço |
-| T-SEC-49 Confirmação: OS finalizada | [49-confirmacao-os-finalizada.svg](49-confirmacao-os-finalizada.svg) | UC-009, UC-010, UC-014 | US-028 | Ordens de serviço |
+| T-SEC-48 OS em execução: detalhe: finalizar | [48-os-em-execucao-detalhe-finalizar.svg](48-os-em-execucao-detalhe-finalizar.svg) | UC-013 | US-015, US-028 | Ordens de serviço |
+| T-SEC-49 Confirmação: OS finalizada | [49-confirmacao-os-finalizada.svg](49-confirmacao-os-finalizada.svg) | UC-013 | US-028 | Ordens de serviço |
 | T-SEC-50 OS finalizadas: listagem | [50-os-finalizadas-listagem.svg](50-os-finalizadas-listagem.svg) | Nenhum | US-012 | Ordens de serviço |
 | T-SEC-51 Filtro por status: finalizadas: menu aberto | [51-filtro-por-status-finalizadas-menu-aberto.svg](51-filtro-por-status-finalizadas-menu-aberto.svg) | Nenhum | US-012 | Ordens de serviço |
 | T-SEC-52 OS finalizada: detalhe e histórico | [52-os-finalizada-detalhe-e-historico.svg](52-os-finalizada-detalhe-e-historico.svg) | Nenhum | US-015, US-027 | Ordens de serviço |
 | T-SEC-53 Agenda dos boxes: box em execução | [53-agenda-dos-boxes-tela-principal-box-em-execucao.svg](53-agenda-dos-boxes-tela-principal-box-em-execucao.svg) | Nenhum | #42 | Agenda dos boxes |
-| T-SEC-54 Concluir serviço | [54-concluir-servico.svg](54-concluir-servico.svg) | UC-009, UC-010, UC-014 | #42, US-028 | Agenda dos boxes |
-| T-SEC-55 Agenda dos boxes: serviço concluído: box liberado | [55-agenda-dos-boxes-servico-concluido-box-liberado.svg](55-agenda-dos-boxes-servico-concluido-box-liberado.svg) | Nenhum | #42 | Agenda dos boxes |
+| T-SEC-54 Concluir serviço | [54-concluir-servico.svg](54-concluir-servico.svg) | UC-013 | #42, US-028 | Agenda dos boxes |
+| T-SEC-55 Agenda dos boxes: serviço concluído: box liberado | [55-agenda-dos-boxes-servico-concluido-box-liberado.svg](55-agenda-dos-boxes-servico-concluido-box-liberado.svg) | UC-013 | #42 | Agenda dos boxes |
 | T-SEC-56 Designar box e mecânico | [56-designar-box-e-mecanico.svg](56-designar-box-e-mecanico.svg) | Nenhum | #42 | Agenda dos boxes |
 | T-SEC-57 Confirmação: box designado | [57-confirmacao-box-designado.svg](57-confirmacao-box-designado.svg) | Nenhum | #42 | Agenda dos boxes |
 

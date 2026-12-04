@@ -2,7 +2,7 @@
 
 Milestone 2 · Unidade: Engenharia de Software (Fábrica de Software I) · Modelagem do domínio
 
-Este documento escreve em OCL as regras de negócio que o [diagrama de classes](../classes/README.md) não expressa. Cada restrição vem de um requisito funcional ([requisitos-funcionais.md](../../03-requisitos/requisitos-funcionais.md)), de uma história de usuário, de um cenário de diagrama de sequência ou de uma decisão do grupo. O projeto ainda não tem código da aplicação, e as regras desta página não foram conferidas com o script do banco ([schema.sql](../../06-banco-de-dados/schema.sql)); por isso a garantia no banco, na [tabela de rastreio](#tabela-de-rastreio), vem do que os requisitos citam (restrições, chaves únicas e gatilhos), e não de uma leitura do DDL. Onde os documentos do projeto divergem, a OCL segue a issue do GitLab e a decisão do grupo, e a diferença fica na seção de [divergências](#divergências).
+Este documento escreve em OCL as regras de negócio que o [diagrama de classes](../classes/README.md) não expressa. Cada restrição vem de um requisito funcional ([requisitos-funcionais.md](../../03-requisitos/requisitos-funcionais.md)), de uma história de usuário, de um cenário de diagrama de sequência ou de uma decisão do grupo. O projeto ainda não tem código da aplicação. As garantias no banco, na [tabela de rastreio](#tabela-de-rastreio), foram conferidas com o script [schema.sql](../../06-banco-de-dados/schema.sql): cada uma cita a restrição, a chave única ou o gatilho do DDL, ou registra que o banco não garante a regra. Onde os documentos do projeto divergem, a OCL segue a issue do GitLab e a decisão do grupo, e a diferença fica na seção de [divergências](#divergências).
 
 ## Convenções
 
@@ -481,27 +481,27 @@ Expressão (resumida), regra, origem e a garantia no banco. A coluna "Garantia n
 | Ref | Expressão (resumo) | Regra | Origem | Garantia no banco |
 |---|---|---|---|---|
 | INV-01 | `cpf` diferente em toda outra `Pessoa` | CPF único | RF-01, US-003, US-004 | `uk_pessoa_cpf` |
-| INV-02 | `email` e `telefone` únicos | Contato único | DS-001, US-003 | E-mail: exigido pelo banco, segundo a US-003; telefone: não confirmada |
+| INV-02 | `email` e `telefone` únicos | Contato único | DS-001, US-003 | E-mail: `uk_pessoa_email`; telefone: nenhuma (divergência D-08) |
 | INV-03 | `placa` diferente em todo outro `Veiculo` | Placa única | RF-01, RF-04, US-006 | `uk_veiculo_placa` |
-| INV-04 | um `aberto` por `veiculo` | Orçamento aberto único | DS-003 | Não confirmada |
+| INV-04 | um `aberto` por `veiculo` | Orçamento aberto único | DS-003 | Nenhuma: o DDL não tem restrição por veículo |
 | INV-05 | `status <> aberto implies` itens | Orçamento item a item | RF-02, US-016 | Nenhuma: a tela registra valor fixo |
-| INV-06 | `valorTotal` = soma dos itens | Total confere | RF-02, US-016 | Não confirmada |
+| INV-06 | `valorTotal` = soma dos itens | Total confere | RF-02, US-016 | Nenhuma: nem restrição nem gatilho compara os itens |
 | INV-07 | uma OS por `orcamento` | Uma OS por orçamento | RF-02, RF-06 | `uk_os_orcamento` |
 | INV-08 | `orcamento.status = aprovado` | OS só de orçamento aprovado | RF-02, RF-06 | Gatilho `tg_os_bi_orcamento_aprovado` |
-| INV-09 | `status <> aberta implies` box e mecânico | Box e mecânico antes de executar | RF-03, US-028 | Nenhuma: `box_id` e `meca_id` aceitam nulo |
+| INV-09 | `status <> aberta implies` box e mecânico | Box e mecânico antes de executar | RF-03, US-028 | `ck_os_execucao` (box, mecânico e início fora de `aberta`) |
 | INV-10 | um `emExecucao` por `box` | Box exclusivo | RF-03 | Coluna gerada `os_box_ativo` e `uk_os_box_ativo` |
-| INV-11 | `ocupado` se e só se há OS `emExecucao` | Situação do box | RF-03 | Não confirmada |
-| INV-12 | `concluida implies dataConclusao` | Datas da OS | RF-03 | `os_fim` guarda a data; sem restrição citada |
+| INV-11 | `ocupado` se e só se há OS `emExecucao` | Situação do box | RF-03 | Nenhuma: o box não tem coluna de status (lacuna L-13) |
+| INV-12 | `concluida implies dataConclusao` | Datas da OS | RF-03 | `ck_os_conclusao` e `ck_os_periodo`, que comparam `os_fim` e `os_inicio`, e não a abertura (N-08) |
 | INV-13 | funcionário, data e hora, transição real | Histórico da OS | RF-06 | `ordem_servico_historico` (`oshi_status`, `func_id`, `OSHI_CRIADO_EM`); só o novo status |
 | INV-14 | funcionário, data e hora, transição real | Histórico do orçamento | RF-02, US-018 | `orcamento_historico` (`orhi_status`, `func_id`, `ORHI_CRIADO_EM`); só o novo status |
 | INV-15 | `codigo` diferente em toda outra `Peca` | Código único | RF-05, US-019 | `uk_peca_codigo` |
-| INV-16 | `estoque >= 0` | Estoque não negativo | RF-05, US-019 | `ck_peca_estoque` (estoque); o mínimo não confirmada |
-| INV-17 | `cnpj` único | CNPJ único | DS-010, DS-011 | Não confirmada |
+| INV-16 | `estoque >= 0` | Estoque não negativo | RF-05, US-019 | `ck_peca_estoque` e `ck_peca_valores` (estoque e estoque mínimo) |
+| INV-17 | `cnpj` único | CNPJ único | DS-010, DS-011 | `uk_distribuidora_cnpj` |
 | INV-18 | `matricula` e `senha` juntos; login único | Acesso ao sistema | RF-01, US-001 | `ck_func_acesso`, `uk_funcionario_login` |
-| OP-02 | `aprovar`: `orcado` para `aprovado` | Decisão do cliente | RF-02, DS-012 | `ck_orca_status` (valores); sem gatilho de transição |
-| OP-03 | `recusar`: `orcado` para `recusado` | Decisão do cliente | RF-02, DS-013 | `ck_orca_status` (valores); sem gatilho de transição |
+| OP-02 | `aprovar`: `orcado` para `aprovado` | Decisão do cliente | RF-02, DS-012 | `ck_orca_status`, `ck_orca_decisao` (meio da resposta) e `tg_orca_bu_transicao` |
+| OP-03 | `recusar`: `orcado` para `recusado` | Decisão do cliente | RF-02, DS-013 | `ck_orca_status`, `ck_orca_decisao` (meio da resposta) e `tg_orca_bu_transicao` |
 | OP-04 | `criar`: OS `aberta` de orçamento aprovado | Nascimento da OS | RF-06, UC-014 | `tg_os_bi_orcamento_aprovado` |
-| OP-05 a OP-07 | `designarBox`, `iniciar`, `concluir` | Ciclo da OS | RF-03, RF-06, US-028 | `ck_os_status` (valores); sem gatilho de transição |
+| OP-05 a OP-07 | `designarBox`, `iniciar`, `concluir` | Ciclo da OS | RF-03, RF-06, US-028 | `ck_os_status`, `ck_os_execucao` e `tg_os_bu_transicao` |
 | OP-09 | `baixarEstoque` não deixa o estoque negativo | Controle de estoque | RF-05 | `ck_peca_estoque` |
 
 ## Divergências
@@ -511,15 +511,15 @@ Onde os documentos do projeto não batem, a OCL segue a issue do GitLab e a deci
 | # | Documentação | Fonte divergente | Tratamento na OCL |
 |---|---|---|---|
 | D-01 | A issue da RF-06 diz que a OS passa por "Aprovada → em execução → concluída" | O banco (`ck_os_status`) e a decisão do grupo usam `aberta`, `em execução` e `concluída`; `aprovado` pertence ao orçamento | A OCL usa `aberta`, `emExecucao` e `concluida`. Ver [requisitos-funcionais.md](../../03-requisitos/requisitos-funcionais.md#divergências) |
-| D-02 | RF-03: a OS só entra em execução com box e mecânico definidos | O banco aceita `box_id` e `meca_id` nulos, sem restrição | `INV-09` e `OP-06` impõem a regra; só a aplicação a garante. Falta uma restrição no banco |
-| D-03 | RF-02: a transição segue a ordem do ciclo (não se aprova orçamento `aberto`) | O banco não tem gatilho de transição, só restrição nos valores | `OP-02` e `OP-03` têm `pre EstadoOrcado`, e `OP-05` a `OP-07` têm a guarda do estado de origem |
-| D-04 | Glossário e lacuna L-13: o box tem `status` com `livre` e `ocupado` | O README antigo de classes falava em `LIVRE` e `EM EXECUÇÃO`; o `Box` não tem máquina de estados | `INV-11` e `OP-08` usam `livre` e `ocupado`. Confirmar os valores com o banco |
+| D-02 | RF-03: a OS só entra em execução com box e mecânico definidos | `ck_os_execucao` exige box, mecânico e início fora de `aberta` | Fechada no DDL. `INV-09` e `OP-06` seguem a RF-03, e o banco garante a regra |
+| D-03 | RF-02: a transição segue a ordem do ciclo (não se aprova orçamento `aberto`) | `tg_orca_bu_transicao` e `tg_os_bu_transicao` validam as transições | Fechada no DDL. `OP-02` e `OP-03` têm `pre EstadoOrcado`, e `OP-05` a `OP-07` têm a guarda do estado de origem |
+| D-04 | Glossário e lacuna L-13: o box tem `status` com `livre` e `ocupado` | O README antigo de classes falava em `LIVRE` e `EM EXECUÇÃO`; o `Box` não tem máquina de estados | `INV-11` e `OP-08` usam `livre` e `ocupado`. O DDL não tem coluna de status para `box`, por isso os valores seguem sem confirmação no banco (L-13) |
 | D-05 | RF-02 e US-016: o orçamento é montado item a item, com peças e mão de obra separadas | A tela "Montar o orçamento" registra um valor fixo, sem itens (lacuna L-10) | `INV-05` e `INV-06` seguem a RF-02. Se o cliente aceitar o orçamento por valor fixo, as duas restrições deixam de valer |
-| D-06 | US-017: a aprovação registra o meio da resposta (presencial, telefone ou mensagem) e a recusa, o motivo | O diagrama de classes não tem esses atributos; o banco tem `orca_formato`, sem restrição de valores | `OP-02` e `OP-03` não exigem o meio nem o motivo. Lacuna L-07 |
+| D-06 | US-017: a aprovação registra o meio da resposta (presencial, telefone ou mensagem) e a recusa, o motivo | O diagrama de classes não tem esses atributos; o banco tem `orca_meio_resposta`, com `ck_orca_meio` e `ck_orca_decisao` (meio obrigatório em `aprovado` e `recusado`), e o motivo não tem coluna | `OP-02` e `OP-03` não exigem o meio nem o motivo; o banco já exige o meio. Lacuna L-07 |
 | D-07 | UC-014 (issue #81): a OS é criada a partir do orçamento aprovado | O DS-004 desenha `iniciarExecucao`, o DA-005 registra a OS como "Aprovada", e a classe `OrdemServico` não tem operação de criação | `OP-04` descreve a criação a partir do orçamento aprovado, com status `aberta`. Ver [sequência](../sequencia/README.md#divergências) |
-| D-08 | DS-001: telefone, e-mail e CPF repetidos são recusados | Só o CPF (`uk_pessoa_cpf`) e a placa (`uk_veiculo_placa`) têm restrição citada nos requisitos; a US-003 diz que o banco exige e-mail único | `INV-02` inclui telefone e e-mail por causa do DS-001. A garantia no banco do telefone não está confirmada |
+| D-08 | DS-001: telefone, e-mail e CPF repetidos são recusados | No DDL, `uk_pessoa_cpf` e `uk_pessoa_email` garantem CPF e e-mail; o telefone não tem chave única (`pess_telefone`) | `INV-02` inclui telefone e e-mail por causa do DS-001. O banco não garante a unicidade do telefone: decisão pendente |
 | D-09 | RF-03: o box fica indisponível enquanto houver OS em execução nele | A classe tem `designarBox` e `ocupar` separados; a tela mostra os boxes em execução desabilitados | A designação não ocupa o box; `iniciar` ocupa e `concluir` libera (`OP-05` a `OP-08`) |
-| D-10 | RF-02 e RF-06: cada mudança de status grava o novo status, o funcionário e a data e hora | As classes de histórico têm `statusAnterior` e `statusNovo`, e o banco guarda só o novo status (`oshi_status`, `orhi_status`) | `INV-13` e `INV-14` exigem o status novo, e o anterior pode ser vazio na criação. Confirmar quando o DDL for incluído |
+| D-10 | RF-02 e RF-06: cada mudança de status grava o novo status, o funcionário e a data e hora | As classes de histórico têm `statusAnterior` e `statusNovo`, e o banco guarda só o novo status (`oshi_status`, `orhi_status`) | `INV-13` e `INV-14` exigem o status novo, e o anterior pode ser vazio na criação. O DDL já está no repositório e grava só o novo status; falta decidir entre incluir o anterior no banco ou retirá-lo da OCL |
 | D-11 | Lacuna L-16: o glossário e o banco têm Pagamento (`pagamento` e `pagamento_parcelas`) | Nenhum requisito e nenhuma classe trata dele | Sem restrição OCL. Nada a escrever até existir requisito |
 
 Veja também: [Divergências de nomes (M2)](divergencias-m2.md) · [Classes](../classes/README.md) · [Casos de uso](../casos-de-uso/README.md) · [Estados](../estados/README.md) · [Sequência](../sequencia/README.md) · [Requisitos funcionais](../../03-requisitos/requisitos-funcionais.md) · [Glossário](../../01-visao/glossario.md) · [Lacunas](../../07-rastreabilidade/lacunas.md)

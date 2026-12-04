@@ -8,7 +8,7 @@ Estes wireframes mostram a área de relatórios, que o site map atribui ao geren
 
 | Tela | Arquivo | Caso de uso | US | Área |
 |---|---|---|---|---|
-| T-GER-01 Relatórios: tela principal | [01-relatorios-tela-principal.svg](01-relatorios-tela-principal.svg) | — | Sem US | Relatórios |
+| T-GER-01 Relatórios: tela principal | [01-relatorios-tela-principal.svg](01-relatorios-tela-principal.svg) | UC-023 | Sem US | Relatórios |
 
 Os casos de uso reproduzem os vínculos registrados nas issues do GitLab, conforme o índice de [historias-de-usuario.md](../../../03-requisitos/historias-de-usuario.md#índice).
 

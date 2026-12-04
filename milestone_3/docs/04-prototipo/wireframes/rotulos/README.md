@@ -20,8 +20,8 @@ A tabela segue a ordem das seções no Figma e mostra, para cada rótulo, as tel
 | | Novo veículo | T-SEC-12, T-SEC-13 | |
 | | Atualização | T-SEC-16 | |
 | 04 · Histórico do veículo (não está no Site Map) | Consulta por placa | T-SEC-17 a T-SEC-21 | [secretaria](../secretaria/README.md) |
-| 05 · Orçamentos | Lista | T-SEC-22, T-SEC-23, T-SEC-27, T-SEC-34, T-SEC-35 | [secretaria](../secretaria/README.md) |
-| | Filtros por status | T-SEC-36 a T-SEC-43 | |
+| 05 · Orçamentos | Lista | T-SEC-22, T-SEC-23, T-SEC-27, T-SEC-34 | [secretaria](../secretaria/README.md) |
+| | Filtros por status | T-SEC-35 a T-SEC-43 | |
 | | Detalhe | T-SEC-28, T-SEC-31, T-SEC-33 | |
 | | Novo orçamento | T-SEC-24, T-SEC-25, T-SEC-26, T-SEC-29, T-SEC-30, T-SEC-32 | |
 | 06 · Ordens de serviço | Lista | T-SEC-44, T-SEC-46, T-SEC-50 | [secretaria](../secretaria/README.md) |
@@ -38,7 +38,6 @@ A tabela segue a ordem das seções no Figma e mostra, para cada rótulo, as tel
 | | Nova distribuidora | T-EST-13, T-EST-14, T-EST-15 | |
 | | Atualização | T-EST-17 | |
 | 10 · Relatórios | Tela principal | T-GER-01 | [gerente](../gerente/README.md) |
-| Recursos soltos (revisar) | Ícones e elementos fora das telas | Ícones, paginação e campos avulsos | Rótulo não exportado |
 
 ## Arquivos
 
@@ -76,6 +75,7 @@ Total: 17 rótulos distintos em 26 arquivos. O rótulo "Tela principal" é usado
 | R-04 | A seção "RF-05 · Controle de estoque de peças (novo visual)" não tem rótulo de linha nem número, ao contrário das demais. | Numerar a seção e incluir rótulos como Lista, Detalhe e Novo, no padrão das outras áreas |
 | R-05 | A tela T-GER-01 foi exportada a partir da seção "10 · Relatórios", e não do quadro da tela; por isso o arquivo inclui o rótulo "Tela principal" e tem 1680×1250 em vez de 1440×900. | Reexportar só o quadro da tela (PN-05) |
 | R-06 | O sufixo numérico dos rótulos repetidos não diz a que seção cada arquivo pertence. | Renomear os rótulos no Figma incluindo a área, por exemplo "Rótulo · Clientes · Lista", antes da próxima exportação |
+| R-07 | Ícones, paginação e campos avulsos estão na página do Figma, fora das telas e dos rótulos. A linha "Recursos soltos (revisar)" da tabela de seções foi retirada. | Remover da página os elementos que não são telas, ou exportar só os quadros das telas |
 
 ## Veja também
 

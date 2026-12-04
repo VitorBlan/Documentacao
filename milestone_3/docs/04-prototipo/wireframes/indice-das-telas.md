@@ -1,6 +1,6 @@
 # Índice das telas
 
-Relação entre cada arquivo da pasta de wireframes e o quadro de origem na página "03 · Protótipo" do Figma. A história de usuário de cada tela está no README da pasta do perfil. A convenção e a ligação com o site map estão no [README do protótipo](../README.md).
+Relação entre cada arquivo da pasta de wireframes e o quadro de origem na página "03 · Protótipo" do Figma. A história de usuário de cada tela está no README da pasta do perfil. A convenção e a ligação com o site map estão no [README do protótipo](../README.md). A coluna mostra o nome atual do quadro; os nomes de trabalho ou com erro ("Untitled", "filtrar 3", "finalizado calos eduardo") serão trocados no Figma (PN-09).
 
 ## [Público (T-PUB)](pub/README.md)
 

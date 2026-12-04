@@ -80,23 +80,23 @@ Cada tela aponta para as histórias de [historias-de-usuario.md](../03-requisito
 | `T-SEC-14` | Lista de carros: com o novo carro | UC-008 | US-011 | Secretária |
 | `T-SEC-15` | Informações do carro | UC-012 | US-014 | Secretária |
 | `T-SEC-16` | Atualização cadastral do carro | UC-005 | US-007 | Secretária |
-| `T-SEC-17` | Histórico do veículo: estado inicial | UC-012 | US-029, US-030 | Secretária |
-| `T-SEC-18` | Histórico do veículo: placa não encontrada | UC-012 | US-029 | Secretária |
-| `T-SEC-19` | Histórico do veículo: sem histórico | UC-012 | US-029 | Secretária |
-| `T-SEC-20` | Histórico do veículo: veículo encontrado | UC-012 | US-029 | Secretária |
-| `T-SEC-21` | Histórico do veículo: detalhe da OS | UC-012 | US-029 | Secretária |
+| `T-SEC-17` | Histórico do veículo: estado inicial | Nenhum | US-029, US-030 | Secretária |
+| `T-SEC-18` | Histórico do veículo: placa não encontrada | Nenhum | US-029 | Secretária |
+| `T-SEC-19` | Histórico do veículo: sem histórico | Nenhum | US-029 | Secretária |
+| `T-SEC-20` | Histórico do veículo: veículo encontrado | Nenhum | US-029 | Secretária |
+| `T-SEC-21` | Histórico do veículo: detalhe da OS | Nenhum | US-029 | Secretária |
 | `T-SEC-22` | Histórico de orçamentos: vazio | UC-007 | US-018 | Secretária |
 | `T-SEC-23` | Histórico de orçamentos: listagem | UC-007 | US-018 | Secretária |
 | `T-SEC-24` | Novo orçamento: formulário vazio | UC-006 | US-016 | Secretária |
 | `T-SEC-25` | Novo orçamento: formulário preenchido | UC-006 | US-016 | Secretária |
 | `T-SEC-26` | Orçamento criado com sucesso | UC-006 | US-016 | Secretária |
 | `T-SEC-27` | Histórico de orçamentos: com o novo orçamento | UC-007 | US-018 | Secretária |
-| `T-SEC-28` | Orçamento ORC-1043: em aberto | UC-006, UC-010 | US-016 | Secretária |
+| `T-SEC-28` | Orçamento ORC-1043: em aberto | UC-006 | US-016 | Secretária |
 | `T-SEC-29` | Orçamento ORC-1043: adicionar serviços e mecânico | UC-006 | US-016 | Secretária |
 | `T-SEC-30` | Confirmação: orçada criada | UC-006 | US-016 | Secretária |
-| `T-SEC-31` | Orçamento ORC-1043: orçado: aprovar ou recusar | UC-007, UC-009, UC-010 | US-017 | Secretária |
+| `T-SEC-31` | Orçamento ORC-1043: orçado: aprovar ou recusar | UC-009, UC-010 | US-017 | Secretária |
 | `T-SEC-32` | Confirmação: orçamento aprovado | UC-010 | US-017 | Secretária |
-| `T-SEC-33` | Orçamento ORC-1043: aprovado: iniciar execução | UC-014 | US-017, US-028 | Secretária |
+| `T-SEC-33` | Orçamento ORC-1043: aprovado: iniciar execução | UC-010, UC-014 | US-017, US-028 | Secretária |
 | `T-SEC-34` | Histórico de orçamentos: após a aprovação | UC-007 | US-018 | Secretária |
 | `T-SEC-35` | Filtro por status: menu aberto | UC-007 | US-026 | Secretária |
 | `T-SEC-36` | Filtro em aberto: menu aberto | UC-007 | US-026 | Secretária |
@@ -107,20 +107,20 @@ Cada tela aponta para as histórias de [historias-de-usuario.md](../03-requisito
 | `T-SEC-41` | Filtro aprovados: resultado | UC-007 | US-026 | Secretária |
 | `T-SEC-42` | Filtro recusados: menu aberto | UC-007 | US-026 | Secretária |
 | `T-SEC-43` | Filtro recusados: resultado | UC-007 | US-026 | Secretária |
-| `T-SEC-44` | Ordens de serviço aprovadas: tela inicial | UC-014 | US-012 | Secretária |
-| `T-SEC-45` | Filtro por status: aprovadas: menu aberto | UC-014 | US-012 | Secretária |
-| `T-SEC-46` | OS em execução: listagem | UC-014 | US-012 | Secretária |
-| `T-SEC-47` | Filtro por status: em execução: menu aberto | UC-014 | US-012 | Secretária |
-| `T-SEC-48` | OS em execução: detalhe: finalizar | UC-013, UC-014 | US-015, US-028 | Secretária |
+| `T-SEC-44` | Ordens de serviço aprovadas: tela inicial | Nenhum | US-012 | Secretária |
+| `T-SEC-45` | Filtro por status: aprovadas: menu aberto | Nenhum | US-012 | Secretária |
+| `T-SEC-46` | OS em execução: listagem | Nenhum | US-012 | Secretária |
+| `T-SEC-47` | Filtro por status: em execução: menu aberto | Nenhum | US-012 | Secretária |
+| `T-SEC-48` | OS em execução: detalhe: finalizar | UC-013 | US-015, US-028 | Secretária |
 | `T-SEC-49` | Confirmação: OS finalizada | UC-013 | US-028 | Secretária |
-| `T-SEC-50` | OS finalizadas: listagem | UC-014 | US-012 | Secretária |
-| `T-SEC-51` | Filtro por status: finalizadas: menu aberto | UC-014 | US-012 | Secretária |
-| `T-SEC-52` | OS finalizada: detalhe e histórico | UC-013, UC-014 | US-015, US-027 | Secretária |
-| `T-SEC-53` | Agenda dos boxes: box em execução | UC-014 | sem US própria; issue #42 (agenda de boxes) | Secretária |
+| `T-SEC-50` | OS finalizadas: listagem | Nenhum | US-012 | Secretária |
+| `T-SEC-51` | Filtro por status: finalizadas: menu aberto | Nenhum | US-012 | Secretária |
+| `T-SEC-52` | OS finalizada: detalhe e histórico | Nenhum | US-015, US-027 | Secretária |
+| `T-SEC-53` | Agenda dos boxes: box em execução | Nenhum | sem US própria; issue #42 (agenda de boxes) | Secretária |
 | `T-SEC-54` | Concluir serviço | UC-013 | US-028; issue #42 (agenda de boxes) | Secretária |
 | `T-SEC-55` | Agenda dos boxes: serviço concluído: box liberado | UC-013 | sem US própria; issue #42 (agenda de boxes) | Secretária |
-| `T-SEC-56` | Designar box e mecânico | UC-014 | sem US própria; issue #42 (agenda de boxes) | Secretária |
-| `T-SEC-57` | Confirmação: box designado | UC-014 | sem US própria; issue #42 (agenda de boxes) | Secretária |
+| `T-SEC-56` | Designar box e mecânico | Nenhum | sem US própria; issue #42 (agenda de boxes) | Secretária |
+| `T-SEC-57` | Confirmação: box designado | Nenhum | sem US própria; issue #42 (agenda de boxes) | Secretária |
 | `T-EST-01` | Peças e estoque: listagem | Autenticar-se, UC-020 | US-023, US-024 | Estoquista |
 | `T-EST-02` | Peças e estoque: filtro aplicado | UC-020 | US-023 | Estoquista |
 | `T-EST-03` | Peças e estoque: sem resultados | UC-020 | US-023 | Estoquista |
@@ -129,8 +129,8 @@ Cada tela aponta para as histórias de [historias-de-usuario.md](../03-requisito
 | `T-EST-06` | Detalhes da peça | UC-021 | US-020, US-024 | Estoquista |
 | `T-EST-07` | Editar peça | UC-022 | US-021 | Estoquista |
 | `T-EST-08` | Peça atualizada com sucesso | UC-022 | US-021 | Estoquista |
-| `T-EST-09` | Excluir peça: confirmação | UC-022 | US-022 | Estoquista |
-| `T-EST-10` | Peça excluída com sucesso | UC-022 | US-022 | Estoquista |
+| `T-EST-09` | Excluir peça: confirmação | Nenhum | US-022 | Estoquista |
+| `T-EST-10` | Peça excluída com sucesso | Nenhum | US-022 | Estoquista |
 | `T-EST-11` | Alertas de estoque | UC-020 | US-024 | Estoquista |
 | `T-EST-12` | Distribuidoras: listagem | UC-018 | sem US (lacuna) | Estoquista |
 | `T-EST-13` | Distribuidoras: cadastro | UC-015 | sem US (lacuna) | Estoquista |

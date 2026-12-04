@@ -2,7 +2,7 @@
 
 Milestone 2 · Modelagem do domínio (Fábrica de Software I)
 
-O diagrama modela o domínio do Bancada, o sistema de gestão da oficina mecânica: as classes que o negócio reconhece, seus atributos, operações e associações. Não é diagrama de tabelas, de telas ou de repositórios. O glossário do projeto traz a tabela de cada termo ([glossario.md](../../01-visao/glossario.md)). O [dicionário de dados](../../06-banco-de-dados/dicionario-de-dados.md) ainda é o do FilaCidadã e não serve de fonte (ver divergências).
+O diagrama modela o domínio do Bancada, o sistema de gestão da oficina mecânica: as classes que o negócio reconhece, seus atributos, operações e associações. Não é diagrama de tabelas, de telas ou de repositórios. O glossário do projeto traz a tabela de cada termo ([glossario.md](../../01-visao/glossario.md)). O [dicionário de dados](../../06-banco-de-dados/dicionario-de-dados.md) descreve as tabelas e colunas do banco do Bancada. Os nomes de classe seguem o glossário, e os de coluna seguem o dicionário (ver divergências).
 
 ## Arquivos
 
@@ -22,7 +22,7 @@ Nomes oficiais, em português, no singular e sem acento. Sequência, estados e O
 | Classe | Responsabilidade | Telas (perfil) | Tabela |
 |---|---|---|---|
 | Pessoa | Classe abstrata com os dados comuns de quem se relaciona com a oficina: nome, CPF, nascimento, contatos e observações. É especializada por `Cliente` e `Funcionario`. | Secretária: login, cadastros, listagens, atualizações e visualizações. Estoquista: as mesmas telas do estoque. Gerente: visualizações | `pessoa` |
-| Endereco | Localização de uma pessoa ou de uma distribuidora (CEP, logradouro, bairro, cidade e UF). | Secretária e Estoquista: cadastro, listagem, atualização e visualização | A confirmar no DDL |
+| Endereco | Localização de uma pessoa ou de uma distribuidora (CEP, logradouro e bairro). | Secretária e Estoquista: cadastro, listagem, atualização e visualização | Embutido em `pessoa` e em `distribuidora`, sem tabela própria |
 | Cliente | Pessoa que traz o veículo para a oficina, é dona dele e aprova ou recusa o orçamento. | Secretária: cadastro, listagem, atualização e visualização | `pessoa`, ligada ao veículo por `veiculo.pess_id` |
 | Funcionario | Pessoa que trabalha na oficina, com matrícula, senha e horário. Autentica-se no sistema, elabora orçamentos e é o mecânico designado à OS. | Login | `funcionario` |
 | Funcao | Cargo do funcionário (secretária, mecânico). Também define o nível de acesso ao sistema. | Cabeçalho do sistema | `funcao` |
@@ -100,12 +100,12 @@ Os literais de `StatusOrcamento` e `StatusOS` são os valores gravados no banco 
 Diferenças entre o diagrama e as demais fontes do projeto (requisitos, glossário, lacunas e banco). Onde há diferença, as issues do GitLab e as decisões do grupo registradas nos requisitos prevalecem.
 
 1. **Histórico do orçamento só no apoio.** O diagrama principal não tinha classe equivalente a `HistoricoStatusOrcamento` (lacuna L-06 de [lacunas.md](../../07-rastreabilidade/lacunas.md)). Ela foi desenhada em `classes-apoio.svg`, com os atributos `statusAnterior`, `statusNovo` e `dataHora` por analogia com `HistoricoStatusOS`. Falta incluí-la no diagrama principal, se o grupo preferir.
-2. **Dados de tela sem atributo (L-07).** Faltam o meio da resposta do orçamento (`orca_formato`), o início da execução da OS (`os_inicio`), a retirada do veículo e a peça ativa (`peca_ativo`). `Orcamento`, `OrdemServico`, `Veiculo` e `Peca` ainda não têm esses atributos.
+2. **Dados de tela sem atributo (L-07).** Faltam o meio da resposta do orçamento (`orca_meio_resposta` no banco), o início da execução da OS (`os_inicio`), a retirada do veículo e a peça ativa (`peca_ativo`). `Orcamento`, `OrdemServico`, `Veiculo` e `Peca` ainda não têm esses atributos. O banco também tem `orca_formato`, sem restrição. RF-015 o cita como "formato", sem definição confirmada ([requisitos-funcionais.md](../../03-requisitos/requisitos-funcionais.md), nota 3).
 3. **Nomes diferentes entre classe, tela e banco (L-15).** A classe usa `Peca.tipo`, e a tela e o banco usam "Categoria" (`peca_categoria`). A classe usa `Funcionario.matricula`, e o banco usa `func_login`.
-4. **Valores de `StatusBox`.** O diagrama usa `livre` e `ocupado`, e a lista de classes anterior falava em `LIVRE` e `EM EXECUÇÃO`. O `Box` tem `status`, mas não tem máquina de estados (lacuna L-13). Confirmar os valores com o banco.
+4. **Valores de `StatusBox`.** O diagrama usa `livre` e `ocupado`, e a lista de classes anterior falava em `LIVRE` e `EM EXECUÇÃO`. O `Box` tem `status`, mas não tem máquina de estados (lacuna L-13). O banco não tem coluna de status para o box, por isso os valores ainda não têm confirmação no DDL.
 5. **Tabelas sem classe.** `pagamento` e `pagamento_parcelas` não têm classe nem requisito (lacuna L-16). A `ordem_servico_peca`, citada nos requisitos para o histórico do veículo, também não tem classe: o diagrama liga as peças só ao orçamento.
-6. **`statusAnterior` sem coluna.** `HistoricoStatusOS` e `HistoricoStatusOrcamento` guardam o status anterior e o novo, mas segundo a [RF-02 e a RF-06](../../03-requisitos/requisitos-funcionais.md) as tabelas guardam só o novo status (`oshi_status` e `orhi_status`). O DDL não está no repositório; confirmar quando for incluído.
-7. **Tabela de `Endereco` não confirmada.** O glossário não lista uma tabela de endereço. O dicionário de dados e o `schema.sql` da pasta de banco de dados são os do FilaCidadã e precisam ser refeitos para o Bancada, por isso a coluna Tabela segue só o glossário.
+6. **`statusAnterior` sem coluna.** `HistoricoStatusOS` e `HistoricoStatusOrcamento` guardam o status anterior e o novo, mas segundo a [RF-02 e a RF-06](../../03-requisitos/requisitos-funcionais.md) as tabelas guardam só o novo status (`oshi_status` e `orhi_status`). O DDL já está no repositório e confirma essa gravação; a classe ainda tem `statusAnterior`, e falta decidir entre incluir a coluna no banco ou retirar o atributo da classe.
+7. **Endereço sem tabela própria.** O glossário não lista uma tabela de endereço, e o DDL também não tem: o endereço são colunas de `pessoa` (`pess_cep`, `pess_en_logradouro`, `pess_en_bairro`) e de `distribuidora` (`dist_cep`, `dist_en_logradouro`, `dist_en_bairro`). A classe `Endereco` não tem cidade nem UF, e a coluna Tabela segue só o glossário.
 8. **Orçamento por valor fixo (L-10).** A classe tem `valorTotal` calculado pelos itens, mas a tela "Montar o orçamento" registra um valor fixo. A tela precisa seguir a RF-02, ou o cliente precisa aceitar o orçamento por valor fixo.
 9. **Participantes dos diagramas de sequência.** Alguns diagramas usam `:OS`, `:Orçamento` e `Clientes`, e as classes são `OrdemServico`, `Orcamento` e `Cliente`. Ver a divergência 11 de [sequência](../sequencia/README.md#divergências).
 

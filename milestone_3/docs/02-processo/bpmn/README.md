@@ -1,72 +1,88 @@
-# Processo AS-IS: atendimento presencial
+# Processo AS-IS: atendimento presencial na oficina
 
-Milestone 1 · Unidade de processo (Fábrica de Software I)
+Milestone 3 · Unidade de processo (Fábrica de Software I)
 
-Descreve como o atendimento presencial de um órgão público funciona hoje, antes de qualquer sistema, do ponto de vista do cidadão e das raias Recepção e Atendente. O diagrama não propõe solução.
+Descreve como a oficina atende o cliente hoje, antes de qualquer sistema, do ponto de vista do cliente, da secretária, do mecânico e do estoquista. O diagrama não propõe solução. Os passos que dependem de decisão do grupo estão marcados como "(a confirmar)".
 
-![Processo AS-IS do atendimento presencial](processo-as-is.svg)
+![Processo AS-IS do atendimento presencial na oficina](processo-as-is.svg)
 
-Arquivo editável em BPMN 2.0 com coordenadas de diagrama: [processo-as-is.bpmn](processo-as-is.bpmn).
+O arquivo editável em BPMN 2.0 ainda não foi produzido. Ele será gerado depois que as decisões em aberto forem confirmadas (ver a seção Divergências).
 
 ## Legenda
 
 | Elemento | Representação | Significado |
 |---|---|---|
-| Pool | Retângulo com rótulo lateral | Participante: Cidadão ou Órgão público |
-| Raia | Faixa dentro da pool do órgão | Papel dentro do órgão: Recepção ou Atendente |
-| Evento de início | Círculo fino | Onde o fluxo começa |
-| Evento de início de mensagem | Círculo fino com envelope | Início disparado por mensagem (pedido de atendimento) |
-| Evento intermediário de mensagem | Círculo duplo com envelope | Espera por uma mensagem (senha chamada) |
+| Pool | Retângulo com rótulo lateral | Participante: Cliente ou Oficina |
+| Raia | Faixa dentro da pool da oficina | Papel dentro da oficina: Secretária, Mecânico ou Estoquista |
+| Evento de início | Círculo fino | Onde o fluxo começa (chegada do veículo, resposta do cliente, início do conserto) |
+| Evento de início de mensagem | Círculo fino com envelope | Início disparado por mensagem (resposta do cliente, veículo recebido) |
+| Evento intermediário de mensagem | Círculo duplo com envelope | Espera por uma mensagem (orçamento recebido, consulta sobre a peça, veículo e chave recebidos) |
 | Evento de fim | Círculo grosso | Onde o fluxo termina |
-| Atividade manual | Retângulo arredondado | Trabalho feito por pessoa, sem ferramenta de apoio |
-| Gateway exclusivo | Losango com X | Decisão: apenas um caminho é seguido |
+| Atividade manual | Retângulo arredondado | Trabalho feito por pessoa, sem apoio de sistema |
+| Gateway exclusivo | Losango com X | Decisão: apenas um caminho é seguido, com condição em cada saída |
 | Fluxo de sequência | Seta cheia | Ordem de execução dentro de uma pool |
-| Fluxo de mensagem | Seta tracejada | Troca de mensagem entre pools (cidadão e órgão) |
-| RP-nn | Rótulo azul | Requisito de processo verificável, descrito abaixo |
+| Fluxo de mensagem | Seta tracejada | Troca de mensagem entre pools (cliente e oficina) |
 
 ## Atividades: classificação
 
-No estado atual não existe sistema. Todas as atividades são executadas por pessoas, com apoio apenas de papel e de livro de registro.
+No estado atual não existe sistema. Todas as atividades são executadas por pessoas, com apoio apenas de papel e de contato direto com o cliente.
 
 | Atividade (raia) | Classificação | Entrada | Saída |
 |---|---|---|---|
-| Informar nome e motivo do atendimento (Cidadão) | Manual | Cidadão no órgão | Nome e motivo informados verbalmente |
-| Emitir senha prioritária ou normal em papel (Recepção) | Manual, candidata a automação | Nome, motivo e prioridade verificada a olho | Senha numerada em papel |
-| Entregar senha ao cidadão (Recepção) | Manual | Senha em papel | Senha em mãos do cidadão |
-| Aguardar chamada na sala de espera (Cidadão) | Manual | Senha em mãos | Cidadão aguardando, sem informação de posição |
-| Chamar senha em voz alta (Atendente) | Manual, candidata a automação | Próxima senha pela ordem informal | Chamada audível na sala |
-| Dirigir-se ao guichê (Cidadão) | Manual | Chamada ouvida | Cidadão no guichê |
-| Conferir documentos e atender demanda (Atendente) | Manual | Cidadão no guichê e documentos | Demanda atendida ou não resolvida |
-| Encaminhar cidadão a outro setor (Atendente) | Manual | Demanda não resolvida | Cidadão orientado verbalmente |
-| Registrar atendimento no livro (Atendente) | Manual, candidata a automação | Resultado do atendimento | Linha no livro de registro |
-| Registrar ausência no livro (Atendente) | Manual, candidata a automação | Senha sem comparecimento | Linha no livro de registro |
+| Entregar o veículo na oficina (Cliente) | Manual | Veículo e motivo do serviço | Veículo na oficina |
+| Receber orçamento (Cliente) | Evento de mensagem | Orçamento enviado pelo mecânico | Orçamento apresentado ao cliente |
+| Aprovar por telefone, mensagem ou pessoalmente (Cliente) | Manual | Orçamento recebido | Aprovação ou recusa comunicada à oficina |
+| Pagar taxa de R$ 100,00 e retirar o veículo (Cliente) | Manual (a confirmar) | Recusa do orçamento | Veículo devolvido ao cliente |
+| Receber a taxa e devolver o veículo (Secretária) | Manual (a confirmar) | Recusa do orçamento | Veículo devolvido e taxa recebida |
+| Converter o orçamento em OS (Secretária) | Manual, candidata a automação (a confirmar) | Orçamento aprovado | Ordem de serviço aberta |
+| Encaminhar o veículo ao box com mecânico (Secretária) | Manual, candidata a automação | Box livre e mecânico disponível | Veículo no box com mecânico |
+| Aguardar box livre na oficina (Secretária) | Manual | Box ocupado | Box liberado para o veículo |
+| Revisar o veículo e identificar o problema (Mecânico) | Manual | Veículo recebido | Diagnóstico do problema |
+| Gerar o orçamento (Mecânico) | Manual, candidata a automação | Diagnóstico do problema | Orçamento enviado à secretária |
+| Executar o conserto e entregar a chave (Mecânico) | Manual | Peças disponíveis e OS | Veículo consertado e chave entregue |
+| Verificar fisicamente as peças (Estoquista) | Manual, candidata a automação | Peças solicitadas pelo mecânico | Peças disponíveis ou não |
+| Separar as peças e entregá-las ao mecânico (Estoquista) | Manual | Peças disponíveis | Peças com o mecânico |
+| Consultar o cliente sobre a espera (Estoquista) | Manual | Peça indisponível | Aceite ou recusa do cliente |
+| Aguardar a chegada da peça (Estoquista) | Manual | Cliente aceitou esperar | Peça chegada à oficina |
 
-Resumo: 10 atividades manuais; 0 apoiadas por sistema; 4 candidatas a automação (emitir senha, chamar senha, registrar atendimento e registrar ausência), por terem entrada e saída estruturadas e se repetirem em todo atendimento.
+Resumo: 14 atividades manuais; 0 apoiadas por sistema; 4 candidatas a automação (gerar o orçamento, converter o orçamento em OS, encaminhar o veículo ao box e verificar fisicamente as peças), por terem entrada e saída estruturadas e se repetirem em todo atendimento. Três passos dependem de confirmação do grupo, sinalizados com "(a confirmar)".
+
+Os passos de lançamento no estoque, de atualização de status para "Concluído" e de geração de relatórios gerenciais não aparecem neste diagrama, porque dependem do sistema. Eles serão tratados no documento to-be.
 
 ## Requisitos de processo verificáveis
 
-Os IDs RP-nn são requisitos do processo atual e não se confundem com RF-0xx. Cada um cita o caso de uso (UC) do catálogo a que se refere.
+Os IDs RP-nn são requisitos do processo atual e não se confundem com RF-0xx. Cada um cita o caso de uso (UC) do catálogo do projeto que trata a mesma etapa, quando existe.
 
-- **RP-01 (UC-09, emitir senha presencial).** Toda senha presencial é entregue em papel ao cidadão antes de ele aguardar a chamada. Trecho: mensagem "Senha em papel" de "Entregar senha ao cidadão" para "Receber senha em papel", seguida de "Aguardar chamada". Verificação: em todos os caminhos da recepção há uma saída pela tarefa "Entregar senha ao cidadão".
-- **RP-02 (UC-10, chamar senha).** Toda chamada é seguida de verificação de presença, e a ausência é registrada. Trecho: "Chamar senha em voz alta" leva ao gateway "Cidadão compareceu?"; o ramo "Não" vai a "Registrar ausência no livro". Verificação: nenhuma saída de "Chamar senha em voz alta" ignora o gateway.
-- **RP-03 (UC-11, finalizar atendimento).** Todo atendimento iniciado termina com registro no livro. Trecho: de "Conferir documentos e atender demanda" pelo gateway "Demanda resolvida?", o caminho passa por "Registrar atendimento no livro", direta ou após "Encaminhar cidadão a outro setor", até "Atendimento registrado". Verificação: todo caminho a partir de "Conferir documentos e atender demanda" chega a "Atendimento registrado".
+- **RP-01 (UC-006, cadastrar orçamento).** Nenhum serviço é executado sem orçamento apresentado ao cliente. Trecho: "Gerar o orçamento" leva a "Receber orçamento" e a "Aprova?"; a execução só é alcançada pelo ramo "[sim]". Verificação: todo caminho que chega a "Executar o conserto e entregar a chave" passa pelo gateway "Aprovado?" com a saída "[sim]".
+- **RP-02 (UC-009 e UC-010, mudar status do orçamento).** Toda resposta do cliente é tratada antes de qualquer outro passo. Trecho: "Resposta do cliente" dispara o gateway "Aprovado?", que tem as saídas "[sim]" e "[não]". Verificação: o gateway "Aprovado?" tem exatamente duas saídas, ambas com condição.
+- **RP-03 (sem caso de uso no catálogo).** Peça indisponível gera consulta ao cliente antes de qualquer cancelamento ou espera. Trecho: "Peças disponíveis?" com saída "[não]" leva a "Consultar o cliente sobre a espera", que leva a "Aceita esperar?". Verificação: nenhum caminho com peça indisponível termina em "Serviço cancelado" sem passar por essa consulta.
 
 ## Dores do processo
 
-1. **Ordem de chamada depende de papel e de olhar.** A prioridade é verificada a olho e a ordem fica no papel (gateway "Prioritário?"). Risco de senha extraviada ou de atendimento fora de ordem.
-2. **Cidadão sem informação de espera.** Após "Receber senha em papel", o cidadão aguarda sem saber posição nem tempo previsto (tarefa "Aguardar chamada na sala de espera").
-3. **Ausência sem regra formal.** O diagrama não define quantas chamadas são feitas antes de descartar a senha; a decisão "Cidadão compareceu?" não tem limite.
-4. **Sem retorno ao cidadão.** Depois de "Dirigir-se ao guichê", o cidadão sai sem confirmação do registro (fim "Sair do órgão"); não há mensagem do órgão de volta.
-5. **Indicadores manuais.** Os únicos registros são os dois livros ("Registrar atendimento no livro" e "Registrar ausência no livro"); tempo de espera e volume por período exigem contagem manual.
+Cada dor indica se tem evidência na RFP ou se é hipótese a validar.
+
+1. **Aprovação sem comprovação.** A aprovação pode chegar por telefone, mensagem ou pessoalmente, e a secretária a registra por conta própria. Evidência: a RFP informa que a oficina não consegue comprovar quem aprovou cada serviço.
+2. **Ocupação dos boxes sem visibilidade.** O veículo pode aguardar box livre sem que a oficina tenha um painel de ocupação. Evidência: a RFP informa que a oficina não acompanha a ocupação dos boxes.
+3. **Estoque sem registro.** A verificação das peças é feita fisicamente, sem consulta a um registro de estoque. Evidência: a RFP informa que a oficina não acompanha o estoque de peças.
+4. **Espera do cliente sem informação formal.** Quando a peça não está disponível, a consulta ao cliente depende do estoquista. Hipótese: o cliente pode não receber informação de prazo de forma padronizada. A validar com a oficina.
+5. **Taxa sem destinação definida.** A taxa de R$ 100,00 é recebida no balcão, mas o diagrama não define se ela é cobrada também em caso de recusa por falta de peça. Hipótese: a regra pode variar conforme o atendente. A validar com a oficina.
 
 ## Divergências
 
-- A especificação legada (`documentacao/legado-html/Especificacao_Tecnica_API_FilaCidada.html`, seção de QR Code) diz que a criação de senha em fila PRESENCIAL ou HIBRIDO exige QR Code válido. No código, a validação só ocorre em `SenhaService.criar` (`src/services/SenhaService.js`, linha 152), a senha online. `criarPresencial`, usado pelo operador, não valida QR. Não afeta este AS-IS, que é anterior ao sistema, mas deve ser tratado pela frente de modelagem.
+Decisões em aberto e diferenças entre as fontes, que afetam este diagrama.
+
+- **Quem converte o orçamento em OS.** Adotado neste diagrama: a secretária. A confirmar pelo grupo.
+- **Quem recebe a taxa de R$ 100,00 e quando.** Adotado: a secretária, no balcão. A confirmar.
+- **Quem registra a aprovação recebida por telefone ou mensagem.** Adotado: a secretária. A confirmar.
+- **Cobrança da taxa em caso de peça indisponível.** Não definida. A confirmar.
+- **Registro da conclusão do serviço.** O diagrama não mostra onde a conclusão fica registrada. A tratar no to-be.
+- **Ator Estoquista.** O papel aparece neste diagrama, mas não consta na tabela de atores do índice da documentação (lacuna L-14 de [07-rastreabilidade/lacunas.md](../../07-rastreabilidade/lacunas.md)).
 
 ## Veja também
 
 - [Processo: visão geral](../README.md)
 - [Glossário](../../01-visao/glossario.md)
+- [Casos de uso](../../05-modelagem/casos-de-uso/README.md)
 - [Requisitos funcionais](../../03-requisitos/requisitos-funcionais.md)
 - [Modelagem de atividades](../../05-modelagem/atividades/README.md)
-- [Milestone 1](../../09-entregas/milestone-1.md)
+- [Milestone 3](../../09-entregas/milestone-3.md)

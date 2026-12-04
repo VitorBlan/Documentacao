@@ -10,7 +10,7 @@
 --   * Exige MySQL 8.0.16 ou superior. Nas versoes anteriores o CHECK
 --     e aceito, mas ignorado.
 --   * Execute com --default-character-set=utf8mb4: os CHECK e os
---     gatilhos tem literais acentuados (orcado, em execucao, concluida).
+--     gatilhos tem literais acentuados (orçado, em execução, concluída).
 --   * Os gatilhos usam DELIMITER $$, comando do cliente mysql e do
 --     Workbench. Outros clientes e drivers podem exigir adaptacao.
 --   * O script cria o banco oficina_carro e falha se ele ja existir
@@ -506,7 +506,7 @@ CREATE TABLE pagamento_parcelas (
         REFERENCES pagamento (paga_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
 
-/*Trigger criada por vitor apenas para entendimento didático */
+/* Regra de negócio: a OS só nasce de orçamento aprovado (RF-02). */
 DELIMITER $$
 
 CREATE TRIGGER tg_os_bi_orcamento_aprovado

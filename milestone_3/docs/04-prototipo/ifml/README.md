@@ -169,17 +169,17 @@ Arquivo: [ifml-05-orcamentos.svg](ifml-05-orcamentos.svg). Páginas: Histórico 
 | Itens do orçamento (serviço ou peça, quantidade, valor unitário, subtotal)                   | List               | Orçamento               | US-016         |
 | Adicionar item (serviço ou peça do estoque, quantidade, valor unitário)                      | Form               | Orçamento               | US-016         |
 | Adicionar item                                                                               | Action             | n/a                     | US-016         |
-| Finalizar orçamento (Aberta → Orçada)                                                        | Action             | n/a                     | US-016         |
+| Finalizar orçamento (aberto → orçado)                                                        | Action             | n/a                     | US-016         |
 | Decisão do cliente (aprovar ou recusar, meio de resposta, motivo na recusa)                  | Form               | Orçamento               | US-017         |
-| Registrar decisão (Orçada → Aprovada ou Recusada)                                            | Action             | n/a                     | US-017         |
+| Registrar decisão (orçado → aprovado ou recusado)                                            | Action             | n/a                     | US-017         |
 
 Fluxos:
 
 1. A página abre na aba Em aberto. Cada aba filtra os orçamentos por status, o que atende ao filtro da US-026. Nos wireframes, o mesmo comportamento aparece como o menu "Filtrar status".
 2. Selecionar um orçamento em qualquer aba abre a página Orçamento, com o `OID orçamento`. A página também é aberta pelo evento "montar orçamento" do IFML-04, com o `OID OS`.
 3. Em "adicionar", `Adicionar item` inclui o item e atualiza a lista de itens.
-4. Em "finalizar", o orçamento passa de Aberta a Orçada e a página é recarregada com o novo status.
-5. Em "registrar decisão", o orçamento passa a Aprovada ou Recusada. Com `ko` (OS sem orçamento, nada a aprovar), o formulário de decisão permanece aberto.
+4. Em "finalizar", o orçamento passa de aberto a orçado e a página é recarregada com o novo status.
+5. Em "registrar decisão", o orçamento passa a aprovado ou recusado. Com `ko` (OS sem orçamento, nada a aprovar), o formulário de decisão permanece aberto.
 6. Depois de cada `ok`, o orçamento passa a aparecer na aba do novo status.
 
 Pendência: o ator da US-016 é o mecânico, perfil que não existe no Site Map.
@@ -337,7 +337,7 @@ Os rodapés do IFML-04 e do IFML-05 foram desenhados antes da revisão das hist�
 
 ## Limites do modelo
 
-- A área Balcão e o Painel do estoquista ainda não têm modelo IFML. A página Relatório de ordens de serviço (IFML-10) foi modelada a partir dos requisitos, porque ainda não tem wireframe.
+- O Painel do estoquista ainda não tem modelo IFML. A página Relatório de ordens de serviço (IFML-10) foi modelada a partir dos requisitos, porque ainda não tem wireframe.
 - Os modelos não desenham fluxos até as páginas `[L]`, porque o menu lateral as alcança de qualquer ponto. Pela mesma razão, o breadcrumb não aparece nos diagramas.
 - Assume-se sessão válida em todos os modelos, exceto no IFML-01. O comportamento de sessão expirada não está modelado.
 - Os nomes das ações (`Autenticar`, `Abrir OS`, `Registrar decisão`) descrevem operações do sistema. Eles não correspondem a classes do domínio nem a endpoints, porque a API ainda não foi implementada.

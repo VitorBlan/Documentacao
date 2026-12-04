@@ -8,7 +8,7 @@ Estes wireframes mostram a única tela do Bancada acessada sem sessão: o login.
 
 | Tela | Arquivo | Caso de uso | US | Área |
 |---|---|---|---|---|
-| T-PUB-01 Login: entrar no sistema | [01-login-entrar-no-sistema.svg](01-login-entrar-no-sistema.svg) | Todos (inclusão) | US-001 | Login |
+| T-PUB-01 Login: entrar no sistema | [01-login-entrar-no-sistema.svg](01-login-entrar-no-sistema.svg) | Autenticar-se | US-001 | Login |
 
 Os casos de uso reproduzem os vínculos registrados nas issues do GitLab, conforme o índice de [historias-de-usuario.md](../../../03-requisitos/historias-de-usuario.md#índice).
 

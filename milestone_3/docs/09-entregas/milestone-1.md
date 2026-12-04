@@ -26,7 +26,7 @@ Marcação: `[x]` indica que a verificação foi atendida pelo conteúdo atual d
 
 | Entrega | Motivo | O que fazer |
 |---|---|---|
-| PM Canvas | A tabela de requisitos cita `US-20` na RF-03 (a história da RF-03 é a #42; a US-020 é de peças, na RF-05) e escreve `US-26`, `US-27` e `US-28` fora do padrão `US-NNN` | Corrigir [pm-canvas.md](../01-visao/pm-canvas.md) e conferir o SVG |
+| PM Canvas | O texto já não cita `US-20`, `US-26`, `US-27` nem `US-28`, mas o SVG ainda não foi conferido contra o Markdown | Conferir [pm-canvas.svg](../01-visao/pm-canvas.svg) contra [pm-canvas.md](../01-visao/pm-canvas.md) |
 | RFP e glossário | A conferência dos termos contra os requisitos não foi feita nesta revisão | Ler os requisitos com o glossário aberto |
 | Histórias e backlog | Há casos de uso sem história no catálogo, entre eles os de distribuidoras (UC-015, UC-016, UC-018 e UC-019) e o de relatórios (UC-023) | Lacunas L-02 e L-17 de [lacunas.md](../07-rastreabilidade/lacunas.md) |
 | Site map | Os nós de designação de box e de alertas de estoque entraram no mapa em 02/12/2026, mas o `site-map.svg` ainda não foi exportado de novo | PN-08 do [README do protótipo](../04-prototipo/README.md#pendências) |
