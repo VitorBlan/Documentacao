@@ -1,25 +1,47 @@
 id,titulo,label,criado,iniciado,fechado,responsavel
-1,"UC-01 Modelar autenticacao: cadastro, login e logout",modelagem;UC-01,2026-08-03,2026-08-04,2026-08-07,Ana
-2,UC-01 Implementar cadastro e login com BetterAuth,backend;UC-01,2026-08-03,2026-08-10,2026-08-17,Bruno
-3,UC-01 Telas de cadastro e login,frontend;UC-01,2026-08-03,2026-08-17,2026-08-21,Carla
-4,UC-02 Gerenciar perfil: consulta e edicao,backend;UC-02,2026-08-03,2026-08-11,2026-08-14,Diego
-5,UC-02 Tela de perfil e troca de senha,frontend;UC-02,2026-08-03,2026-08-18,2026-08-25,Carla
-6,UC-03 Modelar solicitacao de cadastro de instituicao,modelagem;UC-03,2026-08-03,2026-08-05,2026-08-06,Ana
-7,UC-03 Endpoint e validacao da solicitacao de instituicao,backend;UC-03,2026-08-06,2026-08-12,2026-08-19,Bruno
-8,UC-03 Formulario de solicitacao de instituicao,frontend;UC-03,2026-08-06,2026-08-19,2026-08-26,Diego
-9,"UC-04 Avaliar solicitacao: aprovar, rejeitar e reconsiderar",backend;UC-04,2026-08-10,2026-08-20,2026-08-28,Bruno
-10,UC-04 Painel de avaliacao pelo administrador da plataforma,frontend;UC-04,2026-08-10,2026-08-24,2026-09-01,Carla
-11,UC-05 Modelar papeis e atribuicao de usuarios,modelagem;UC-05,2026-08-17,2026-08-24,2026-08-26,Ana
-12,UC-05 Endpoints de usuarios e papeis por instituicao,backend;UC-05,2026-08-17,2026-08-27,2026-09-03,Bruno
-13,UC-05 Tela de gestao de usuarios,frontend;UC-05,2026-08-17,2026-09-01,2026-09-08,Diego
-14,"UC-06 Modelar filas, mesas e estados",modelagem;UC-06,2026-08-24,2026-08-31,2026-09-02,Ana
-15,UC-06 CRUD de filas e mesas,backend;UC-06,2026-08-24,2026-09-02,2026-09-09,Bruno
-16,UC-06 Tela de filas,frontend;UC-06,2026-08-31,2026-09-08,2026-09-14,Carla
-17,UC-07 Configurar tipos de etapa,backend;UC-07,2026-08-31,2026-09-03,2026-09-07,Diego
-18,UC-07 Tela de tipos de etapa,frontend;UC-07,2026-09-01,2026-09-09,2026-09-15,Carla
-19,UC-08 Modelar emissao online e numeracao de senha,modelagem;UC-08,2026-09-01,2026-09-07,2026-09-08,Ana
-20,UC-08 Endpoint de emissao de senha online,backend;UC-08,2026-09-01,2026-09-10,2026-09-16,Bruno
-21,UC-08 Tela de emissao de senha online,frontend;UC-08,2026-09-07,2026-09-14,2026-09-18,Diego
-22,UC-06 Testes de integracao de filas,teste;UC-06,2026-09-03,2026-09-11,2026-09-15,Ana
-23,UC-01 Testes de autenticacao e sessao,teste;UC-01,2026-08-10,2026-08-24,2026-08-28,Ana
-24,Documentar API da milestone 2,docs,2026-09-10,2026-09-14,2026-09-18,Bruno
+51,DER - Diagrama Entidade Relacional,,2026-09-29,2026-09-29,2026-10-13,hugo-brandao
+53,Diagrama casos de uso,size:M,2026-10-10,2026-10-13,2026-10-13,joao-andrade
+54,UC-001 - US-003 - Cadastro de cliente,UC-001;size:M,2026-10-10,2026-10-12,2026-10-13,hugo-brandao
+55,UC-002 - US-004 - Atualizar informações do cliente,UC-002;size:M,2026-10-10,2026-10-13,2026-10-13,joao-andrade
+56,UC-003 - US-010 - Visualizar lista de clientes cadastrados,UC-003;size:M,2026-10-10,2026-10-13,2026-10-13,joao-andrade
+57,UC-004 - US-006 - Cadastro um veículo,UC-004;size:M,2026-10-10,2026-10-12,2026-10-13,hugo-brandao
+58,UC-005 - US-007 - Atualização informações do veículo,UC-005;size:M,2026-10-10,2026-10-13,2026-10-13,joao-andrade
+59,UC-006 - US-016 - Cadastrar orçamento,UC-006;size:M,2026-10-10,2026-10-12,2026-10-13,hugo-brandao
+60,UC-007 - US-000 - Visualizar lista de orçamentos feitos,UC-007;size:M,2026-10-10,2026-10-13,2026-10-13,vitor-blan
+61,UC-008 - US-011 - Visualizar lista de veículos cadastrados,UC-008;size:M,2026-10-10,2026-10-13,2026-10-13,vitor-blan
+62,UC-009 - US-028 - Mudar o status do orçamento para recusado,UC-009;size:M,2026-10-10,2026-10-12,2026-10-13,hugo-brandao
+63,UC-010 - US-028 - Mudar o status do orçamento para aprovado,UC-010;size:M,2026-10-10,2026-10-12,2026-10-13,hugo-brandao
+64,UC-011 - US-013 - Visualizar perfil do cliente,UC-011;size:M,2026-10-11,2026-10-13,2026-10-13,vitor-blan
+65,UC-012 - US-014 - Visualizar informações do veículo,UC-012;size:M,2026-10-11,2026-10-13,2026-10-13,vitor-blan
+66,UC-013 US-002 - Mudar status de uma OS para concluída,UC-013;size:M,2026-10-11,2026-10-12,2026-10-13,hugo-brandao
+67,UC-014 - US-028 - Criar OS,UC-014;size:M,2026-10-11,2026-10-12,2026-10-13,hugo-brandao
+68,UC-015 - US-000 - Cadastrar distribuidora,UC-015;size:M,2026-10-11,2026-10-12,2026-10-13,hugo-brandao
+69,UC-016 - US-000 - Atualizar informações da distribuidora,UC-016;size:M,2026-10-11,2026-10-13,2026-10-13,caua-silva
+70,UC-017 - US-019 - Cadastrar peça,UC-017;size:M,2026-10-11,2026-10-12,2026-10-13,hugo-brandao
+71,UC-018 - US-000 - Visualizar lista de distribuidoras,UC-018;size:M,2026-10-11,2026-10-12,2026-10-13,hugo-brandao
+72,UC-019 - US-000 - Visualizar informações da distribuidora,UC-019;size:M,2026-10-11,2026-10-12,2026-10-13,hugo-brandao
+73,UC-020 - US-000 - Visualizar lista de peças,UC-020;size:M,2026-10-11,2026-10-12,2026-10-13,hugo-brandao
+74,UC-021 - US-020 - Visualizar informações da peça,UC-021;size:M,2026-10-11,2026-10-13,2026-10-13,caua-silva
+75,UC-022 - US-021 - Atualizar informações da peça,UC-022;size:M,2026-10-11,2026-10-13,2026-10-13,caua-silva
+76,UC-023 - US-000 - Visualizar lista de relatórios,UC-023;size:M,2026-10-11,2026-10-13,2026-10-13,caua-silva
+77,DS - Diagrama de Sequências,,2026-10-20,,2026-10-28,
+78,DS-001 | UC-001 - Cadastro de cliente,DS-001;size:M,2026-10-20,2026-10-20,2026-10-20,hugo-brandao
+79,DS-002 | UC-004 - Cadastro de um veículo,DS-002;size:M,2026-10-20,2026-10-20,2026-10-20,hugo-brandao
+80,DS-003 | UC-006 - Cadastro de um orçamento,DS-003;size:M,2026-10-20,2026-10-20,2026-10-20,hugo-brandao
+81,DS-004 | UC-014 - Cadastro de uma OS,DS-004;size:M,2026-10-20,2026-10-20,2026-10-20,hugo-brandao
+82,DS-005 | UC-002 - Atualizar informações do cliente,DS-005;size:M,2026-10-27,,2026-11-07,caua-silva
+83,DS-006 | UC-005 - Atualizar informações do veículo,DS-006;size:M,2026-10-28,2026-11-03,2026-11-03,vitor-blan
+84,DS-007 | UC-000 - Atualizar informações do orçamento,DS-007;size:M,2026-10-28,2026-11-03,2026-11-03,vitor-blan
+85,DS-008 | UC-013 - Mudar status de uma OS,DS-008;size:M,2026-10-28,2026-11-03,2026-11-03,vitor-blan
+86,DS-009 | UC-003 - Listagem de clientes cadastrados,DS-009;size:M,2026-10-28,2026-11-03,2026-11-03,vitor-blan
+87,DS-010 | UC-015 - Cadastrar distribuidora,DS-010;size:M,2026-10-28,2026-11-03,2026-11-03,vitor-blan
+88,DS-011 | UC-016 - Atualizar informações da distribuidora,DS-011;size:M,2026-10-28,,2026-11-07,caua-silva
+89,DS-012 | UC-010 - Mudar o status do orçamento para aprovado,DS-012;size:M,2026-10-28,,2026-11-07,caua-silva
+91,DS-014 | UC-008 - Listagem de veículos cadastrados,DS-014;size:M,2026-10-28,,2026-11-07,caua-silva
+92,DS-016 | UC-007 - Listagem de orçamentos cadastrados,DS-016;size:M,2026-10-28,2026-11-17,2026-11-18,joao-andrade
+93,DS-017 | UC-000 - Listar ordens de serviço cadastradas,DS-017;size:M,2026-10-28,2026-11-06,2026-11-06,vitor-blan
+94,DS-018 | UC-011 - Visualizar perfil do cliente,DS-018;size:M,2026-10-28,2026-11-06,2026-11-06,vitor-blan
+95,DS-015 | UC-012 - Visualizar informações do veículo,DS-015;size:M,2026-10-28,,2026-11-07,caua-silva
+96,DS-019 | UC-000 - Visualização as informações do orçamento,DS-019;size:M,2026-10-28,2026-11-06,2026-11-06,vitor-blan
+97,DS-020 | UC-000 - Visualização das informações da OS,DS-020;size:M,2026-10-28,2026-11-10,2026-11-18,joao-andrade
+98,IFML | Modelagem do fluxo de interação das telas do Bancada,documentation;P1;size:M,2026-11-04,2026-11-04,2026-11-06,vitor-blan

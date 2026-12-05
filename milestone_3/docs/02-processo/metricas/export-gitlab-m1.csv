@@ -1,0 +1,45 @@
+id,titulo,label,criado,iniciado,fechado,responsavel
+2,Reunião01-Levantamento de Requisitos,documentation;P1;size:M,2026-08-19,,2026-08-27,caua-silva
+3,PM Canvas,documentation;P1;size:M,2026-08-22,,2026-08-29,vitor-blan
+4,RF-01 - Atendimento,feature;RF-01;P1;size:L,2026-08-25,2026-09-11,2026-10-13,
+5,US-001 - RF-01 - Autenticação da secretária,feature;US-001;P1;size:M,2026-08-25,2026-08-29,2026-10-13,vitor-blan
+6,US-002 - RF-01 - Registro de retirada,feature;US-002;P2;size:M,2026-08-25,2026-09-02,2026-09-11,hugo-brandao
+7,US-003 - RF-01 - Cadastro do cliente,feature;US-003;P1;size:M,2026-08-25,2026-08-29,2026-10-13,vitor-blan
+8,US-004 - RF-01 - Atualização cadastral do cliente,feature;US-004;P2;size:M,2026-08-25,2026-08-29,2026-10-13,vitor-blan
+9,US-005 - RF-01 - Relatórios e Controle de Acesso,feature;US-005;P2;size:M,2026-08-26,,2026-10-13,vitor-blan
+10,US-006 - RF-01 - Cadastro do carro,feature;US-006;P1;size:M,2026-08-27,2026-08-29,2026-10-13,vitor-blan
+11,US-007 - RF-01 - Atualização cadastral do carro,feature;US-007;P2;size:M,2026-08-27,2026-09-02,2026-10-13,vitor-blan
+12,US-008 - RF-01 - Cadastro da OS,feature;US-008;P1;size:M,2026-08-28,2026-09-02,2026-09-11,hugo-brandao
+13,RF-02 - Orçamento e aprovação do serviço,feature;RF-02;P1;size:L,2026-08-28,2026-09-02,2026-10-13,vitor-blan
+14,US-009 - RF-01 - Atualização da OS,feature;US-009;P2;size:M,2026-08-28,2026-09-02,2026-09-11,hugo-brandao
+15,RF-03 - Distribuição do trabalho entre boxes e mecânicos,feature;RF-03;P1;size:L,2026-08-28,2026-08-29,2026-10-13,vitor-blan
+16,US-010 - RF-01 - Listagem de clientes cadastrados,feature;US-010;P2;size:M,2026-08-28,2026-08-29,2026-09-11,hugo-brandao
+18,US-011 - RF-01 - Listagem de carros cadastrados,feature;US-011;P2;size:M,2026-08-28,2026-08-29,2026-09-11,hugo-brandao
+19,US-012 - RF-01 - Listagem de OS,feature;US-012;P2;size:M,2026-08-29,2026-08-29,2026-09-11,hugo-brandao
+20,US-013 - RF-01 - Visualizar perfil do cliente,feature;US-013;P2;size:M,2026-08-29,2026-08-31,2026-10-13,vitor-blan
+21,US-014 - RF-01 - Visualização informações do carro,feature;US-014;P2;size:M,2026-08-29,2026-09-02,2026-09-11,hugo-brandao
+22,US-016 - RF-02 - Montar o orçamento da OS,feature;US-016;P1;size:M,2026-08-29,2026-08-29,2026-10-13,vitor-blan
+23,US-015 - RF-01 - Visualização das informações de uma OS,feature;US-015;P2;size:M,2026-08-29,2026-09-02,2026-09-11,hugo-brandao
+24,US-017 - RF-02 - Registrar a decisão do cliente sobre o orçamento,feature;US-017;P1;size:M,2026-08-29,,2026-10-13,vitor-blan
+25,US-018 - RF-02 - Consultar o histórico de status da OS,feature;US-018;P2;size:S,2026-08-29,2026-09-02,2026-10-13,vitor-blan
+30,RF-05 - Controle de estoque de peças,feature;RF-05;P1;size:L,2026-08-31,2026-09-01,2026-10-13,caua-silva
+31,US-019 - RF-05 Cadastrar uma nova peça no estoque,feature;US-019;P1;size:M,2026-08-31,2026-09-01,2026-10-13,caua-silva
+32,US-020 - RF-05 Visualizar os detalhes de uma peça,feature;US-020;P1;size:S,2026-08-31,2026-09-02,2026-10-13,caua-silva
+33,US-021 - RF-05 Editar as informações de uma peça,feature;US-021;P1;size:S,2026-08-31,2026-09-02,2026-10-13,caua-silva
+34,US-022 - RF-05 Excluir uma peça do estoque,feature;US-022;P1;size:S,2026-08-31,2026-09-02,2026-10-13,caua-silva
+35,US-023 - RF-05 Filtrar e buscar peças no estoque,feature;US-023;P1;size:M,2026-08-31,2026-09-01,2026-10-13,caua-silva
+36,US-024 - RF-05 Ser alertado quando o estoque de uma peça estiver baixo,feature;US-024;P1;size:S,2026-08-31,2026-09-02,2026-10-13,caua-silva
+37,US-26 - RF-02 -  filtrar,feature;US-26;P2;size:M,2026-09-02,2026-09-02,2026-10-13,vitor-blan
+38,RF-06 - Ordem de Serviço,feature;RF-06;P1;size:M,2026-09-04,,2026-10-13,vitor-blan
+39,US-27 -Consultar o histórico de status da OS RF-06 - Ordem de Serviço,feature;US-27;P1;size:M,2026-09-04,2026-09-07,2026-10-13,vitor-blan
+40,US-28 -alterar os status de uma OS RF-06 - Ordem de Serviço,feature;US-28;P1;size:M,2026-09-07,,2026-10-13,vitor-blan
+41,US-029 - RF-04 - Consultar histórico do veículo por placa,feature;US-029;P1;size:M,2026-09-08,2026-09-08,2026-10-13,joao-andrade
+42,US -20 - organizar minha agenda de boxes - RF-03,feature;RF-03;P1;size:M,2026-09-09,,2026-10-13,vitor-blan
+43,RF 07 - Relatório da ordem de serviço,documentation;P1;size:M,2026-09-10,,2026-10-13,vitor-blan
+44,Site Map,documentation;P2;size:M,2026-09-11,2026-09-11,2026-09-11,hugo-brandao
+45,RNF-01 — Usabilidade,feature;P1;size:M,2026-09-11,,2026-10-13,vitor-blan
+46,RNF-02 — Segurança,feature;P1;size:M,2026-09-11,,2026-10-13,vitor-blan
+47,RNF-03 — Desempenho,feature;P1;size:M,2026-09-11,,2026-10-13,vitor-blan
+48,RNF-04 — Disponibilidade,feature;P1;size:S,2026-09-11,,2026-10-13,vitor-blan
+49,RNF-05 — Integridade dos Dados,feature;P1;size:M,2026-09-11,,2026-10-13,vitor-blan
+50,US - 030 - RF- 04 - Ver orientação inicial ao abrir a tela de histórico,feature;P3;size:M,2026-09-12,2026-09-12,2026-10-13,joao-andrade
