@@ -8,7 +8,8 @@ Contexto: unidade de processo de software · milestones 1, 2 e 3 · dados reais 
 - [export-gitlab-m2.csv](export-gitlab-m2.csv): 46 issues da milestone 2 (refinamento de RF e US, wireframes, protótipo no Figma, modelagem do banco e IFML).
 - [export-gitlab-m3.csv](export-gitlab-m3.csv): 34 issues da milestone 3 (BPMN, diagramas de atividades, estados e sequência, UML consolidada, documentação final).
 - Colunas: `id`, `titulo`, `label` (tipo, RF/US, prioridade e tamanho, separados por `;`), `criado`, `iniciado`, `fechado`, `responsavel`.
-- Os dados foram puxados da API REST do GitLab (endpoints `issues` e `resource_label_events`). Os valores deste documento foram calculados a partir dos CSV por script, não estimados à mão.
+- Os dados foram puxados da API REST do GitLab (endpoints `issues` e `resource_label_events`). Os valores das tabelas deste documento foram calculados a partir dos CSV por script, não estimados à mão.
+- As três figuras são capturas do painel de análise do próprio GitLab. Elas cobrem apenas a janela de 20/11 a 04/12 e medem em horas, enquanto as tabelas cobrem as três milestones, de 19/08 a 04/12, e medem em dias.
 
 ## Definições
 
@@ -31,9 +32,11 @@ Contexto: unidade de processo de software · milestones 1, 2 e 3 · dados reais 
 | WIP médio diário | 17,6 | 0,7 | 2,0 | 10,0 |
 | Pico diário de WIP | 28 | 13 | 6 | 36 |
 
-![Lead time de cada issue ao longo do período, colorido por milestone, com linhas tracejadas de média por marco](lead_time.svg)
+![Lead time por dia, do backlog até Done, no painel do GitLab entre 20/11 e 04/12](lead_time.svg)
 
-![Cycle time de cada issue ao longo do período, colorido por milestone, com linhas tracejadas de média por marco](cyclo_time.svg)
+![Cycle time por dia, de Doing até Done, no painel do GitLab entre 20/11 e 04/12](cyclo_time.svg)
+
+As duas figuras acima vêm do painel do GitLab e descrevem apenas a reta final do projeto, de 20/11 a 04/12. Nessa janela, o lead time médio é de 230,5 horas (9,6 dias) sobre 20 itens analisados, e o cycle time médio é de 57,1 horas (2,4 dias) sobre 16 itens. Os valores da tabela são maiores porque incluem a Milestone 1, cujo lead time médio de 33,9 dias puxa a média geral para cima.
 
 ### WIP e vazão por semana
 
@@ -54,7 +57,9 @@ Contexto: unidade de processo de software · milestones 1, 2 e 3 · dados reais 
 | 23/11 | M3 | 4 | 10 | 0 |
 | 30/11 | M3 | 6 | 6 | 0 |
 
-![Vazão semanal: barras com o número de issues fechadas em cada semana, com linhas de média e mediana](tho.svg)
+![Throughput semanal no painel do GitLab: issues fechadas nas semanas W47, W48 e W49 de 2026](tho.svg)
+
+O painel do GitLab registra 1 issue fechada na semana W47 (16/11 a 22/11), 10 na W48 (23/11 a 29/11) e 6 na W49 (30/11 a 06/12). Os dois últimos valores coincidem com as linhas de 23/11 e 30/11 da tabela acima. A diferença na W47 é de recorte: o painel começa a contar em 20/11, e a tabela considera a semana inteira, com 5 fechamentos.
 
 ## Tempo por tipo de trabalho
 
