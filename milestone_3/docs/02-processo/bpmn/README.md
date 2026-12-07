@@ -6,7 +6,7 @@ Descreve como a oficina atende o cliente hoje, antes de qualquer sistema, do pon
 
 ![Processo AS-IS do atendimento presencial na oficina](processo-as-is.svg)
 
-O arquivo editável em BPMN 2.0 ainda não foi produzido. Ele será gerado depois que as decisões em aberto forem confirmadas (ver a seção Divergências).
+O arquivo editável está em [processo-as-is.bpmn](processo-as-is.bpmn), no padrão BPMN 2.0, e abre no Camunda Modeler ou no bpmn.io. Ele reproduz os mesmos participantes, raias, atividades, gateways, eventos e fluxos de mensagem da figura acima. Os passos marcados "(a confirmar)" continuam pendentes de decisão do grupo (ver a seção Divergências).
 
 ## Legenda
 
